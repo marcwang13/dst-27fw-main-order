@@ -35,6 +35,7 @@ Marc 同時用 Claude 和 Grok Bot 維護這些訂貨系統，一次只會有一
 | 2XU | 2XU H2-27 正式訂貨 | 上線收單中（經銷商截止 2026/11/26） | https://marcwang13.github.io/2xu-h227-order/ | marcwang13/2xu-h227-order | 503／149 | `2XU27-` | `#111111` 黑 | `2xu-` |
 | BYS | BLACK YAK 27SS | 未完成（已上線，未正式開放） | https://marcwang13.github.io/by-27ss-order/ | marcwang13/by-27ss-order | 747／349 | `BYS27-` | `#141414` 黑 | `bys-` |
 | BYF | BLACK YAK 27FW | 未完成（已上線，未正式開放） | https://marcwang13.github.io/by-27fw-order/ | marcwang13/by-27fw-order | 680 款色（2026-11-13 變更紀錄；舊表寫的 150／148 已過時） | `BYF27-` | `#141414` 黑 | `byf-` |
+| PF1F | PUMA F1 27FW 坐定單（27 下半季分站特別版，一般預訂、不限量） | 上線收單中（2026-12-01；截止日未定） | https://marcwang13.github.io/puma-f1-27fw-order/ | marcwang13/puma-f1-27fw-order | 13／13 | `PF1F27-` | `#c8102e` 紅 | `pf1-27fw-`／`pf1f-` |
 
 另有 `marcwang13/dst-27fw-ftw-order`（DESCENTE 27FW 鞋類，https://marcwang13.github.io/dst-27fw-ftw-order/），各份交接副本都沒列這套，這裡不另寫完整說明；細節以該 repo 與 `emers-whl-system` 為準。
 
@@ -49,6 +50,7 @@ Marc 同時用 Claude 和 Grok Bot 維護這些訂貨系統，一次只會有一
 | 2XU | https://script.google.com/macros/s/AKfycbx_cDgnQo3qKWI2BrA_8bdBfPCBe_5ttDNonuz5EcfqEBy_mge-g4LhMa-p4cSR2tEu/exec | https://docs.google.com/spreadsheets/d/1uG5_S6ga0fLiHiL4U_5OB-zYVQyy_yQmaKRqTVMpJnc/edit （「2XU H2-27 正式訂貨 線上訂單」） |
 | BYS | https://script.google.com/macros/s/AKfycbwP84Djd2jZP7VGq1Gxmd_YoraTY1p0nFPNNVWkcgXPNlISX7Dj7vn3EtISkIPQL61gaQ/exec | https://docs.google.com/spreadsheets/d/1Z2UpiXz4dZZvuXFO7AeLsQTjIH0eY_sEaOt-N6Kx-SE/edit |
 | BYF | https://script.google.com/macros/s/AKfycbzcL9SX9r67Eot15i-06QlKfDT2yf-XXw57AbmKLodejvJ7tseMEUI-2lO5aLYu-t8ILQ/exec | https://docs.google.com/spreadsheets/d/1LpGzpLezmmh1uhZyYBkuGEyXTXDpwKvUxp2XYzygVEA/edit |
+| PF1F | https://script.google.com/macros/s/AKfycbyqgRvKpyzakyNUwCPm9VWRYefZKlREiYZ_LJczamxfkqhs1MAMbC87hfJQgJXvv4Eg/exec | https://docs.google.com/spreadsheets/d/1gN85OIO-P4Ez6-QcbvlN_ir5eAQ0jX_rcVS3LltAT_0/edit （「PUMA F1 27FW 坐定單 線上訂單」，暫放 marc_wang@emers.com 名下，非系統帳號） |
 
 2026-11-12 起，後台試算表與 Apps Script 改在系統帳號 `emerswhlsystem.marc@gmail.com` 名下（舊表仍可能留在 `marc_wang@emers.com`，不要再用搬家前的表或舊部署網址）。明細見 `emers-whl-system` 的 `docs/SYSTEM_MAILBOX.md`。上面的 SUBMIT_URL 是 2026-11-19 從各 repo GitHub 預設分支 `config.js` 讀到的；試算表 ID 以系統帳號那份與 `tools/preorders_sync.py` 為準。Apps Script 專案列表：https://script.google.com/home/my
 
@@ -338,6 +340,7 @@ Excel 訂單本「總表」有同樣的分頁、大類、系列（款色數、�
 ## 11. 變更紀錄
 
 | 日期 | AI | 系統 | 內容 | commit |
+| 2026-12-01 | Claude | PF1F | 新建 PUMA F1 27FW 坐定單並上線：13 款色（Ferrari 6、McLaren 7；新加坡／墨西哥／巴西／拉斯維加斯站），由 27SS 現貨站拿掉扣量改成不限量坐定單；試算表＋Apps Script「PUMA F1 27FW 坐定單 收單」v1（marc_wang@emers.com 名下，執行身分：我、存取：任何人；ADMIN_KEY 未設，管理者走 WHL 會員票）；交單 5 折；內部站 emers-whl-system 已掛 `puma-f1-27fw` | puma-f1-27fw-order 631622a；emers-whl-system e2800e9 |
 |---|---|---|---|---|
 | 2026-11-23 | Claude | DSTC | 系列分頁順序改成 RUNNING、INSPIRED、TRAINING…（TRAINING 移到第三，預設選取不變）；系列篩選按鈕放大（桌機 14px、手機／側欄 13px）；新增右上「季節商品資訊」面板（`story.js`，比照 BY 27FW：上市節奏表＋服裝／配件／鞋款系列卡），handoff 第 0 節加「每套訂貨站都要有季節商品資訊」 | （本次） |
 | 2026-11-23 | Claude | DSTC | 待確認組盡量上線：DSTC_RPN 11 款色（不一定正確）、DSTC_RPS 26 款同款樣品照，借圖新增 6 款色；index.html 套用與黃字顯示；rp.js?v=20261123b | （本次） |
