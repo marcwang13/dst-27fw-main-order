@@ -371,6 +371,16 @@ main{padding-block:12px}
 .story .scard{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:10px 12px}
 .story .scard h4{margin:0 0 4px;font-size:13px;color:var(--acc)}
 .story .scard ul{margin:0;padding-left:16px;font-size:12.5px;line-height:1.6}
+.story .sgal{display:flex;gap:6px;overflow-x:auto;margin:2px 0 8px;padding-bottom:2px}
+.story .sgi{flex:none;height:78px;padding:0;border:1px solid var(--line);border-radius:3px;background:#fff;cursor:zoom-in;overflow:hidden}
+.story .sgi img{display:block;height:100%;width:auto}
+.story .sgp{flex:none;width:96px;padding:0 0 4px;border:1px solid var(--line);border-radius:3px;background:#fff;cursor:zoom-in;overflow:hidden;font:inherit;font-size:11px;color:var(--muted);text-align:center}
+.story .sgp img{display:block;width:100%;height:84px;object-fit:contain;background:#fff;margin-bottom:3px}
+.story .sgi:hover,.story .sgp:hover{border-color:var(--acc)}
+.szm{position:fixed;inset:0;z-index:200;background:rgba(10,16,30,.82);display:flex;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.szb{position:relative;max-width:min(1300px,96vw);max-height:92vh;background:#fff;border-radius:4px;padding:8px;cursor:default;display:flex;flex-direction:column}
+.szb img{display:block;max-width:100%;max-height:calc(92vh - 50px);object-fit:contain;margin:0 auto}
+.szc{padding:6px 4px 0;font-size:13px;color:#1c2333}
 .story .sfoot{margin:16px 0 0;font-size:12px;color:var(--muted)}
 @media (max-width:640px){.story .scards{grid-template-columns:1fr}}
 .phead .x{margin-left:auto}
@@ -699,7 +709,7 @@ tfoot td{font-weight:700;background:var(--sunk)}
 <script src="pc.js?v=20261118d"></script>
 <script src="rp.js?v=20261123b"></script>
 <script src="ref.js?v=20261119u"></script>
-<script src="story.js?v=20261123a"></script>
+<script src="story.js?v=20261204a"></script>
 <script>
 (function(){
 const ITEMS = window.SDR_ITEMS || [];
@@ -1327,10 +1337,27 @@ async function adminSubmit(){
 const VIEWS=['order','mine','admin'];
 function setView(v){ VIEWS.forEach(x=>{ $('#view-'+x).hidden=x!==v; $('#v-'+x).setAttribute('aria-pressed',x===v); }); $('#tally').hidden=v!=='order'; document.body.style.paddingBottom=v==='order'?'':'24px'; if(v==='mine') startMine(); if(v==='admin') startAdmin(); window.scrollTo({top:0}); }
 VIEWS.forEach(v=>$('#v-'+v).addEventListener('click',()=>setView(v)));
+// 季節商品資訊圖文：sx＝系列圖（series/），pick＝'分頁|系列' 自動抓該系列有圖的商品（同款只取一張，每系列最多 2 款）
+function storyPicks(key){
+  const [sh,th]=key.split('|'); const seen=new Set(), out=[];
+  for(const it of ITEMS){ if(it.sheet!==sh||it.theme!==th||seen.has(it.style)) continue; const h=(it.photos&&it.photos[0])||it.doll; if(!h||!hasImg(h)) continue; seen.add(it.style); out.push({h,cap:th,nm:it.zh}); if(out.length>=2) break; }
+  return out;
+}
+function storyGal(c){
+  const sx=(c.sx||[]).map(n=>`<button class="sgi" data-szx="${esc(sxName(n))}" data-cap="${esc(c.t+' 款式總覽')}"><img src="${sxName(n)}" alt="${esc(c.t)}" loading="lazy" decoding="async"></button>`);
+  const pk=(c.pick||[]).flatMap(storyPicks).map(p=>`<button class="sgp" data-szx="${esc(big(p.h))}" data-cap="${esc(p.cap+'｜'+p.nm)}"><img src="${big(p.h)}" alt="${esc(p.nm)}" loading="lazy" decoding="async"${IMG[p.h]?` onerror="this.onerror=null;this.src='${IMG[p.h]}'"`:''}><span>${esc(p.cap)}</span></button>`);
+  return (sx.length||pk.length)?`<div class="sgal${pk.length?' p':''}">${sx.concat(pk).join('')}</div>`:'';
+}
+$('#overlay').addEventListener('click',e=>{
+  const z=e.target.closest('.szm'); if(z){ if(e.target.closest('[data-szclose]')||e.target===z) z.remove(); return; }
+  const b=e.target.closest('[data-szx]'); if(!b) return;
+  const d=document.createElement('div'); d.className='szm'; d.innerHTML=`<div class="szb" role="dialog" aria-label="放大圖片"><button class="zm-x" data-szclose aria-label="關閉">×</button><img src="${b.dataset.szx}" alt=""><div class="szc">${esc(b.dataset.cap||'')}</div></div>`;
+  $('#overlay').appendChild(d);
+});
 function storyHTML(){
   const D=(window.DST_STORY&&window.DST_STORY.season)||null; if(!D) return '<p>季節商品資訊整理中。</p>';
   const tbl=t=>`<div class="tbl"><table><thead><tr>${t.head.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-  return `<div class="story"><p class="lead">${esc(D.lead)}</p>${D.sections.map(sec=>`<h3>${esc(sec.h)}</h3>${sec.note?`<p class="snote">${esc(sec.note)}</p>`:''}${sec.table?tbl(sec.table):''}${sec.cards?`<div class="scards">${sec.cards.map(c=>`<div class="scard"><h4>${esc(c.t)}</h4><ul>${c.b.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>`).join('')}</div>`:''}`).join('')}<p class="sfoot">${esc(D.foot||'')}</p></div>`;
+  return `<div class="story"><p class="lead">${esc(D.lead)}</p>${D.sections.map(sec=>`<h3>${esc(sec.h)}</h3>${sec.note?`<p class="snote">${esc(sec.note)}</p>`:''}${sec.table?tbl(sec.table):''}${sec.cards?`<div class="scards">${sec.cards.map(c=>`<div class="scard"><h4>${esc(c.t)}</h4>${storyGal(c)}<ul>${c.b.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>`).join('')}</div>`:''}`).join('')}<p class="sfoot">${esc(D.foot||'')}</p></div>`;
 }
 function openStory(){ $('#overlay').innerHTML=`<div class="scrim"><div class="panel" role="dialog" aria-label="季節商品資訊"><div class="phead"><h2>${esc((window.DST_STORY&&window.DST_STORY.season.title)||'季節商品資訊')}</h2><button class="btn sm x" data-close>關閉</button></div>${storyHTML()}</div></div>`; }
 $('#v-story').addEventListener('click',openStory);
