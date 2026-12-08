@@ -2,7 +2,7 @@
 
 > **這份文件是唯一正本**，只維護在 `marcwang13/dst-27fw-main-order` 的 `ORDER_SYSTEMS_HANDOFF.md`。其他訂貨 repo（SDR、DST Early Buy、BY 27SS、BY 27FW，以及後來的 WAAC）裡的同名檔只指向這裡，不要再各寫一份完整副本。
 > 給接手的 AI：這份文件描述艾盟仕（EMERS GROUP）批發事業處各套經銷線上訂貨系統的完整現況。讀完這份，再讀範本 repo 的程式碼，就能接手維護、修改或複製新品牌。
-> 文件更新：2026-12-08 13:20（Asia/Taipei，Grok Bot；PXG FW27 整合 GTM 簡報）。以 GitHub 本 repo 最新 commit 為準；文件和程式碼衝突時，相信程式碼，並回報差異。
+> 文件更新：2026-12-08 14:40（Asia/Taipei，Grok Bot；DAKINE S28/F28 全新經銷訂貨上線，舊版 dk-s28f28-order 已刪除；15:30 補型錄裁圖）。以 GitHub 本 repo 最新 commit 為準；文件和程式碼衝突時，相信程式碼，並回報差異。
 
 ## 0. 先知道這些
 
@@ -37,6 +37,7 @@ Marc 同時用 Claude 和 Grok Bot 維護這些訂貨系統，一次只會有一
 | BYF | BLACK YAK 27FW | 未完成（已上線，未正式開放） | https://marcwang13.github.io/by-27fw-order/ | marcwang13/by-27fw-order | 680 款色（2026-11-13 變更紀錄；舊表寫的 150／148 已過時） | `BYF27-` | `#141414` 黑 | `byf-` |
 | PF1F | PUMA F1 27FW 坐定單（27 下半季分站特別版，一般預訂、不限量） | 上線收單中（2026-12-01；截止日未定） | https://marcwang13.github.io/puma-f1-27fw-order/ | marcwang13/puma-f1-27fw-order | 13／13 | `PF1F27-` | `#c8102e` 紅 | `pf1-27fw-`／`pf1f-` |
 | PXG | PXG FW27 經銷訂貨（原廠 FW27 Partner order list，照 DSTC 架構；已掛 WHL 內部站，收單待開通） | 建置中（台灣定價待定、網頁不顯示價格；`config.js` SUBMIT_URL 空＝傳單模式） | https://marcwang13.github.io/pxg-fw27-order/ | marcwang13/pxg-fw27-order | 368／175 | `PXG27-` | `#111111` 黑 | `pxg-` |
+| DAKINE | DAKINE S28/F28 經銷訂貨（Dakine 台灣訂單本＋原廠 SPRING/FALL 2028 型錄，照 DSTC 架構；**取代舊版 `dk-s28f28-order`**；WHL 內部站 `dakine-s28f28`，傳單模式・收單待開通） | 上線（2026-12-08；顯示台灣建議售價，42 款色定價待定；到貨月份待原廠；`config.js` SUBMIT_URL 空＝傳單模式） | https://marcwang13.github.io/dakine-s28f28-order/ | marcwang13/dakine-s28f28-order | 1,183／488 | `DK28-` | `#1d1d1b` 炭黑＋`#a63a17` 鏽橘 | `dks28-` |
 
 另有 `marcwang13/dst-27fw-ftw-order`（DESCENTE 27FW 鞋類，https://marcwang13.github.io/dst-27fw-ftw-order/），各份交接副本都沒列這套，這裡不另寫完整說明；細節以該 repo 與 `emers-whl-system` 為準。
 
@@ -52,6 +53,8 @@ Marc 同時用 Claude 和 Grok Bot 維護這些訂貨系統，一次只會有一
 | BYS | https://script.google.com/macros/s/AKfycbwP84Djd2jZP7VGq1Gxmd_YoraTY1p0nFPNNVWkcgXPNlISX7Dj7vn3EtISkIPQL61gaQ/exec | https://docs.google.com/spreadsheets/d/1Z2UpiXz4dZZvuXFO7AeLsQTjIH0eY_sEaOt-N6Kx-SE/edit |
 | BYF | https://script.google.com/macros/s/AKfycbzcL9SX9r67Eot15i-06QlKfDT2yf-XXw57AbmKLodejvJ7tseMEUI-2lO5aLYu-t8ILQ/exec | https://docs.google.com/spreadsheets/d/1LpGzpLezmmh1uhZyYBkuGEyXTXDpwKvUxp2XYzygVEA/edit |
 | PF1F | https://script.google.com/macros/s/AKfycbyqgRvKpyzakyNUwCPm9VWRYefZKlREiYZ_LJczamxfkqhs1MAMbC87hfJQgJXvv4Eg/exec | https://docs.google.com/spreadsheets/d/1gN85OIO-P4Ez6-QcbvlN_ir5eAQ0jX_rcVS3LltAT_0/edit （「PUMA F1 27FW 坐定單 線上訂單」，暫放 marc_wang@emers.com 名下，非系統帳號） |
+| DAKINE（新） | 無（傳單模式，經銷商下載 Excel 訂單本傳給業務） | 無 |
+| DAKINE（舊，已停用） | 舊版 `dk-s28f28-order` 的 Apps Script「DAKINE S28/F28 收單」 | 試算表「DAKINE S28/F28 線上訂單」（2026-12-08 匯出檢查：只有標題列，0 筆訂單）；2026-12-08 15:09 已刪除：舊 repo 刪除、試算表（含綁定的 Apps Script）移到垃圾桶 |
 
 2026-11-12 起，後台試算表與 Apps Script 改在系統帳號 `emerswhlsystem.marc@gmail.com` 名下（舊表仍可能留在 `marc_wang@emers.com`，不要再用搬家前的表或舊部署網址）。明細見 `emers-whl-system` 的 `docs/SYSTEM_MAILBOX.md`。上面的 SUBMIT_URL 是 2026-11-19 從各 repo GitHub 預設分支 `config.js` 讀到的；試算表 ID 以系統帳號那份與 `tools/preorders_sync.py` 為準。Apps Script 專案列表：https://script.google.com/home/my
 
@@ -315,6 +318,16 @@ Excel 訂單本「總表」有同樣的分頁、大類、系列（款色數、�
 | 入口讀訂單 | 入口網站**伺服器端**打 `GET <exec>?action=list&key=<ADMIN_KEY>` | ADMIN_KEY 只能放伺服器端 |
 | 統一登入 | 四套 AUTH_SECRET 設成同一組（token 就能共用，但 localStorage key 不同，前端也要改成讀同一個 key），或改由入口網站發 token | 要改程式 |
 
+### DAKINE S28/F28 經銷訂貨（新版 `dakine-s28f28-order`，2026-12-08，Grok Bot）
+- 上線：https://marcwang13.github.io/dakine-s28f28-order/（GitHub Pages，main／root）。2026-12-08 14:30（台北）重新 clone 比對：上傳清單 262 檔中 261 檔與本機 `/workspace/dakine-order/site/` 逐位元相同，只有 `.gitignore`（`sources/`、`*.dstc_base`、`__pycache__/`）沒上傳；repo 裡沒有訂單本 xlsx。首頁、data.js、big/ 圖都回 200。
+- 前台：照 DSTC 架構，用 PXG FW27 的 `tools/adapt_from_dstc.py` 改寫；1,183 款色／488 款；分頁 生活系列 228／旅行箱袋 69／帽款 24／衝浪 209／單車 102／雪地 551；13 大類；性別 中性 1045／女 90／兒童 48；季別 S28 春夏 569／F28 秋冬 563／季別待確認 51。
+- 價格：訂單本「(EX Asia)TWN SRP22」＝台灣建議售價（NT$），1,141 款色有價；≤90 是佔位數字，當「定價待定」（42 款色）。
+- [ ] 到貨月份：原廠型錄只有 SPRING 2028／FALL 2028，沒有月份，網頁不放任何原廠日期；原廠給月份後在 `mon` 填「ETA X月」（原廠月份＋1）。
+- [ ] 款式圖：配色名稱完全對上才放，297 款色有圖＝dakine.com 高解析圖 211＋型錄 PDF 原生解析度裁圖 86（約 100～330px、不放大；`tools/match/catalog_map.json`＋`catalog_crops/`，有官網圖時以官網圖取代）。沒圖 886 款色（含雪地 474，型錄沒收雪地）在 `tools/match/款式圖待補清單.tsv`，其餘多是訂單本配色名與型錄／官網色名不同（例：365 Backpack 21L 的 NEON GREEN／GERANIUM／WILDWOOD），要原廠給單色圖。新增圖與 README 在暫存 `/workspace/dakine-upload2/`（2026-12-08 15:30 上傳）。
+- [ ] 收單：傳單模式，沒有 Apps Script／後台試算表。開通時照 DSTC 建，網址填 `config.js`；WHL 內部站把試算表 ID 填進 `tools/preorder_counts.py`、`tools/preorders_sync.py`、`internal/preorder-view.js`，03 卡片／結構圖換回一般卡片。
+- 舊版 `dk-s28f28-order`：已從 WHL 內部站移除（2026-12-08，`emers-whl-system` 84ce789），內部站改指新站。舊 repo 已刪除（2026-12-08 15:09，Marc 指示），試算表「DAKINE S28/F28 線上訂單」連同綁定的 Apps Script「DAKINE S28/F28 收單」已移到 emerswhlsystem.marc 的垃圾桶（30 天後永久刪除）；刪前匯出檢查 0 筆訂單。
+- 重建：`tools/build_data.py`（訂單本 → `tools/match/base.json`）→ `tools/apply_web.py`（配 dakine.com 圖、材質 → data.js、imgs.js、big/）→ `tools/series_pages.py`（型錄頁 → series/）→ `tools/adapt_from_dstc.py`（DSTC base → index.html）。訂單本原檔在 `sources/`，不進 repo。
+
 ### 其他
 - **SDR 交單檔少 10 件**：「森富」訂單有一筆 `sku＝待確認`（配件、FREE SIZE、10 件、單價 3,280，零售 32,800）在 data.js 找不到商品，`hoUnits()` 會略過，交單檔總計 6,775 件／40,746,400，比 list API 少 10 件／32,800。`handoffCheck` 只比對訂單件數 vs 明細件數，抓不到這種情況。要請 Marc 確認這筆是什麼商品，改成正確 SKU；或之後在 `handoffCheck` 加「明細找不到商品」的提示。
 - 同一張「森富」單有 LH0179 Presidio 球鞋 7W 2 件，但該款色只開 8W～12W（可能是客人匯入或業務改的），請確認。
@@ -346,6 +359,7 @@ Excel 訂單本「總表」有同樣的分頁、大類、系列（款色數、�
 | 2026-12-08 | Claude | PXG | 新建 PXG FW27 經銷線上訂貨（照 DSTC 架構，368 款色／175 款，Drop 1–7（無 Drop 4）分頁，原廠 Size index 尺寸，Excel 訂單本、下單分析、Code.gs 收單程式）；卡片只標 Drop 不放上市日期（Marc 12/08）；款式圖放大＋銳化、多色圖裁單色（pc.js）。本列由 Grok Bot 補記 | d42b067、695867e、291e514、75d35dc（pxg-fw27-order） |
 | 2026-12-01 | Claude | PF1F | 新建 PUMA F1 27FW 坐定單並上線：13 款色（Ferrari 6、McLaren 7；新加坡／墨西哥／巴西／拉斯維加斯站），由 27SS 現貨站拿掉扣量改成不限量坐定單；試算表＋Apps Script「PUMA F1 27FW 坐定單 收單」v1（marc_wang@emers.com 名下，執行身分：我、存取：任何人；ADMIN_KEY 未設，管理者走 WHL 會員票）；交單 5 折；內部站 emers-whl-system 已掛 `puma-f1-27fw` | puma-f1-27fw-order 631622a；emers-whl-system e2800e9 |
 |---|---|---|---|---|
+| 2026-12-08 | Grok Bot | DAKINE | 全新 DAKINE S28/F28 經銷訂貨上線（`dakine-s28f28-order`，照 DSTC 架構，PXG 的 adapt_from_dstc.py 改寫）：1,183 款色／488 款，分頁 生活系列／旅行箱袋／帽款／衝浪／單車／雪地，13 大類，季別 S28 春夏／F28 秋冬（到貨月份待原廠，不放原廠日期），台灣建議售價（≤90 佔位＝定價待定 42 款色），dakine.com 材質中文 797 款色＋尺寸重量；款式圖配色完全對上才放（初版 dakine.com 高解析圖 211 款色；之後補型錄裁圖 86 款色＝297 款色，2026-12-08 15:30 上傳），其餘 972 款色（補後 886）列 `tools/match/款式圖待補清單.tsv`；型錄系列頁 48 張（遮日期／價格）；傳單模式、無登入／管理入口。上傳檔逐位元比對 261／262 相同（只缺 `.gitignore`）。WHL 內部站舊 `dk-s28` 換成 `dakine-s28f28`（傳單模式・收單待開通，權限沿用 `pre.dk28`），內部站 v=20261208143518，舊版 `dk-s28f28-order` 從內部站下架。舊 repo、試算表「DAKINE S28/F28 線上訂單」（0 筆訂單）、Apps Script「DAKINE S28/F28 收單」已依 Marc 指示刪除（repo 刪除、試算表進垃圾桶） | 84ce789（emers-whl-system）；dakine-s28f28-order 861544d |
 | 2026-11-23 | Claude | DSTC | 系列分頁順序改成 RUNNING、INSPIRED、TRAINING…（TRAINING 移到第三，預設選取不變）；系列篩選按鈕放大（桌機 14px、手機／側欄 13px）；新增右上「季節商品資訊」面板（`story.js`，比照 BY 27FW：上市節奏表＋服裝／配件／鞋款系列卡），handoff 第 0 節加「每套訂貨站都要有季節商品資訊」 | （本次） |
 | 2026-11-23 | Claude | DSTC | 待確認組盡量上線：DSTC_RPN 11 款色（不一定正確）、DSTC_RPS 26 款同款樣品照，借圖新增 6 款色；index.html 套用與黃字顯示；rp.js?v=20261123b | （本次） |
 | 2026-11-23 | Claude | DSTC | 實體圖第二批：原廠補拍 841 張比對後新增 270 款色／516 張（rp_b*，LINE 原檔不重壓），rp.js 合併 DSTC_RP／DSTC_RPI，DSTC_RPB 重算 143→276；待確認 16 組 pending_b.csv。寄信附檔 Excel 改分級（300px→220px→不放實體圖）避免超過 15MB；rp.js 版本參數改 20261123a | e09ea4e＋（本次） |
