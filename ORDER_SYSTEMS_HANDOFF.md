@@ -2,7 +2,7 @@
 
 > **這份文件是唯一正本**，只維護在 `marcwang13/dst-27fw-main-order` 的 `ORDER_SYSTEMS_HANDOFF.md`。其他訂貨 repo（SDR、DST Early Buy、BY 27SS、BY 27FW，以及後來的 WAAC）裡的同名檔只指向這裡，不要再各寫一份完整副本。
 > 給接手的 AI：這份文件描述艾盟仕（EMERS GROUP）批發事業處各套經銷線上訂貨系統的完整現況。讀完這份，再讀範本 repo 的程式碼，就能接手維護、修改或複製新品牌。
-> 文件更新：2026-11-23 14:16（Asia/Taipei，Grok Bot；2XU H2-27 已上線並開通收單）。以 GitHub 本 repo 最新 commit 為準；文件和程式碼衝突時，相信程式碼，並回報差異。
+> 文件更新：2026-12-08 13:10（Asia/Taipei，Grok Bot；PXG FW27 整合 GTM 簡報）。以 GitHub 本 repo 最新 commit 為準；文件和程式碼衝突時，相信程式碼，並回報差異。
 
 ## 0. 先知道這些
 
@@ -36,6 +36,7 @@ Marc 同時用 Claude 和 Grok Bot 維護這些訂貨系統，一次只會有一
 | BYS | BLACK YAK 27SS | 未完成（已上線，未正式開放） | https://marcwang13.github.io/by-27ss-order/ | marcwang13/by-27ss-order | 747／349 | `BYS27-` | `#141414` 黑 | `bys-` |
 | BYF | BLACK YAK 27FW | 未完成（已上線，未正式開放） | https://marcwang13.github.io/by-27fw-order/ | marcwang13/by-27fw-order | 680 款色（2026-11-13 變更紀錄；舊表寫的 150／148 已過時） | `BYF27-` | `#141414` 黑 | `byf-` |
 | PF1F | PUMA F1 27FW 坐定單（27 下半季分站特別版，一般預訂、不限量） | 上線收單中（2026-12-01；截止日未定） | https://marcwang13.github.io/puma-f1-27fw-order/ | marcwang13/puma-f1-27fw-order | 13／13 | `PF1F27-` | `#c8102e` 紅 | `pf1-27fw-`／`pf1f-` |
+| PXG | PXG FW27 經銷訂貨（原廠 FW27 Partner order list，照 DSTC 架構） | 建置中（台灣定價待定、網頁不顯示價格；`config.js` SUBMIT_URL 空＝傳單模式） | https://marcwang13.github.io/pxg-fw27-order/ | marcwang13/pxg-fw27-order | 368／175 | `PXG27-` | `#111111` 黑 | `pxg-` |
 
 另有 `marcwang13/dst-27fw-ftw-order`（DESCENTE 27FW 鞋類，https://marcwang13.github.io/dst-27fw-ftw-order/），各份交接副本都沒列這套，這裡不另寫完整說明；細節以該 repo 與 `emers-whl-system` 為準。
 
@@ -340,6 +341,8 @@ Excel 訂單本「總表」有同樣的分頁、大類、系列（款色數、�
 ## 11. 變更紀錄
 
 | 日期 | AI | 系統 | 內容 | commit |
+| 2026-12-08 | Grok Bot | PXG | 整合原廠 FW27 PXG CONVENTION／GTM UPDATE 簡報＋展示間 ZONE 1–5 文字：`mon`＝ETA 到台月份（原廠 Global Retail intro date＋1：D1/D2 9月、D3 10月、D5 11月、D6 12月、D7 1月，只在下單分析與資料待更新說明，卡片仍只標 Drop）；`theme`＝ZERO-G／ZEN-O（GENO MA-1）／RICON／喀什米爾／無壓條拉鍊 33 款色，系列介紹出 DSTC 式主題卡（`THEME_BODY`／`THEME_KEY`）；商品特色補簡報說明；季節商品資訊加原廠波段、設計方向與配色、FRANCHISE、喀什米爾擴充、YKK AiryString、DARKNESS 新副線（另開 spot 單）。Drop 形象圖改用簡報 Pinnacle 娃娃圖原檔 `series/l1–l7`，移除展示間手機翻拍 z1–z5。Marc 12/08 新給的 xlsx 重跑 build_data 與現行完全相同（無價格）；款式圖原廠內嵌圖本身就小，96 款／209 款色單色高度 <250px，清單 `tools/match/lowres_images.tsv`，需原廠高解析 2D 圖。新增 `tools/apply_deck.py`（接在 build_data 後跑）。PXG FW27 尚未加到 WHL 內部站 | 98f27ba（pxg-fw27-order） |
+| 2026-12-08 | Claude | PXG | 新建 PXG FW27 經銷線上訂貨（照 DSTC 架構，368 款色／175 款，Drop 1–7（無 Drop 4）分頁，原廠 Size index 尺寸，Excel 訂單本、下單分析、Code.gs 收單程式）；卡片只標 Drop 不放上市日期（Marc 12/08）；款式圖放大＋銳化、多色圖裁單色（pc.js）。本列由 Grok Bot 補記 | d42b067、695867e、291e514、75d35dc（pxg-fw27-order） |
 | 2026-12-01 | Claude | PF1F | 新建 PUMA F1 27FW 坐定單並上線：13 款色（Ferrari 6、McLaren 7；新加坡／墨西哥／巴西／拉斯維加斯站），由 27SS 現貨站拿掉扣量改成不限量坐定單；試算表＋Apps Script「PUMA F1 27FW 坐定單 收單」v1（marc_wang@emers.com 名下，執行身分：我、存取：任何人；ADMIN_KEY 未設，管理者走 WHL 會員票）；交單 5 折；內部站 emers-whl-system 已掛 `puma-f1-27fw` | puma-f1-27fw-order 631622a；emers-whl-system e2800e9 |
 |---|---|---|---|---|
 | 2026-11-23 | Claude | DSTC | 系列分頁順序改成 RUNNING、INSPIRED、TRAINING…（TRAINING 移到第三，預設選取不變）；系列篩選按鈕放大（桌機 14px、手機／側欄 13px）；新增右上「季節商品資訊」面板（`story.js`，比照 BY 27FW：上市節奏表＋服裝／配件／鞋款系列卡），handoff 第 0 節加「每套訂貨站都要有季節商品資訊」 | （本次） |
