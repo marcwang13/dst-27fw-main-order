@@ -2,7 +2,7 @@
 
 > **這份文件是唯一正本**，只維護在 `marcwang13/dst-27fw-main-order` 的 `ORDER_SYSTEMS_HANDOFF.md`。其他訂貨 repo（SDR、DST Early Buy、BY 27SS、BY 27FW，以及後來的 WAAC）裡的同名檔只指向這裡，不要再各寫一份完整副本。
 > 給接手的 AI：這份文件描述艾盟仕（EMERS GROUP）批發事業處各套經銷線上訂貨系統的完整現況。讀完這份，再讀範本 repo 的程式碼，就能接手維護、修改或複製新品牌。
-> 文件更新：2026-12-08 14:40（Asia/Taipei，Grok Bot；DAKINE S28/F28 全新經銷訂貨上線，舊版 dk-s28f28-order 已刪除；15:30 補型錄裁圖）。以 GitHub 本 repo 最新 commit 為準；文件和程式碼衝突時，相信程式碼，並回報差異。
+> 文件更新：2026-12-08 14:40（Asia/Taipei，Grok Bot；DAKINE S28/F28 全新經銷訂貨上線，舊版 dk-s28f28-order 已刪除；15:30 補型錄裁圖）。以 GitHub 本 repo 最新 commit 為準；文件和程式碼衝突時，相信程式碼，並回報差異。（2026-12-09 16:40 追加：13 站手機版優化，見第 11 節最新一列。）
 
 ## 0. 先知道這些
 
@@ -357,6 +357,7 @@ Excel 訂單本「總表」有同樣的分頁、大類、系列（款色數、�
 ## 11. 變更紀錄
 
 | 日期 | AI | 系統 | 內容 | commit |
+| 2026-12-09 | Grok Bot | 全部 13 個收單站（dst-27fw-main、dakine-s28f28、pxg-fw27、2xu-h227、sdr-fw27、dst-27fw、dst-27fw-ftw、waac-fw26-stock、by-27fw、by-27ss、puma-f1-27fw、puma-f1-27ss-stock、dsg-27q3q4） | **手機版優化**（Marc：畫面太大、不直覺，看過示意圖後「照圖上線」）：每站 index.html 的 `</head>` 前塞一段 `<!--WHL-MOBILE-START--><style id="whl-mobile">…</style><script>…</script><!--WHL-MOBILE-END-->`，只在 ≤760px 生效，桌機不變。內容：頂欄與四個分頁收成一列；左側目錄預設收合（JS 載入後收，點開後框內捲動）；合計列 133→73px；輸入框 16px（避免 iOS 放大）、小按鈕 ≥36px；商品列與縮圖縮小（縮圖 84px、數量框 44×38）；總覽 KPI 三欄。原型與套用腳本在 WHL repo 外的 `/workspace/whl-mobile/proto/brand/mobile-patch.{css,js}`、`diffs/apply_brand_patch.py`（可重複執行，更新時整段換掉）。**新品牌站範本（本 repo index.html）已含這段，之後複製新品牌會自動帶。** 這個環境對這些 repo git push 會 403，所以只改 index.html 並放在暫存資料夾，由 Marc 用 GitHub 網頁上傳（每個 repo 只改 index.html 一個檔）；本列在本 repo 同一批上傳。**待辦：**13 站上傳完要 clone 新的 cmp 核對；真機 iOS Safari 尚未驗證（只用 Playwright 390／360）。WHL 內部站同日套用另一份樣式（見 emers-whl-system 的 SYSTEM_SUMMARY／HANDOFF）。 | 待上傳（無 commit） |
 | 2026-12-09 | Claude | 全部收單站 | 放大檢視加「⛶ 整張放大」（Marc：不是細節放大，是整張圖撐滿畫面看）：右下工具列第 5 顆，切換 `#overlay.zbig`（視窗 98vw×96vh，手機全螢幕），再按「↙ 還原大小」；切上一張／下一張維持放大，關掉重開恢復原尺寸。`zmBig()`／`zmIsBig()`，12 站同步 | （本次） |
 | 2026-12-09 | Claude | 全部收單站 | 功能同步：①價格顯示新版（款式標頭右上大字台灣建議售價＋「N 色同價」、顏色列小計帶金額、每款最下面「本款合計」；同款各色價不同時才在顏色列標價；不顯示前代價格）DSTC 架構 7 站（DSTC、2XU、PXG、PF1 27SS、PF1F、DAKINE、DSG），SDR 架構 5 站（SDR、DST、DST FTW、BYS、BYF）改成大字 NT$＋小計金額；②放大檢視右下角 縮小／比例／放大／下載＋拖曳、滾輪、雙擊（原本只有 DSG）補到其他 11 站；③右上「季節商品資訊」補上 DST FTW、2XU、PF1 27SS（`story.js`，`window.SEASON_STORY`）。腳本 `port_price.py`／`port_zoom.py`／`port_story.py` 邏輯寫進 brand-order-system skill | （本次） |
 | 2026-12-09 | Claude | DSTC | 套原廠 27Q3Q4 DST APP 1st ORDER（1208 WHSL）：`tools/main_order_1208/apply_1208.py`。服裝 236 款／531 款色以原廠表為準（款號 Pre→Final、顏色、台灣建議售價 TW-SRP、韓幣 krw、月份＝韓國月＋1、性別、布料／填充／中性版型、英文品名）；原廠表沒有的服裝 83 款整款拿掉、101 款拿掉部分顏色（清單 `dropped_1208.json`）；Change comment 翻中文放 `chg`，卡片與 Excel 備註顯示「原廠變更」；新款／換色／改設計 121 款款式圖換成訂單表 Final CAD（`big/f*.jpg`，拿掉舊裁切框）；換色新 id 借舊色實拍 87 筆（DSTC_RPB）。改名款保留 `pre`（RPS／過往參考用舊款號查），另開款號用 `from`。網頁開始顯示台幣價、零售金額，ACC／FTW 價格 0＝台灣定價待定。Code.gs 欄名改台幣（**還沒貼進 Apps Script 部署**）。原廠表 SS322PSK73 BRWN 重複兩列，第二列依備註當 BLK0（卡片註明待確認） | （本次） |
