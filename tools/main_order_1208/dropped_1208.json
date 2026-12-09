@@ -1,0 +1,2347 @@
+[
+ {
+  "id": "SS321NJK91-BLK0",
+  "style": "SS321NJK91",
+  "sheet": "NEO-ARCHIVE",
+  "zh": "WINDSTOPPER 男款長版外套",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS321NJK91-NAVY",
+  "style": "SS321NJK91",
+  "sheet": "NEO-ARCHIVE",
+  "zh": "WINDSTOPPER 男款長版外套",
+  "cc": "NAVY"
+ },
+ {
+  "id": "SS311NJK92-BLK0",
+  "style": "SS311NJK92",
+  "sheet": "NEO-ARCHIVE",
+  "zh": "GORE-TEX 男款短版外套",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS311NJK92-NAVY",
+  "style": "SS311NJK92",
+  "sheet": "NEO-ARCHIVE",
+  "zh": "GORE-TEX 男款短版外套",
+  "cc": "NAVY"
+ },
+ {
+  "id": "SS321NJK93-BLK0",
+  "style": "SS321NJK93",
+  "sheet": "NEO-ARCHIVE",
+  "zh": "WINDSTOPPER 男款 Active Insulation 保暖外套",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS321NJK93-NAVY",
+  "style": "SS321NJK93",
+  "sheet": "NEO-ARCHIVE",
+  "zh": "WINDSTOPPER 男款 Active Insulation 保暖外套",
+  "cc": "NAVY"
+ },
+ {
+  "id": "SS321NJK93-ORG0",
+  "style": "SS321NJK93",
+  "sheet": "NEO-ARCHIVE",
+  "zh": "WINDSTOPPER 男款 Active Insulation 保暖外套",
+  "cc": "ORG0"
+ },
+ {
+  "id": "SS321NWV91-BLK0",
+  "style": "SS321NWV91",
+  "sheet": "NEO-ARCHIVE",
+  "zh": "WINDSTOPPER 男款 Active Insulation 保暖背心",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS321NWV91-NAVY",
+  "style": "SS321NWV91",
+  "sheet": "NEO-ARCHIVE",
+  "zh": "WINDSTOPPER 男款 Active Insulation 保暖背心",
+  "cc": "NAVY"
+ },
+ {
+  "id": "SS321NWV91-ORG0",
+  "style": "SS321NWV91",
+  "sheet": "NEO-ARCHIVE",
+  "zh": "WINDSTOPPER 男款 Active Insulation 保暖背心",
+  "cc": "ORG0"
+ },
+ {
+  "id": "SS321NPT91-BLK0",
+  "style": "SS321NPT91",
+  "sheet": "NEO-ARCHIVE",
+  "zh": "WINDSTOPPER 男款長褲",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS321NPT91-NAVY",
+  "style": "SS321NPT91",
+  "sheet": "NEO-ARCHIVE",
+  "zh": "WINDSTOPPER 男款長褲",
+  "cc": "NAVY"
+ },
+ {
+  "id": "SS323NCP91-BLK0",
+  "style": "SS323NCP91",
+  "sheet": "NEO-ARCHIVE",
+  "zh": "WINDSTOPPER NEO 護耳帽",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS323NCP91-NVY0",
+  "style": "SS323NCP91",
+  "sheet": "NEO-ARCHIVE",
+  "zh": "WINDSTOPPER NEO 護耳帽",
+  "cc": "NVY0"
+ },
+ {
+  "id": "SS323NGL93-BLK0",
+  "style": "SS323NGL93",
+  "sheet": "NEO-ARCHIVE",
+  "zh": "WINDSTOPPER NEO 手套",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS311TTS72-IVY0",
+  "style": "SS311TTS72",
+  "sheet": "TRAINING",
+  "zh": "COOLING 男款涼感經編背後印花短袖T恤",
+  "cc": "IVY0"
+ },
+ {
+  "id": "SS321TFT71-BLK0",
+  "style": "SS321TFT71",
+  "sheet": "TRAINING",
+  "zh": "COOLING 男款涼感經編運動外套",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS321TFT71-DBLU",
+  "style": "SS321TFT71",
+  "sheet": "TRAINING",
+  "zh": "COOLING 男款涼感經編運動外套",
+  "cc": "DBLU"
+ },
+ {
+  "id": "SS321TTS75-LGRN",
+  "style": "SS321TTS75",
+  "sheet": "TRAINING",
+  "zh": "F360 ABS 男款提花短袖T恤",
+  "cc": "LGRN"
+ },
+ {
+  "id": "SS321TTS75-IVY0",
+  "style": "SS321TTS75",
+  "sheet": "TRAINING",
+  "zh": "F360 ABS 男款提花短袖T恤",
+  "cc": "IVY0"
+ },
+ {
+  "id": "SS321TPS78-LGRY",
+  "style": "SS321TPS78",
+  "sheet": "TRAINING",
+  "zh": "F360 ABS 男款提花短袖POLO衫",
+  "cc": "LGRY"
+ },
+ {
+  "id": "SS313TFT77-NAVY",
+  "style": "SS313TFT77",
+  "sheet": "TRAINING",
+  "zh": "F360 SORONA 中性運動外套",
+  "cc": "NAVY"
+ },
+ {
+  "id": "SS313TFT77-BLK0",
+  "style": "SS313TFT77",
+  "sheet": "TRAINING",
+  "zh": "F360 SORONA 中性運動外套",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS313TFT77-WHT0",
+  "style": "SS313TFT77",
+  "sheet": "TRAINING",
+  "zh": "F360 SORONA 中性運動外套",
+  "cc": "WHT0"
+ },
+ {
+  "id": "SS321TKP79-CHC0",
+  "style": "SS321TKP79",
+  "sheet": "TRAINING",
+  "zh": "男款直筒運動長褲",
+  "cc": "CHC0"
+ },
+ {
+  "id": "SS323TTL77-BLU0",
+  "style": "SS323TTL77",
+  "sheet": "TRAINING",
+  "zh": "SORONA 中性單點LOGO長袖T恤",
+  "cc": "BLU0"
+ },
+ {
+  "id": "SS323TTL77-BLK0",
+  "style": "SS323TTL77",
+  "sheet": "TRAINING",
+  "zh": "SORONA 中性單點LOGO長袖T恤",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS323TTL77-WHT0",
+  "style": "SS323TTL77",
+  "sheet": "TRAINING",
+  "zh": "SORONA 中性單點LOGO長袖T恤",
+  "cc": "WHT0"
+ },
+ {
+  "id": "SS321TPS77-IVY0",
+  "style": "SS321TPS77",
+  "sheet": "TRAINING",
+  "zh": "SORONA 男款短袖POLO衫",
+  "cc": "IVY0"
+ },
+ {
+  "id": "SS321TTS79-WHT0",
+  "style": "SS321TTS79",
+  "sheet": "TRAINING",
+  "zh": "SORONA 男款寬版短袖T恤",
+  "cc": "WHT0"
+ },
+ {
+  "id": "SS321TKH99",
+  "style": "SS321TKH99",
+  "sheet": "TRAINING",
+  "zh": "男款百慕達短褲（針織）",
+  "cc": ""
+ },
+ {
+  "id": "SS321TPS79",
+  "style": "SS321TPS79",
+  "sheet": "TRAINING",
+  "zh": "SORONA 男款PQ寬版短袖POLO衫",
+  "cc": ""
+ },
+ {
+  "id": "SS321TWT99-BLU0",
+  "style": "SS321TWT99",
+  "sheet": "TRAINING",
+  "zh": "男款彈性梭織寬版連帽運動外套",
+  "cc": "BLU0"
+ },
+ {
+  "id": "SS321TWP99-CHC0",
+  "style": "SS321TWP99",
+  "sheet": "TRAINING",
+  "zh": "男款彈性梭織直筒運動長褲",
+  "cc": "CHC0"
+ },
+ {
+  "id": "SS321THP99-DBRN",
+  "style": "SS321THP99",
+  "sheet": "TRAINING",
+  "zh": "男款百慕達短褲",
+  "cc": "DBRN"
+ },
+ {
+  "id": "SS321THP99-BLK0",
+  "style": "SS321THP99",
+  "sheet": "TRAINING",
+  "zh": "男款百慕達短褲",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS321TKP99-CHC0",
+  "style": "SS321TKP99",
+  "sheet": "TRAINING",
+  "zh": "男款寬版運動長褲",
+  "cc": "CHC0"
+ },
+ {
+  "id": "SS321THT99-CHC0",
+  "style": "SS321THT99",
+  "sheet": "TRAINING",
+  "zh": "男款寬版大學T",
+  "cc": "CHC0"
+ },
+ {
+  "id": "SS323TTL92-BLU0",
+  "style": "SS323TTL92",
+  "sheet": "TRAINING",
+  "zh": "HEAT NAVI 中性長袖T恤",
+  "cc": "BLU0"
+ },
+ {
+  "id": "SS313TTL93-BLU0",
+  "style": "SS313TTL93",
+  "sheet": "TRAINING",
+  "zh": "HEAT 中性半拉鍊長袖T恤",
+  "cc": "BLU0"
+ },
+ {
+  "id": "SS423TFTO1-LGRY",
+  "style": "SS423TFTO1",
+  "sheet": "TRAINING",
+  "zh": "中性刷毛彈性立領運動外套",
+  "cc": "LGRY"
+ },
+ {
+  "id": "SS423TFTO1-BLK0",
+  "style": "SS423TFTO1",
+  "sheet": "TRAINING",
+  "zh": "中性刷毛彈性立領運動外套",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS423TFTO1-DBLU",
+  "style": "SS423TFTO1",
+  "sheet": "TRAINING",
+  "zh": "中性刷毛彈性立領運動外套",
+  "cc": "DBLU"
+ },
+ {
+  "id": "SS423TFPO1-DBLU",
+  "style": "SS423TFPO1",
+  "sheet": "TRAINING",
+  "zh": "中性刷毛彈性運動長褲",
+  "cc": "DBLU"
+ },
+ {
+  "id": "SS413TFTO2-BLK0",
+  "style": "SS413TFTO2",
+  "sheet": "TRAINING",
+  "zh": "中性貼合防風運動外套",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS413TFTO2-CHC0",
+  "style": "SS413TFTO2",
+  "sheet": "TRAINING",
+  "zh": "中性貼合防風運動外套",
+  "cc": "CHC0"
+ },
+ {
+  "id": "SS423TKTO1-LGRY",
+  "style": "SS423TKTO1",
+  "sheet": "TRAINING",
+  "zh": "中性羽絨拼接針織外套（鴨絨）",
+  "cc": "LGRY"
+ },
+ {
+  "id": "SS413TKTO8-BLU0",
+  "style": "SS413TKTO8",
+  "sheet": "TRAINING",
+  "zh": "WINDSTOPPER 中性刷毛外套",
+  "cc": "BLU0"
+ },
+ {
+  "id": "SS413TKTO9-DBRN",
+  "style": "SS413TKTO9",
+  "sheet": "TRAINING",
+  "zh": "WINDSTOPPER 中性連帽刷毛外套",
+  "cc": "DBRN"
+ },
+ {
+  "id": "SS323RST71-LPPL",
+  "style": "SS323RST71",
+  "sheet": "RUNNING",
+  "zh": "DELTA PRO 競速背心",
+  "cc": "LPPL"
+ },
+ {
+  "id": "SS323RHP71-LPPL",
+  "style": "SS323RHP71",
+  "sheet": "RUNNING",
+  "zh": "DELTA PRO 內襯競速短褲",
+  "cc": "LPPL"
+ },
+ {
+  "id": "SS323RST73-NYEL",
+  "style": "SS323RST73",
+  "sheet": "RUNNING",
+  "zh": "提花競速背心",
+  "cc": "NYEL"
+ },
+ {
+  "id": "SS321RST72-BLK0",
+  "style": "SS321RST72",
+  "sheet": "RUNNING",
+  "zh": "男款跑步無袖上衣",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS321RST72-DKTL",
+  "style": "SS321RST72",
+  "sheet": "RUNNING",
+  "zh": "男款跑步無袖上衣",
+  "cc": "DKTL"
+ },
+ {
+  "id": "SS323RTS72-STBL",
+  "style": "SS323RTS72",
+  "sheet": "RUNNING",
+  "zh": "背後印花短袖T恤",
+  "cc": "STBL"
+ },
+ {
+  "id": "SS323RTS73-PUBR",
+  "style": "SS323RTS73",
+  "sheet": "RUNNING",
+  "zh": "輕量網眼短袖T恤",
+  "cc": "PUBR"
+ },
+ {
+  "id": "SS323RTS73-DKTL",
+  "style": "SS323RTS73",
+  "sheet": "RUNNING",
+  "zh": "輕量網眼短袖T恤",
+  "cc": "DKTL"
+ },
+ {
+  "id": "SS321RTS74-NYEL",
+  "style": "SS321RTS74",
+  "sheet": "RUNNING",
+  "zh": "POWER DRY 男款半拉鍊短袖T恤",
+  "cc": "NYEL"
+ },
+ {
+  "id": "SS323RWB71-WHT0",
+  "style": "SS323RWB71",
+  "sheet": "RUNNING",
+  "zh": "輕量梭織防風外套",
+  "cc": "WHT0"
+ },
+ {
+  "id": "SS323RWB71-LIME",
+  "style": "SS323RWB71",
+  "sheet": "RUNNING",
+  "zh": "輕量梭織防風外套",
+  "cc": "LIME"
+ },
+ {
+  "id": "SS321RHP73-TBLU",
+  "style": "SS321RHP73",
+  "sheet": "RUNNING",
+  "zh": "男款 4 吋內襯跑步短褲",
+  "cc": "TBLU"
+ },
+ {
+  "id": "SS321RHP73-LPPL",
+  "style": "SS321RHP73",
+  "sheet": "RUNNING",
+  "zh": "男款 4 吋內襯跑步短褲",
+  "cc": "LPPL"
+ },
+ {
+  "id": "SS323RHP75-DKTL",
+  "style": "SS323RHP75",
+  "sheet": "RUNNING",
+  "zh": "5 吋無內襯跑步短褲",
+  "cc": "DKTL"
+ },
+ {
+  "id": "SS323RHP75-MUS0",
+  "style": "SS323RHP75",
+  "sheet": "RUNNING",
+  "zh": "5 吋無內襯跑步短褲",
+  "cc": "MUS0"
+ },
+ {
+  "id": "SS323RTL71-BLK0",
+  "style": "SS323RTL71",
+  "sheet": "RUNNING",
+  "zh": "速乾圓領長袖T恤",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS323RTL71-WHT0",
+  "style": "SS323RTL71",
+  "sheet": "RUNNING",
+  "zh": "速乾圓領長袖T恤",
+  "cc": "WHT0"
+ },
+ {
+  "id": "SS323RTL71-MGRY",
+  "style": "SS323RTL71",
+  "sheet": "RUNNING",
+  "zh": "速乾圓領長袖T恤",
+  "cc": "MGRY"
+ },
+ {
+  "id": "SS323RTL85-LPPL",
+  "style": "SS323RTL85",
+  "sheet": "RUNNING",
+  "zh": "POWER DRY 長袖T恤",
+  "cc": "LPPL"
+ },
+ {
+  "id": "SS323RWB81-BLK0",
+  "style": "SS323RWB81",
+  "sheet": "RUNNING",
+  "zh": "TOUGH 防風外套",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS323RWB81-WHT0",
+  "style": "SS323RWB81",
+  "sheet": "RUNNING",
+  "zh": "TOUGH 防風外套",
+  "cc": "WHT0"
+ },
+ {
+  "id": "SS323RWB81-NAVY",
+  "style": "SS323RWB81",
+  "sheet": "RUNNING",
+  "zh": "TOUGH 防風外套",
+  "cc": "NAVY"
+ },
+ {
+  "id": "SS323RWB81-STBL",
+  "style": "SS323RWB81",
+  "sheet": "RUNNING",
+  "zh": "TOUGH 防風外套",
+  "cc": "STBL"
+ },
+ {
+  "id": "SS323RJK84-BLK0",
+  "style": "SS323RJK84",
+  "sheet": "RUNNING",
+  "zh": "網布內裡跑步外套",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS323RJK84-WHT0",
+  "style": "SS323RJK84",
+  "sheet": "RUNNING",
+  "zh": "網布內裡跑步外套",
+  "cc": "WHT0"
+ },
+ {
+  "id": "SS323RJK84-NAVY",
+  "style": "SS323RJK84",
+  "sheet": "RUNNING",
+  "zh": "網布內裡跑步外套",
+  "cc": "NAVY"
+ },
+ {
+  "id": "SS321RPT91-NAVY",
+  "style": "SS321RPT91",
+  "sheet": "RUNNING",
+  "zh": "男款雙層梭織合身長褲",
+  "cc": "NAVY"
+ },
+ {
+  "id": "SS311RTL91-BLK0",
+  "style": "SS311RTL91",
+  "sheet": "RUNNING",
+  "zh": "男款速乾圓領長袖T恤",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS311RTL91-WHT0",
+  "style": "SS311RTL91",
+  "sheet": "RUNNING",
+  "zh": "男款速乾圓領長袖T恤",
+  "cc": "WHT0"
+ },
+ {
+  "id": "SS311RTL91-DKTL",
+  "style": "SS311RTL91",
+  "sheet": "RUNNING",
+  "zh": "男款速乾圓領長袖T恤",
+  "cc": "DKTL"
+ },
+ {
+  "id": "SS311RTL92-BLK0",
+  "style": "SS311RTL92",
+  "sheet": "RUNNING",
+  "zh": "男款速乾連帽長袖T恤",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS311RTL92-BRW0",
+  "style": "SS311RTL92",
+  "sheet": "RUNNING",
+  "zh": "男款速乾連帽長袖T恤",
+  "cc": "BRW0"
+ },
+ {
+  "id": "SS423RJKO1-WHT0",
+  "style": "SS423RJKO1",
+  "sheet": "RUNNING",
+  "zh": "兩層刷毛內裡連帽外套",
+  "cc": "WHT0"
+ },
+ {
+  "id": "SS423RJKO1-MUS0",
+  "style": "SS423RJKO1",
+  "sheet": "RUNNING",
+  "zh": "兩層刷毛內裡連帽外套",
+  "cc": "MUS0"
+ },
+ {
+  "id": "SS423RFTO1-BLK0",
+  "style": "SS423RFTO1",
+  "sheet": "RUNNING",
+  "zh": "冬季拼接立領跑步外套",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS423RFTO1-WHT0",
+  "style": "SS423RFTO1",
+  "sheet": "RUNNING",
+  "zh": "冬季拼接立領跑步外套",
+  "cc": "WHT0"
+ },
+ {
+  "id": "SS423RFTO1-MGRY",
+  "style": "SS423RFTO1",
+  "sheet": "RUNNING",
+  "zh": "冬季拼接立領跑步外套",
+  "cc": "MGRY"
+ },
+ {
+  "id": "SS423RFPO1-BLK0",
+  "style": "SS423RFPO1",
+  "sheet": "RUNNING",
+  "zh": "刷毛合身跑步長褲",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS423RFPO1-BRW0",
+  "style": "SS423RFPO1",
+  "sheet": "RUNNING",
+  "zh": "刷毛合身跑步長褲",
+  "cc": "BRW0"
+ },
+ {
+  "id": "SS421RPDO1-BEG0",
+  "style": "SS421RPDO1",
+  "sheet": "RUNNING",
+  "zh": "WINDSTOPPER 男款連帽鋪棉外套",
+  "cc": "BEG0"
+ },
+ {
+  "id": "SS421RJKO2-BLK0",
+  "style": "SS421RJKO2",
+  "sheet": "RUNNING",
+  "zh": "男款連帽 Active Insulation 保暖外套",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS421RJKO2-NAVY",
+  "style": "SS421RJKO2",
+  "sheet": "RUNNING",
+  "zh": "男款連帽 Active Insulation 保暖外套",
+  "cc": "NAVY"
+ },
+ {
+  "id": "SS421RJKO2-BRW0",
+  "style": "SS421RJKO2",
+  "sheet": "RUNNING",
+  "zh": "男款連帽 Active Insulation 保暖外套",
+  "cc": "BRW0"
+ },
+ {
+  "id": "SS421RDJO1-BLK0",
+  "style": "SS421RDJO1",
+  "sheet": "RUNNING",
+  "zh": "男款中量連帽羽絨外套",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS421RDJO1-PAT0",
+  "style": "SS421RDJO1",
+  "sheet": "RUNNING",
+  "zh": "男款中量連帽羽絨外套",
+  "cc": "PAT0"
+ },
+ {
+  "id": "SS421RDJO1-MUS0",
+  "style": "SS421RDJO1",
+  "sheet": "RUNNING",
+  "zh": "男款中量連帽羽絨外套",
+  "cc": "MUS0"
+ },
+ {
+  "id": "SS323IWT71-WHT0",
+  "style": "SS323IWT71",
+  "sheet": "INSPIRED",
+  "zh": "WELSH TRIATHLON 涼感梭織連帽外套",
+  "cc": "WHT0"
+ },
+ {
+  "id": "SS323ITS71-RED0",
+  "style": "SS323ITS71",
+  "sheet": "INSPIRED",
+  "zh": "WELSH TRIATHLON 涼感經編短袖T恤",
+  "cc": "RED0"
+ },
+ {
+  "id": "SS323IHP71-RED0",
+  "style": "SS323IHP71",
+  "sheet": "INSPIRED",
+  "zh": "WELSH TRIATHLON 涼感梭織短褲（男 7.5 吋／女 6 吋）",
+  "cc": "RED0"
+ },
+ {
+  "id": "SS323ITS72-MGRY",
+  "style": "SS323ITS72",
+  "sheet": "INSPIRED",
+  "zh": "WELSH TRIATHLON 機械彈性寬版短袖T恤",
+  "cc": "MGRY"
+ },
+ {
+  "id": "SS323STS71-MINT",
+  "style": "SS323STS71",
+  "sheet": "SNOW",
+  "zh": "SWISS SKI 潛在捲縮紗短袖T恤",
+  "cc": "MINT"
+ },
+ {
+  "id": "SS323SDJ91-BLK0",
+  "style": "SS323SDJ91",
+  "sheet": "SNOW",
+  "zh": "CANON 長版厚鵝絨外套",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS323SDJ91-WHT0",
+  "style": "SS323SDJ91",
+  "sheet": "SNOW",
+  "zh": "CANON 長版厚鵝絨外套",
+  "cc": "WHT0"
+ },
+ {
+  "id": "SS323SDJ92-BLK0",
+  "style": "SS323SDJ92",
+  "sheet": "SNOW",
+  "zh": "CANON 短版厚羽絨外套（可拆帽）",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS323SDJ92-GRY0",
+  "style": "SS323SDJ92",
+  "sheet": "SNOW",
+  "zh": "CANON 短版厚羽絨外套（可拆帽）",
+  "cc": "GRY0"
+ },
+ {
+  "id": "SS323SDJ92-BRW0",
+  "style": "SS323SDJ92",
+  "sheet": "SNOW",
+  "zh": "CANON 短版厚羽絨外套（可拆帽）",
+  "cc": "BRW0"
+ },
+ {
+  "id": "SS323SDJ93-BLK0",
+  "style": "SS323SDJ93",
+  "sheet": "SNOW",
+  "zh": "CANON 中長版厚羽絨外套（可拆帽）",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS323SDJ94-BLK0",
+  "style": "SS323SDJ94",
+  "sheet": "SNOW",
+  "zh": "CANON 短版中量 PERTEX 羽絨外套",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS323SDJ94-NVY0",
+  "style": "SS323SDJ94",
+  "sheet": "SNOW",
+  "zh": "CANON 短版中量 PERTEX 羽絨外套",
+  "cc": "NVY0"
+ },
+ {
+  "id": "SS323SDJ94-ORG0",
+  "style": "SS323SDJ94",
+  "sheet": "SNOW",
+  "zh": "CANON 短版中量 PERTEX 羽絨外套",
+  "cc": "ORG0"
+ },
+ {
+  "id": "SS323SLD95-BLK0",
+  "style": "SS323SLD95",
+  "sheet": "SNOW",
+  "zh": "CANON 短版輕量 PERTEX 羽絨外套",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS323SLD95-DBLU",
+  "style": "SS323SLD95",
+  "sheet": "SNOW",
+  "zh": "CANON 短版輕量 PERTEX 羽絨外套",
+  "cc": "DBLU"
+ },
+ {
+  "id": "SS323SLD95-DGRN",
+  "style": "SS323SLD95",
+  "sheet": "SNOW",
+  "zh": "CANON 短版輕量 PERTEX 羽絨外套",
+  "cc": "DGRN"
+ },
+ {
+  "id": "SS321SDV91-BLK0",
+  "style": "SS321SDV91",
+  "sheet": "SNOW",
+  "zh": "CANON 中量可拆帽羽絨背心",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS321SDV91-BRW0",
+  "style": "SS321SDV91",
+  "sheet": "SNOW",
+  "zh": "CANON 中量可拆帽羽絨背心",
+  "cc": "BRW0"
+ },
+ {
+  "id": "SS323SLD97-IVY0",
+  "style": "SS323SLD97",
+  "sheet": "SNOW",
+  "zh": "DE:LIGHT 短版輕量細絎縫羽絨外套",
+  "cc": "IVY0"
+ },
+ {
+  "id": "SS323SLD97-NVY0",
+  "style": "SS323SLD97",
+  "sheet": "SNOW",
+  "zh": "DE:LIGHT 短版輕量細絎縫羽絨外套",
+  "cc": "NVY0"
+ },
+ {
+  "id": "SS323SLD96-SBLU",
+  "style": "SS323SLD96",
+  "sheet": "SNOW",
+  "zh": "DE:LIGHT 短版輕量連帽羽絨外套",
+  "cc": "SBLU"
+ },
+ {
+  "id": "SS323SDJ99-BLK0",
+  "style": "SS323SDJ99",
+  "sheet": "SNOW",
+  "zh": "DE:LIGHT 短版厚連帽羽絨外套",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS321SPT91-NVY0",
+  "style": "SS321SPT91",
+  "sheet": "SNOW",
+  "zh": "DE:LIGHT 寬鬆錐形長褲",
+  "cc": "NVY0"
+ },
+ {
+  "id": "SS321SPT91-BEIG",
+  "style": "SS321SPT91",
+  "sheet": "SNOW",
+  "zh": "DE:LIGHT 寬鬆錐形長褲",
+  "cc": "BEIG"
+ },
+ {
+  "id": "SS313STL91-BLK0",
+  "style": "SS313STL91",
+  "sheet": "SNOW",
+  "zh": "SWISS SKI 刷毛高領長袖T恤",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS313STL91-IVY0",
+  "style": "SS313STL91",
+  "sheet": "SNOW",
+  "zh": "SWISS SKI 刷毛高領長袖T恤",
+  "cc": "IVY0"
+ },
+ {
+  "id": "SS323STL92-BLK0",
+  "style": "SS323STL92",
+  "sheet": "SNOW",
+  "zh": "SWISS SKI 刷毛圓領長袖T恤",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS323STL92-IVY0",
+  "style": "SS323STL92",
+  "sheet": "SNOW",
+  "zh": "SWISS SKI 刷毛圓領長袖T恤",
+  "cc": "IVY0"
+ },
+ {
+  "id": "SS323STL92-SBLU",
+  "style": "SS323STL92",
+  "sheet": "SNOW",
+  "zh": "SWISS SKI 刷毛圓領長袖T恤",
+  "cc": "SBLU"
+ },
+ {
+  "id": "SS321SPT93-BEIG",
+  "style": "SS321SPT93",
+  "sheet": "SNOW",
+  "zh": "SKI ESSENTIAL 梭織貼合合身長褲",
+  "cc": "BEIG"
+ },
+ {
+  "id": "SS321SPT94-CHC0",
+  "style": "SS321SPT94",
+  "sheet": "SNOW",
+  "zh": "SKI ESSENTIAL 梭織刷毛合身長褲",
+  "cc": "CHC0"
+ },
+ {
+  "id": "SS423SKTO6-IVY0",
+  "style": "SS423SKTO6",
+  "sheet": "SNOW",
+  "zh": "POLARTEC 微刷毛立領外套",
+  "cc": "IVY0"
+ },
+ {
+  "id": "SS423SKTO7-BRWN",
+  "style": "SS423SKTO7",
+  "sheet": "SNOW",
+  "zh": "POLARTEC 微刷毛連帽外套",
+  "cc": "BRWN"
+ },
+ {
+  "id": "SS423SDJO1-LGRN",
+  "style": "SS423SDJO1",
+  "sheet": "SNOW",
+  "zh": "SWISS SKI 短版中量連帽羽絨外套（透膚表布）",
+  "cc": "LGRN"
+ },
+ {
+  "id": "SS421SLDO2-BLU0",
+  "style": "SS421SLDO2",
+  "sheet": "SNOW",
+  "zh": "SWISS SKI 短版輕量立領羽絨外套",
+  "cc": "BLU0"
+ },
+ {
+  "id": "SS421SDJO4-BLK0",
+  "style": "SS421SDJO4",
+  "sheet": "SNOW",
+  "zh": "SWISS SKI 短版中量 WINDSTOPPER 連帽羽絨外套",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS421SDJO4-BLU0",
+  "style": "SS421SDJO4",
+  "sheet": "SNOW",
+  "zh": "SWISS SKI 短版中量 WINDSTOPPER 連帽羽絨外套",
+  "cc": "BLU0"
+ },
+ {
+  "id": "SS423SKTO2-BLK0",
+  "style": "SS423SKTO2",
+  "sheet": "SNOW",
+  "zh": "SWISS SKI 厚貼合立領刷毛外套",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS423SKTO2-SBLU",
+  "style": "SS423SKTO2",
+  "sheet": "SNOW",
+  "zh": "SWISS SKI 厚貼合立領刷毛外套",
+  "cc": "SBLU"
+ },
+ {
+  "id": "SS423SKTO3-GRY0",
+  "style": "SS423SKTO3",
+  "sheet": "SNOW",
+  "zh": "SWISS SKI 雪花羊羔絨連帽外套",
+  "cc": "GRY0"
+ },
+ {
+  "id": "SS411SJKO1-BLK0",
+  "style": "SS411SJKO1",
+  "sheet": "SNOW",
+  "zh": "SWISS SKI GORE-TEX 防水外套",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS423SFTO1-IVY0",
+  "style": "SS423SFTO1",
+  "sheet": "SNOW",
+  "zh": "SWISS SKI 刷毛立領運動外套",
+  "cc": "IVY0"
+ },
+ {
+  "id": "SS423SFTO1-DBLU",
+  "style": "SS423SFTO1",
+  "sheet": "SNOW",
+  "zh": "SWISS SKI 刷毛立領運動外套",
+  "cc": "DBLU"
+ },
+ {
+  "id": "SS421SWTO1-GRN0",
+  "style": "SS421SWTO1",
+  "sheet": "SNOW",
+  "zh": "SWISS SKI 雙層梭織立領運動外套",
+  "cc": "GRN0"
+ },
+ {
+  "id": "SS421SWPO1-GRN0",
+  "style": "SS421SWPO1",
+  "sheet": "SNOW",
+  "zh": "SWISS SKI 雙層梭織運動長褲",
+  "cc": "GRN0"
+ },
+ {
+  "id": "SS421SDJN1-BLK0",
+  "style": "SS421SDJN1",
+  "sheet": "SNOW",
+  "zh": "SWISS SKI 長版厚 WINDSTOPPER 連帽羽絨外套",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS322SKT91-IVRY",
+  "style": "SS322SKT91",
+  "sheet": "WOMENS SNOW",
+  "zh": "女款人造毛外套",
+  "cc": "IVRY"
+ },
+ {
+  "id": "SS322STL91-IVRY",
+  "style": "SS322STL91",
+  "sheet": "WOMENS SNOW",
+  "zh": "女款刷毛高領修身長袖T恤",
+  "cc": "IVRY"
+ },
+ {
+  "id": "SS422SDJO1-BLUE",
+  "style": "SS422SDJO1",
+  "sheet": "WOMENS SNOW",
+  "zh": "女款 CANON 長版厚羽絨外套",
+  "cc": "BLUE"
+ },
+ {
+  "id": "SS422SDJO6-LBLU",
+  "style": "SS422SDJO6",
+  "sheet": "WOMENS SNOW",
+  "zh": "女款短版中量連帽羽絨外套",
+  "cc": "LBLU"
+ },
+ {
+  "id": "SS422SDJO7-BEG0",
+  "style": "SS422SDJO7",
+  "sheet": "WOMENS SNOW",
+  "zh": "女款短版中量漏斗領羽絨外套",
+  "cc": "BEG0"
+ },
+ {
+  "id": "SS422SKTO1-BLUE",
+  "style": "SS422SKTO1",
+  "sheet": "WOMENS SNOW",
+  "zh": "女款短版輕量拼接連帽羽絨外套",
+  "cc": "BLUE"
+ },
+ {
+  "id": "SS422SKTO1-BGRY",
+  "style": "SS422SKTO1",
+  "sheet": "WOMENS SNOW",
+  "zh": "女款短版輕量拼接連帽羽絨外套",
+  "cc": "BGRY"
+ },
+ {
+  "id": "SS422SLDO8-BEG0",
+  "style": "SS422SLDO8",
+  "sheet": "WOMENS SNOW",
+  "zh": "女款短版輕量開襟式羽絨外套",
+  "cc": "BEG0"
+ },
+ {
+  "id": "SS323UTL71-BEG0",
+  "style": "SS323UTL71",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "TOUGH Essential 長袖T恤",
+  "cc": "BEG0"
+ },
+ {
+  "id": "SS323UTL71-BLK0",
+  "style": "SS323UTL71",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "TOUGH Essential 長袖T恤",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS323UTL71-WHT0",
+  "style": "SS323UTL71",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "TOUGH Essential 長袖T恤",
+  "cc": "WHT0"
+ },
+ {
+  "id": "SS323UTS71-KHK0",
+  "style": "SS323UTS71",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "TOUGH Essential 短袖T恤",
+  "cc": "KHK0"
+ },
+ {
+  "id": "SS323UTS71-PNK0",
+  "style": "SS323UTS71",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "TOUGH Essential 短袖T恤",
+  "cc": "PNK0"
+ },
+ {
+  "id": "SS323UTS71-WHT0",
+  "style": "SS323UTS71",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "TOUGH Essential 短袖T恤",
+  "cc": "WHT0"
+ },
+ {
+  "id": "SS323UTS71-BLK0",
+  "style": "SS323UTS71",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "TOUGH Essential 短袖T恤",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS323UTS71-SKY0",
+  "style": "SS323UTS71",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "TOUGH Essential 短袖T恤",
+  "cc": "SKY0"
+ },
+ {
+  "id": "SS323UTS73-BLK0",
+  "style": "SS323UTS73",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "TOUGH 文字LOGO短袖T恤",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS323UTS73-LBL0",
+  "style": "SS323UTS73",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "TOUGH 文字LOGO短袖T恤",
+  "cc": "LBL0"
+ },
+ {
+  "id": "SS323UTS73-BEG0",
+  "style": "SS323UTS73",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "TOUGH 文字LOGO短袖T恤",
+  "cc": "BEG0"
+ },
+ {
+  "id": "SS323UTS73-WHT0",
+  "style": "SS323UTS73",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "TOUGH 文字LOGO短袖T恤",
+  "cc": "WHT0"
+ },
+ {
+  "id": "SS323UTS74-BLK0",
+  "style": "SS323UTS74",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "TOUGH 背後圖案短袖T恤",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS323UTS74-WHT0",
+  "style": "SS323UTS74",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "TOUGH 背後圖案短袖T恤",
+  "cc": "WHT0"
+ },
+ {
+  "id": "SS323UTS74-PNK0",
+  "style": "SS323UTS74",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "TOUGH 背後圖案短袖T恤",
+  "cc": "PNK0"
+ },
+ {
+  "id": "SS323UTS74-KHK0",
+  "style": "SS323UTS74",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "TOUGH 背後圖案短袖T恤",
+  "cc": "KHK0"
+ },
+ {
+  "id": "SS323UPS73-BLK0",
+  "style": "SS323UPS73",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "TOUGH 汗布翻領短袖衫",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS323UPS73-IVY0",
+  "style": "SS323UPS73",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "TOUGH 汗布翻領短袖衫",
+  "cc": "IVY0"
+ },
+ {
+  "id": "SS323UPS73-NVY0",
+  "style": "SS323UPS73",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "TOUGH 汗布翻領短袖衫",
+  "cc": "NVY0"
+ },
+ {
+  "id": "SS323UPS71-WHT0",
+  "style": "SS323UPS71",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "TOUGH 短袖POLO衫",
+  "cc": "WHT0"
+ },
+ {
+  "id": "SS323UPS71-LBL0",
+  "style": "SS323UPS71",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "TOUGH 短袖POLO衫",
+  "cc": "LBL0"
+ },
+ {
+  "id": "SS323UPS71-KHK0",
+  "style": "SS323UPS71",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "TOUGH 短袖POLO衫",
+  "cc": "KHK0"
+ },
+ {
+  "id": "SS323UPS71-BLK0",
+  "style": "SS323UPS71",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "TOUGH 短袖POLO衫",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS323UPS72-WHT0",
+  "style": "SS323UPS72",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "TOUGH 領口滾條短袖POLO衫",
+  "cc": "WHT0"
+ },
+ {
+  "id": "SS323UPS72-BLK0",
+  "style": "SS323UPS72",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "TOUGH 領口滾條短袖POLO衫",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS323UPS72-NVY0",
+  "style": "SS323UPS72",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "TOUGH 領口滾條短袖POLO衫",
+  "cc": "NVY0"
+ },
+ {
+  "id": "SS313UTL72-MGRY",
+  "style": "SS313UTL72",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "SORONA COOL 寬版長袖T恤",
+  "cc": "MGRY"
+ },
+ {
+  "id": "SS313UTL72-WHT0",
+  "style": "SS313UTL72",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "SORONA COOL 寬版長袖T恤",
+  "cc": "WHT0"
+ },
+ {
+  "id": "SS313UTL72-DRED",
+  "style": "SS313UTL72",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "SORONA COOL 寬版長袖T恤",
+  "cc": "DRED"
+ },
+ {
+  "id": "SS313UTL72-BLK0",
+  "style": "SS313UTL72",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "SORONA COOL 寬版長袖T恤",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS323UWB71-LBL0",
+  "style": "SS323UWB71",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "ESSENTIAL 單層防風外套",
+  "cc": "LBL0"
+ },
+ {
+  "id": "SS323UWB71-DGRN",
+  "style": "SS323UWB71",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "ESSENTIAL 單層防風外套",
+  "cc": "DGRN"
+ },
+ {
+  "id": "SS323UWB71-WHT0",
+  "style": "SS323UWB71",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "ESSENTIAL 單層防風外套",
+  "cc": "WHT0"
+ },
+ {
+  "id": "SS323UWB71-BLK0",
+  "style": "SS323UWB71",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "ESSENTIAL 單層防風外套",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS323UHP71-LBL0",
+  "style": "SS323UHP71",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "ESSENTIAL 單層短褲（男 7 吋／女 6.5 吋）",
+  "cc": "LBL0"
+ },
+ {
+  "id": "SS323UHP71-DGRN",
+  "style": "SS323UHP71",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "ESSENTIAL 單層短褲（男 7 吋／女 6.5 吋）",
+  "cc": "DGRN"
+ },
+ {
+  "id": "SS323UHP71-WHT0",
+  "style": "SS323UHP71",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "ESSENTIAL 單層短褲（男 7 吋／女 6.5 吋）",
+  "cc": "WHT0"
+ },
+ {
+  "id": "SS323UHP71-BLK0",
+  "style": "SS323UHP71",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "ESSENTIAL 單層短褲（男 7 吋／女 6.5 吋）",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS323UPT71-CHC0",
+  "style": "SS323UPT71",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "ESSENTIAL 單層直筒長褲",
+  "cc": "CHC0"
+ },
+ {
+  "id": "SS323UPT71-BLK0",
+  "style": "SS323UPT71",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "ESSENTIAL 單層直筒長褲",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS321UPS76-MINT",
+  "style": "SS321UPS76",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "男款梭織短袖POLO衫",
+  "cc": "MINT"
+ },
+ {
+  "id": "SS321UPT76-CHC0",
+  "style": "SS321UPT76",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "男款都會修身長褲",
+  "cc": "CHC0"
+ },
+ {
+  "id": "SS323UPL81-WHT0",
+  "style": "SS323UPL81",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "TOUGH 長袖POLO衫",
+  "cc": "WHT0"
+ },
+ {
+  "id": "SS323UPL81-CHC0",
+  "style": "SS323UPL81",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "TOUGH 長袖POLO衫",
+  "cc": "CHC0"
+ },
+ {
+  "id": "SS323UPL81-BLK0",
+  "style": "SS323UPL81",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "TOUGH 長袖POLO衫",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS323UFT81-MGRY",
+  "style": "SS323UFT81",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "CRAFT ESSENTIAL 連帽拉鍊運動外套",
+  "cc": "MGRY"
+ },
+ {
+  "id": "SS323UFT81-IVY0",
+  "style": "SS323UFT81",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "CRAFT ESSENTIAL 連帽拉鍊運動外套",
+  "cc": "IVY0"
+ },
+ {
+  "id": "SS323UFT81-BLK0",
+  "style": "SS323UFT81",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "CRAFT ESSENTIAL 連帽拉鍊運動外套",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS323UHT81-KHK0",
+  "style": "SS323UHT81",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "CRAFT ESSENTIAL 大學T",
+  "cc": "KHK0"
+ },
+ {
+  "id": "SS323UHT81-IVY0",
+  "style": "SS323UHT81",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "CRAFT ESSENTIAL 大學T",
+  "cc": "IVY0"
+ },
+ {
+  "id": "SS323UHT81-MGRY",
+  "style": "SS323UHT81",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "CRAFT ESSENTIAL 大學T",
+  "cc": "MGRY"
+ },
+ {
+  "id": "SS323UHT81-PNK0",
+  "style": "SS323UHT81",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "CRAFT ESSENTIAL 大學T",
+  "cc": "PNK0"
+ },
+ {
+  "id": "SS323UHT81-BLK0",
+  "style": "SS323UHT81",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "CRAFT ESSENTIAL 大學T",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS323UFP81-MGRY",
+  "style": "SS323UFP81",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "CRAFT ESSENTIAL 縮口運動長褲",
+  "cc": "MGRY"
+ },
+ {
+  "id": "SS323UFP81-BLK0",
+  "style": "SS323UFP81",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "CRAFT ESSENTIAL 縮口運動長褲",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS323UFT82-MGRY",
+  "style": "SS323UFT82",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "AERO KNIT 連帽拉鍊運動外套",
+  "cc": "MGRY"
+ },
+ {
+  "id": "SS323UFT82-PPL0",
+  "style": "SS323UFT82",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "AERO KNIT 連帽拉鍊運動外套",
+  "cc": "PPL0"
+ },
+ {
+  "id": "SS323UHT82-PPL0",
+  "style": "SS323UHT82",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "AERO KNIT 大學T",
+  "cc": "PPL0"
+ },
+ {
+  "id": "SS323UHT82-MNT0",
+  "style": "SS323UHT82",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "AERO KNIT 大學T",
+  "cc": "MNT0"
+ },
+ {
+  "id": "SS323UFP82-PPL0",
+  "style": "SS323UFP82",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "AERO KNIT 直筒運動長褲",
+  "cc": "PPL0"
+ },
+ {
+  "id": "SS323UHT83-MNT0",
+  "style": "SS323UHT83",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "AERO KNIT 半拉鍊大學T",
+  "cc": "MNT0"
+ },
+ {
+  "id": "SS322USK81-PPL0",
+  "style": "SS322USK81",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "AERO KNIT 女款長裙",
+  "cc": "PPL0"
+ },
+ {
+  "id": "SS311UFT83-BEG0",
+  "style": "SS311UFT83",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "男款 URBAN WAFFLE 立領運動外套",
+  "cc": "BEG0"
+ },
+ {
+  "id": "SS311UFT83-BLK0",
+  "style": "SS311UFT83",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "男款 URBAN WAFFLE 立領運動外套",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS321UPS87-BRW0",
+  "style": "SS321UPS87",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "男款梭織無縫短袖POLO衫",
+  "cc": "BRW0"
+ },
+ {
+  "id": "SS321UTL86-BRW0",
+  "style": "SS321UTL86",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "男款高級棉寬版長袖T恤",
+  "cc": "BRW0"
+ },
+ {
+  "id": "SS321UWT91-CHC0",
+  "style": "SS321UWT91",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "男款工程剪裁貼合刷毛外套",
+  "cc": "CHC0"
+ },
+ {
+  "id": "SS321UWT91-BLK0",
+  "style": "SS321UWT91",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "男款工程剪裁貼合刷毛外套",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS323UTL91-CHC0",
+  "style": "SS323UTL91",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "ESSENTIAL 棉感刷毛長袖T恤",
+  "cc": "CHC0"
+ },
+ {
+  "id": "SS323UTL91-WHT0",
+  "style": "SS323UTL91",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "ESSENTIAL 棉感刷毛長袖T恤",
+  "cc": "WHT0"
+ },
+ {
+  "id": "SS323UTL91-BLK0",
+  "style": "SS323UTL91",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "ESSENTIAL 棉感刷毛長袖T恤",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS323UFT93-DRED",
+  "style": "SS323UFT93",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "CRAFT ESSENTIAL 刷毛連帽寬版運動外套",
+  "cc": "DRED"
+ },
+ {
+  "id": "SS323UFT93-IVY0",
+  "style": "SS323UFT93",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "CRAFT ESSENTIAL 刷毛連帽寬版運動外套",
+  "cc": "IVY0"
+ },
+ {
+  "id": "SS323UFT93-BLK0",
+  "style": "SS323UFT93",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "CRAFT ESSENTIAL 刷毛連帽寬版運動外套",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS323UHT93-IVY0",
+  "style": "SS323UHT93",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "CRAFT ESSENTIAL 刷毛大學T",
+  "cc": "IVY0"
+ },
+ {
+  "id": "SS323UHT93-KHK0",
+  "style": "SS323UHT93",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "CRAFT ESSENTIAL 刷毛大學T",
+  "cc": "KHK0"
+ },
+ {
+  "id": "SS323UHT93-BLK0",
+  "style": "SS323UHT93",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "CRAFT ESSENTIAL 刷毛大學T",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS323UHD91-DGRN",
+  "style": "SS323UHD91",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "CRAFT ESSENTIAL 刷毛連帽T",
+  "cc": "DGRN"
+ },
+ {
+  "id": "SS323UHD91-BLK0",
+  "style": "SS323UHD91",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "CRAFT ESSENTIAL 刷毛連帽T",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS323UKP93-DGRN",
+  "style": "SS323UKP93",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "CRAFT ESSENTIAL 刷毛直筒運動長褲",
+  "cc": "DGRN"
+ },
+ {
+  "id": "SS323ULD91-LGRY",
+  "style": "SS323ULD91",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "短版輕量立領羽絨外套",
+  "cc": "LGRY"
+ },
+ {
+  "id": "SS323ULD91-BLK0",
+  "style": "SS323ULD91",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "短版輕量立領羽絨外套",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS323ULD92-BEG0",
+  "style": "SS323ULD92",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "短版輕量連帽羽絨外套",
+  "cc": "BEG0"
+ },
+ {
+  "id": "SS321UPS96-MGRY",
+  "style": "SS321UPS96",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "男款輕羊毛混紡短袖POLO衫",
+  "cc": "MGRY"
+ },
+ {
+  "id": "SS321UPS96-DMNT",
+  "style": "SS321UPS96",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "男款輕羊毛混紡短袖POLO衫",
+  "cc": "DMNT"
+ },
+ {
+  "id": "SS321UPS96-BLK0",
+  "style": "SS321UPS96",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "男款輕羊毛混紡短袖POLO衫",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS321UPL96-DMNT",
+  "style": "SS321UPL96",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "男款輕羊毛混紡長袖POLO衫",
+  "cc": "DMNT"
+ },
+ {
+  "id": "SS321UJK98-IVRY",
+  "style": "SS321UJK98",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "男款格紋布立領外套",
+  "cc": "IVRY"
+ },
+ {
+  "id": "SS321UJK97-CHC0",
+  "style": "SS321UJK97",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "男款仿羊毛感立領外套",
+  "cc": "CHC0"
+ },
+ {
+  "id": "SS321UJK97-BLK0",
+  "style": "SS321UJK97",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "男款仿羊毛感立領外套",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS321UJK99-DMNT",
+  "style": "SS321UJK99",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "男款格紋布立領外口袋寬版外套",
+  "cc": "DMNT"
+ },
+ {
+  "id": "SS321UJK99-BRW0",
+  "style": "SS321UJK99",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "男款格紋布立領外口袋寬版外套",
+  "cc": "BRW0"
+ },
+ {
+  "id": "SS321UJK99-BLK0",
+  "style": "SS321UJK99",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "男款格紋布立領外口袋寬版外套",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS321UJK96-CHC0",
+  "style": "SS321UJK96",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "男款三層連帽外套",
+  "cc": "CHC0"
+ },
+ {
+  "id": "SS321UPT99-BRW0",
+  "style": "SS321UPT99",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "男款機能寬版長褲",
+  "cc": "BRW0"
+ },
+ {
+  "id": "SS423UDJO1-WHT0",
+  "style": "SS423UDJO1",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "ESSENTIAL PUFFER 短版中量立領羽絨外套",
+  "cc": "WHT0"
+ },
+ {
+  "id": "SS423UDJO1-BRW0",
+  "style": "SS423UDJO1",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "ESSENTIAL PUFFER 短版中量立領羽絨外套",
+  "cc": "BRW0"
+ },
+ {
+  "id": "SS423UDJO1-LKHK",
+  "style": "SS423UDJO1",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "ESSENTIAL PUFFER 短版中量立領羽絨外套",
+  "cc": "LKHK"
+ },
+ {
+  "id": "SS423UDJO1-BLK0",
+  "style": "SS423UDJO1",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "ESSENTIAL PUFFER 短版中量立領羽絨外套",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS423UDJO1-CHC0",
+  "style": "SS423UDJO1",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "ESSENTIAL PUFFER 短版中量立領羽絨外套",
+  "cc": "CHC0"
+ },
+ {
+  "id": "SS423UDVO1-LKHK",
+  "style": "SS423UDVO1",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "ESSENTIAL PUFFER 短版中量立領羽絨背心",
+  "cc": "LKHK"
+ },
+ {
+  "id": "SS423UDVO1-WHT0",
+  "style": "SS423UDVO1",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "ESSENTIAL PUFFER 短版中量立領羽絨背心",
+  "cc": "WHT0"
+ },
+ {
+  "id": "SS423UDVO1-BLK0",
+  "style": "SS423UDVO1",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "ESSENTIAL PUFFER 短版中量立領羽絨背心",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS421ULDO6-BEG0",
+  "style": "SS421ULDO6",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "男款短版輕量絎縫連帽鵝絨外套",
+  "cc": "BEG0"
+ },
+ {
+  "id": "SS421ULDO6-CHC0",
+  "style": "SS421ULDO6",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "男款短版輕量絎縫連帽鵝絨外套",
+  "cc": "CHC0"
+ },
+ {
+  "id": "SS421UPDO9-CHC0",
+  "style": "SS421UPDO9",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "男款短版輕量絎縫連帽鋪棉外套",
+  "cc": "CHC0"
+ },
+ {
+  "id": "SS421UPDO7-VLT0",
+  "style": "SS421UPDO7",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "男款短版輕量絎縫襯衫式鋪棉外套",
+  "cc": "VLT0"
+ },
+ {
+  "id": "SS421UHTO6-IVRY",
+  "style": "SS421UHTO6",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "男款半拉鍊針織衫",
+  "cc": "IVRY"
+ },
+ {
+  "id": "SS421UHTO6-VLT0",
+  "style": "SS421UHTO6",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "男款半拉鍊針織衫",
+  "cc": "VLT0"
+ },
+ {
+  "id": "SS421UHTO6-CHC0",
+  "style": "SS421UHTO6",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "男款半拉鍊針織衫",
+  "cc": "CHC0"
+ },
+ {
+  "id": "SS421UPDO8-DNVY",
+  "style": "SS421UPDO8",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "男款短版輕量雙色格紋布立領外口袋寬版鋪棉外套",
+  "cc": "DNVY"
+ },
+ {
+  "id": "SS421UPDO8-BLK0",
+  "style": "SS421UPDO8",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "男款短版輕量雙色格紋布立領外口袋寬版鋪棉外套",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS421ULDO9-DNVY",
+  "style": "SS421ULDO9",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "男款短版輕量管狀鵝絨外套",
+  "cc": "DNVY"
+ },
+ {
+  "id": "SS421UWTO9-DNVY",
+  "style": "SS421UWTO9",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "男款紋理貼合刷毛連帽外套",
+  "cc": "DNVY"
+ },
+ {
+  "id": "SS421UWTO9-IVRY",
+  "style": "SS421UWTO9",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "男款紋理貼合刷毛連帽外套",
+  "cc": "IVRY"
+ },
+ {
+  "id": "SS421UDVO9-DNVY",
+  "style": "SS421UDVO9",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "男款短版輕量管狀鵝絨背心",
+  "cc": "DNVY"
+ },
+ {
+  "id": "SS421UWPO9-DNVY",
+  "style": "SS421UWPO9",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "男款紋理貼合刷毛直筒長褲",
+  "cc": "DNVY"
+ },
+ {
+  "id": "SS421UWPO9-IVRY",
+  "style": "SS421UWPO9",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "男款紋理貼合刷毛直筒長褲",
+  "cc": "IVRY"
+ },
+ {
+  "id": "SS421UKTO6-BLK0",
+  "style": "SS421UKTO6",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "男款針織袖拼接連帽鋪棉外套",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS421UKTO6-IVRY",
+  "style": "SS421UKTO6",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "男款針織袖拼接連帽鋪棉外套",
+  "cc": "IVRY"
+ },
+ {
+  "id": "SS421UDJN6-VLT0",
+  "style": "SS421UDJN6",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "男款 PERTEX QUANTUM 中長版厚連帽鴨絨外套",
+  "cc": "VLT0"
+ },
+ {
+  "id": "SS421UDJN6-CHC0",
+  "style": "SS421UDJN6",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "男款 PERTEX QUANTUM 中長版厚連帽鴨絨外套",
+  "cc": "CHC0"
+ },
+ {
+  "id": "SS411UKTN6-LGRY",
+  "style": "SS411UKTN6",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "男款仿羊毛感飛行夾克式刷毛外套",
+  "cc": "LGRY"
+ },
+ {
+  "id": "SS411UKTN6-DNVY",
+  "style": "SS411UKTN6",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "男款仿羊毛感飛行夾克式刷毛外套",
+  "cc": "DNVY"
+ },
+ {
+  "id": "SS411UKTN7-MGRY",
+  "style": "SS411UKTN7",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "男款仿羊毛感連帽刷毛外套",
+  "cc": "MGRY"
+ },
+ {
+  "id": "SS411UKTN7-LGRY",
+  "style": "SS411UKTN7",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "男款仿羊毛感連帽刷毛外套",
+  "cc": "LGRY"
+ },
+ {
+  "id": "SS421UDJN7-CHC0",
+  "style": "SS421UDJN7",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "男款中長版中量大衣式鵝絨外套",
+  "cc": "CHC0"
+ },
+ {
+  "id": "SS421UDJN7-BLK0",
+  "style": "SS421UDJN7",
+  "sheet": "PREMIUM TECH ESSENTIAL",
+  "zh": "男款中長版中量大衣式鵝絨外套",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS322PBR72-BEG0",
+  "style": "SS322PBR72",
+  "sheet": "WOMENS",
+  "zh": "女款短版運動內衣",
+  "cc": "BEG0"
+ },
+ {
+  "id": "SS322PFZ71-IVRY",
+  "style": "SS322PFZ71",
+  "sheet": "WOMENS",
+  "zh": "女款羅紋立領修身運動外套",
+  "cc": "IVRY"
+ },
+ {
+  "id": "SS322PFZ71-BLK0",
+  "style": "SS322PFZ71",
+  "sheet": "WOMENS",
+  "zh": "女款羅紋立領修身運動外套",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS322PTL72-IVRY",
+  "style": "SS322PTL72",
+  "sheet": "WOMENS",
+  "zh": "女款羅紋長袖T恤",
+  "cc": "IVRY"
+ },
+ {
+  "id": "SS322PTL72-BLK0",
+  "style": "SS322PTL72",
+  "sheet": "WOMENS",
+  "zh": "女款羅紋長袖T恤",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS322PST71-IVRY",
+  "style": "SS322PST71",
+  "sheet": "WOMENS",
+  "zh": "女款羅紋翻領修身無袖上衣",
+  "cc": "IVRY"
+ },
+ {
+  "id": "SS322PKP71-IVRY",
+  "style": "SS322PKP71",
+  "sheet": "WOMENS",
+  "zh": "女款羅紋半寬版運動長褲",
+  "cc": "IVRY"
+ },
+ {
+  "id": "SS322PTS72-IVRY",
+  "style": "SS322PTS72",
+  "sheet": "WOMENS",
+  "zh": "女款羅紋修身短袖開襟衫",
+  "cc": "IVRY"
+ },
+ {
+  "id": "SS322PTS72-BRWN",
+  "style": "SS322PTS72",
+  "sheet": "WOMENS",
+  "zh": "女款羅紋修身短袖開襟衫",
+  "cc": "BRWN"
+ },
+ {
+  "id": "SS322PPS71-BRWN",
+  "style": "SS322PPS71",
+  "sheet": "WOMENS",
+  "zh": "女款羅紋修身POLO衫",
+  "cc": "BRWN"
+ },
+ {
+  "id": "SS322PSK73-IVRY",
+  "style": "SS322PSK73",
+  "sheet": "WOMENS",
+  "zh": "女款羅紋長裙",
+  "cc": "IVRY"
+ },
+ {
+  "id": "SS322PTL71-IVRY",
+  "style": "SS322PTL71",
+  "sheet": "WOMENS",
+  "zh": "女款羅紋疊穿修身長袖T恤",
+  "cc": "IVRY"
+ },
+ {
+  "id": "SS322PTL71-YEL0",
+  "style": "SS322PTL71",
+  "sheet": "WOMENS",
+  "zh": "女款羅紋疊穿修身長袖T恤",
+  "cc": "YEL0"
+ },
+ {
+  "id": "SS322PTS76-YEL0",
+  "style": "SS322PTS76",
+  "sheet": "WOMENS",
+  "zh": "女款羅紋疊穿修身短袖T恤",
+  "cc": "YEL0"
+ },
+ {
+  "id": "SS322PHP72-NAVY",
+  "style": "SS322PHP72",
+  "sheet": "WOMENS",
+  "zh": "女款褲裙",
+  "cc": "NAVY"
+ },
+ {
+  "id": "SS322PTL73-BRGD",
+  "style": "SS322PTL73",
+  "sheet": "WOMENS",
+  "zh": "女款開襟感修身長袖T恤",
+  "cc": "BRGD"
+ },
+ {
+  "id": "SS322PWH71-BRGD",
+  "style": "SS322PWH71",
+  "sheet": "WOMENS",
+  "zh": "女款梭織大學T",
+  "cc": "BRGD"
+ },
+ {
+  "id": "SS322PWH71-IVRY",
+  "style": "SS322PWH71",
+  "sheet": "WOMENS",
+  "zh": "女款梭織大學T",
+  "cc": "IVRY"
+ },
+ {
+  "id": "SS322PWH71-BLK0",
+  "style": "SS322PWH71",
+  "sheet": "WOMENS",
+  "zh": "女款梭織大學T",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS322PKP74-BRGD",
+  "style": "SS322PKP74",
+  "sheet": "WOMENS",
+  "zh": "女款針織哈倫褲",
+  "cc": "BRGD"
+ },
+ {
+  "id": "SS322PWZ76-IVY0",
+  "style": "SS322PWZ76",
+  "sheet": "WOMENS",
+  "zh": "女款梭織防風撥水外套",
+  "cc": "IVY0"
+ },
+ {
+  "id": "SS322PWZ76-SBLU",
+  "style": "SS322PWZ76",
+  "sheet": "WOMENS",
+  "zh": "女款梭織防風撥水外套",
+  "cc": "SBLU"
+ },
+ {
+  "id": "SS322PWZ76-BLK0",
+  "style": "SS322PWZ76",
+  "sheet": "WOMENS",
+  "zh": "女款梭織防風撥水外套",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS322PHP76-SBLU",
+  "style": "SS322PHP76",
+  "sheet": "WOMENS",
+  "zh": "女款 3 吋梭織二合一跑步短褲",
+  "cc": "SBLU"
+ },
+ {
+  "id": "SS322PKT77-IVY0",
+  "style": "SS322PKT77",
+  "sheet": "WOMENS",
+  "zh": "女款針織立領修身拉鍊外套",
+  "cc": "IVY0"
+ },
+ {
+  "id": "SS322PKT77-SBLU",
+  "style": "SS322PKT77",
+  "sheet": "WOMENS",
+  "zh": "女款針織立領修身拉鍊外套",
+  "cc": "SBLU"
+ },
+ {
+  "id": "SS322PKT77-BLK0",
+  "style": "SS322PKT77",
+  "sheet": "WOMENS",
+  "zh": "女款針織立領修身拉鍊外套",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS322PTS77-WHT0",
+  "style": "SS322PTS77",
+  "sheet": "WOMENS",
+  "zh": "女款短版速乾背開衩短袖T恤",
+  "cc": "WHT0"
+ },
+ {
+  "id": "SS322PBR75-PUR0",
+  "style": "SS322PBR75",
+  "sheet": "WOMENS",
+  "zh": "女款梭織針織拼接運動內衣",
+  "cc": "PUR0"
+ },
+ {
+  "id": "SS322PST75-SBLU",
+  "style": "SS322PST75",
+  "sheet": "WOMENS",
+  "zh": "女款速乾網布競速背心",
+  "cc": "SBLU"
+ },
+ {
+  "id": "SS322PTS75-BEG0",
+  "style": "SS322PTS75",
+  "sheet": "WOMENS",
+  "zh": "女款拼接短袖T恤",
+  "cc": "BEG0"
+ },
+ {
+  "id": "SS322PTL75-IVY0",
+  "style": "SS322PTL75",
+  "sheet": "WOMENS",
+  "zh": "女款速乾側片長袖T恤",
+  "cc": "IVY0"
+ },
+ {
+  "id": "SS322PTL76-IVY0",
+  "style": "SS322PTL76",
+  "sheet": "WOMENS",
+  "zh": "女款高領長袖T恤",
+  "cc": "IVY0"
+ },
+ {
+  "id": "SS322PKL75-SBLU",
+  "style": "SS322PKL75",
+  "sheet": "WOMENS",
+  "zh": "女款九分多口袋緊身褲",
+  "cc": "SBLU"
+ },
+ {
+  "id": "SS322PTL81-BEG0",
+  "style": "SS322PTL81",
+  "sheet": "WOMENS",
+  "zh": "女款 ESSENTIAL 修身長袖T恤",
+  "cc": "BEG0"
+ },
+ {
+  "id": "SS322PTL81-IVRY",
+  "style": "SS322PTL81",
+  "sheet": "WOMENS",
+  "zh": "女款 ESSENTIAL 修身長袖T恤",
+  "cc": "IVRY"
+ },
+ {
+  "id": "SS322PTL81-BLK0",
+  "style": "SS322PTL81",
+  "sheet": "WOMENS",
+  "zh": "女款 ESSENTIAL 修身長袖T恤",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS322PJK82-IVRY",
+  "style": "SS322PJK82",
+  "sheet": "WOMENS",
+  "zh": "女款及臀聚酯內裡外套",
+  "cc": "IVRY"
+ },
+ {
+  "id": "SS322PJK82-BLK0",
+  "style": "SS322PJK82",
+  "sheet": "WOMENS",
+  "zh": "女款及臀聚酯內裡外套",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS322PFT82-IVRY",
+  "style": "SS322PFT82",
+  "sheet": "WOMENS",
+  "zh": "女款菱紋毛圈寬版運動外套",
+  "cc": "IVRY"
+ },
+ {
+  "id": "SS322PFT82-BLK0",
+  "style": "SS322PFT82",
+  "sheet": "WOMENS",
+  "zh": "女款菱紋毛圈寬版運動外套",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS322PFT81-CRM0",
+  "style": "SS322PFT81",
+  "sheet": "WOMENS",
+  "zh": "女款 MICRO MODAL 連帽運動外套",
+  "cc": "CRM0"
+ },
+ {
+  "id": "SS322PFT81-YEL0",
+  "style": "SS322PFT81",
+  "sheet": "WOMENS",
+  "zh": "女款 MICRO MODAL 連帽運動外套",
+  "cc": "YEL0"
+ },
+ {
+  "id": "SS322PFT81-BLK0",
+  "style": "SS322PFT81",
+  "sheet": "WOMENS",
+  "zh": "女款 MICRO MODAL 連帽運動外套",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS322PHT81-CRM0",
+  "style": "SS322PHT81",
+  "sheet": "WOMENS",
+  "zh": "女款 MICRO MODAL 半短版寬版大學T",
+  "cc": "CRM0"
+ },
+ {
+  "id": "SS322PSK81-CRM0",
+  "style": "SS322PSK81",
+  "sheet": "WOMENS",
+  "zh": "女款 MICRO MODAL 長裙",
+  "cc": "CRM0"
+ },
+ {
+  "id": "SS322PSK81-BLK0",
+  "style": "SS322PSK81",
+  "sheet": "WOMENS",
+  "zh": "女款 MICRO MODAL 長裙",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS322PFP81",
+  "style": "SS322PFP81",
+  "sheet": "WOMENS",
+  "zh": "女款 MICRO MODAL 寬版運動長褲",
+  "cc": ""
+ },
+ {
+  "id": "SS322PFT93-MGRY",
+  "style": "SS322PFT93",
+  "sheet": "WOMENS",
+  "zh": "女款刷毛運動外套",
+  "cc": "MGRY"
+ },
+ {
+  "id": "SS322PFT93-BEG0",
+  "style": "SS322PFT93",
+  "sheet": "WOMENS",
+  "zh": "女款刷毛運動外套",
+  "cc": "BEG0"
+ },
+ {
+  "id": "SS322PFT93-BLK0",
+  "style": "SS322PFT93",
+  "sheet": "WOMENS",
+  "zh": "女款刷毛運動外套",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS322PTL91-IVRY",
+  "style": "SS322PTL91",
+  "sheet": "WOMENS",
+  "zh": "女款微刷毛半拉鍊修身長袖T恤",
+  "cc": "IVRY"
+ },
+ {
+  "id": "SS322PTL91-BLK0",
+  "style": "SS322PTL91",
+  "sheet": "WOMENS",
+  "zh": "女款微刷毛半拉鍊修身長袖T恤",
+  "cc": "BLK0"
+ },
+ {
+  "id": "SS322PKT91-BRWN",
+  "style": "SS322PKT91",
+  "sheet": "WOMENS",
+  "zh": "女款刷毛外套",
+  "cc": "BRWN"
+ },
+ {
+  "id": "SS322PKT91-IVRY",
+  "style": "SS322PKT91",
+  "sheet": "WOMENS",
+  "zh": "女款刷毛外套",
+  "cc": "IVRY"
+ },
+ {
+  "id": "SS322PKT93-BRGD",
+  "style": "SS322PKT93",
+  "sheet": "WOMENS",
+  "zh": "女款鴨絨拼接刷毛運動外套",
+  "cc": "BRGD"
+ },
+ {
+  "id": "SS322PKP93-BRGD",
+  "style": "SS322PKP93",
+  "sheet": "WOMENS",
+  "zh": "女款刷毛寬版運動長褲",
+  "cc": "BRGD"
+ }
+]

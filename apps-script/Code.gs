@@ -35,7 +35,7 @@ const NOTIFY_TO = 'emerswhl-members@googlegroups.com';   // 11/11 起寄 EMERS W
 const REPLY_TO = 'emerswhlsystem.marc@gmail.com';   // 客人回信寄到系統信箱（群組只有系統能發文，不能當回信地址）
 
 const ORDER_HEAD = ['送出時間', '訂單編號', '經銷商／店名', '聯絡人', '電話', 'Email', '訂單備註', '款色數', '件數', '零售金額', '分店數', '分店', '狀態', '帳號 Email', '最後修改'];
-const LINE_HEAD = ['送出時間', '訂單編號', '經銷商／店名', '分店', '分頁', '月份', '款號', '色碼 SKU', '英文品名', '中文品名', '顏色', '尺寸', '數量', '韓國參考價(₩)', '零售金額'];
+const LINE_HEAD = ['送出時間', '訂單編號', '經銷商／店名', '分店', '分頁', '月份', '款號', '色碼 SKU', '英文品名', '中文品名', '顏色', '尺寸', '數量', '台灣建議售價', '零售金額'];
 
 // 管理者金鑰存在「專案設定 → 指令碼屬性」的 ADMIN_KEY（不寫在程式裡）
 function adminOk_(key) {
@@ -317,7 +317,7 @@ function writeOrderTab_(ss, log, oid, m, rows) {
     ['聯絡人', [m.contact, m.phone, m.email].filter(Boolean).join('  ')],
     ['分店', m.branches || ''],
     ['備註', m.note || ''],
-    ['合計', `${m.styles || order.length} 款色、${m.qty || 0} 件、參考金額 ₩${Number(m.amount || 0).toLocaleString('en-US')}`],
+    ['合計', `${m.styles || order.length} 款色、${m.qty || 0} 件、零售金額 NT$${Number(m.amount || 0).toLocaleString('en-US')}`],
     ['狀態', m.status || ''],
   ];
   sh.getRange(1, 1, info.length, 2).setValues(info);
@@ -326,7 +326,7 @@ function writeOrderTab_(ss, log, oid, m, rows) {
   sh.getRange(8, 2).setFontWeight('bold');
 
   const top = info.length + 2;
-  const head = (hasBranch ? ['分店'] : []).concat(['分頁', '月份', '款號', '色碼 SKU', '中文品名', '英文品名', '顏色'], sizes, ['件數', '韓國參考價(₩)', '零售金額']);
+  const head = (hasBranch ? ['分店'] : []).concat(['分頁', '月份', '款號', '色碼 SKU', '中文品名', '英文品名', '顏色'], sizes, ['件數', '台灣建議售價', '零售金額']);
   const body = order.map(k => {
     const g = groups[k], r = g.r;
     return (hasBranch ? [r[3]] : []).concat([r[4], r[5], r[6], r[7], r[9], r[8], r[10]], sizes.map(s => g.q[s] || ''), [g.qty, r[13], g.amt]);
@@ -425,7 +425,7 @@ function orderHtml_(d, rows, title, intro, footer) {
   ${d.account ? `<tr><td style="color:#666;padding:2px 12px 2px 0">下單帳號</td><td>${esc(d.account)}</td></tr>` : ''}
   ${d.note ? `<tr><td style="color:#666;padding:2px 12px 2px 0">備註</td><td>${esc(d.note)}</td></tr>` : ''}
   ${(d.branches || []).length ? `<tr><td style="color:#666;padding:2px 12px 2px 0">分店</td><td>${esc(d.branches.map(b => b.name).join('、'))}</td></tr>` : ''}
-  <tr><td style="color:#666;padding:2px 12px 2px 0">合計</td><td><b>${fmt(d.styles)} 款色、${fmt(d.qty)} 件、參考金額 ₩${fmt(d.amount)}</b></td></tr>
+  <tr><td style="color:#666;padding:2px 12px 2px 0">合計</td><td><b>${fmt(d.styles)} 款色、${fmt(d.qty)} 件、零售金額 NT$${fmt(d.amount)}</b></td></tr>
   </table>
   ${list.length ? `<table style="border-collapse:collapse;font-size:13px" border="1" bordercolor="#ddd" cellpadding="6">
   <tr>${hasBranch ? th('分店') : ''}${th('款號')}${th('品名')}${th('顏色')}${th('尺寸×數量')}${th('件數')}${th('零售金額')}</tr>${tr}</table>` : ''}
@@ -436,7 +436,7 @@ function notify_(ss, d, rows, isEdit, kindOverride, att) {
   if (!NOTIFY_TO) return;
   const fmt = n => Number(n || 0).toLocaleString('en-US');
   const kind = kindOverride || (isEdit ? '訂單修改' : '新訂單');
-  const subject = `【DESCENTE 27FW 正式訂貨 ${kind}】${d.store || '（未填店名）'}｜${fmt(d.qty)} 件｜₩${fmt(d.amount)}`;
+  const subject = `【DESCENTE 27FW 正式訂貨 ${kind}】${d.store || '（未填店名）'}｜${fmt(d.qty)} 件｜NT$${fmt(d.amount)}`;
   const html = orderHtml_(d, rows, kind, '', `<p><a href="${ss.getUrl()}" style="color:#0a3f94">開啟 Google 試算表看完整訂單</a></p>`);
   const msg = { to: NOTIFY_TO, subject: subject, htmlBody: html, name: 'DESCENTE 27FW 正式訂貨' };
   if (att) msg.attachments = [att];
