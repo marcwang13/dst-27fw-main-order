@@ -266,6 +266,19 @@ main{padding-block:12px}
 .sgrp{border:1.5px solid color-mix(in srgb,var(--acc) 50%,var(--line));border-radius:var(--r);background:var(--surface);overflow:hidden}
 .sg-h{padding:10px 12px;display:flex;flex-direction:column;gap:4px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--acc-soft) 45%,var(--surface))}
 .sg-h .ref{margin-top:4px}
+.sg-h{position:relative}
+.pblk{position:absolute;top:10px;right:12px;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:1px;padding-left:14px;border-left:1px solid var(--line)}
+.pblk small{font-size:11px;color:var(--muted)}
+.pblk b{font-family:var(--f-mono);font-size:24px;font-weight:600;line-height:1.15;color:var(--fg);letter-spacing:-.01em}
+.pblk.tbd b{font-size:16px;color:var(--warn)}
+.sg-h>.t1,.sg-h>.meta,.sg-h>.code{padding-right:190px}
+.pbig{font-size:20px;font-weight:600}
+.subamt{margin-left:8px;font-family:var(--f-mono);color:var(--fg);font-weight:600;font-size:13px}
+.sg-tot{display:flex;justify-content:flex-end;gap:14px;padding:8px 14px;font-size:12px;color:var(--muted)}
+.sg-tot:empty{display:none}
+.sg-tot b{color:var(--fg)}
+.sg-tot .mono{font-family:var(--f-mono)}
+@media (max-width:760px){.pblk{position:static;align-items:flex-start;border-left:0;padding-left:0;order:-1}.pblk b{font-size:20px}.sg-h>.t1,.sg-h>.meta,.sg-h>.code{padding-right:0}}
 .tag.sgn{background:var(--acc-soft);color:var(--acc);font-weight:600}
 .sgrp .item.row{border:0;border-radius:0;border-bottom:1px solid var(--line);padding:10px 12px}
 .sgrp .item.row:last-child{border-bottom:0}
@@ -883,7 +896,7 @@ const refOpen=new Set();
 function shareFor(it){ if(window.DST_SHARE_ON){ const k=SHARE_CAT[it.cat]; if(k) return {k,m:SHARE[k]}; } return refShare(it); }
 // 網頁卡片不顯示「這款在 Early Buy／FTW Pre-order 已下單」（標籤已經標了）；Excel 備註照舊
 function ntd(n){ return 'NT$ '+Number(n).toLocaleString('en-US'); }
-function priceHTML(it){ return it.price?`<small>台灣建議售價</small>${ntd(it.price)}`:'<small>台灣定價待定</small>'; }
+function priceHTML(it){ return it.price?`<small>台灣建議售價</small><b class="pbig">${ntd(it.price)}</b>`:'<small>台灣定價待定</small>'; }
 function grpPrice(its){ const p=[...new Set(its.map(x=>x.price||0))]; if(p.length===1) return p[0]?'台灣建議售價 '+ntd(p[0]):'台灣定價待定'; const v=p.filter(Boolean); return v.length?'台灣建議售價 '+ntd(Math.min(...v))+'～'+Math.max(...v).toLocaleString('en-US')+(p.includes(0)?'（部分顏色定價待定）':''):'台灣定價待定'; }
 // 原廠 1st Order（1208）Change comment 的中文，款式卡片顯示
 function chgHTML(it){ const c=it.chg||[]; if(!c.length&&!it.pre) return ''; const L=[...(it.pre?[`原款號 ${it.pre} 改為 ${it.style}`]:[]),...c.filter(x=>!/^款號變更/.test(x)||!it.pre)]; return `<div class="chg"><b>原廠變更</b><ul>${L.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`; }
@@ -901,7 +914,13 @@ function matrixHTML(it,sh){
   const colT=fullSizes(it).map(z=>{ let t=0; S.br.forEach(b=>{ t+=(((S.bq[b.id]||{})[it.id]||{})[z])||0; }); return `<td data-ct="${esc(z)}">${t||''}</td>`; }).join('');
   return `<div class="mx-wrap"><table class="mx"><thead><tr><th class="bn">分店</th>${head}<th>合計</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><th class="bn">合計</th>${colT}<td data-ctt>${itemQty(it.id)||''}</td></tr></tfoot></table></div>`;
 }
-function subHTML(it){ const tq=itemQty(it.id); if(!tq) return '&nbsp;'; let s=`${S.chain?'全部分店 ':'小計 '}<b>${tq}</b> 件`; return s; }
+function subHTML(it){ const tq=itemQty(it.id); if(!tq) return '&nbsp;'; let s=`${S.chain?'全部分店 ':'小計 '}<b>${tq}</b> 件`; if(it.price) s+=`<span class="subamt">${ntd(tq*it.price)}</span>`; return s; }
+function grpTotHTML(style){ let q=0,a=0; ITEMS.forEach(x=>{ if(x.style!==style) return; const n=itemQty(x.id); q+=n; a+=n*(x.price||0); }); return q?`本款合計 <b>${q}</b> 件${a?`<b class="mono">${ntd(a)}</b>`:''}`:''; }
+function grpPriceBlk(its){ const p=[...new Set(its.map(x=>x.price||0))], v=p.filter(Boolean); let big,small;
+  if(!v.length){ big='定價待定'; small='台灣定價待 C TEAM 公告'; }
+  else if(p.length===1){ big=ntd(v[0]); small=its.length>1?`${its.length} 色同價`:''; }
+  else { big=ntd(Math.min(...v))+(v.length>1?'～'+Math.max(...v).toLocaleString('en-US'):''); small=p.includes(0)?'部分顏色定價待定':'各色價格不同，見顏色列'; }
+  return `<div class="pblk${v.length?'':' tbd'}"><small>台灣建議售價</small><b>${big}</b>${small?`<small>${small}</small>`:''}</div>`; }
 function itemHTML(it){
   const q=curQ()[it.id]||{}; const tq=itemQty(it.id);
   const open=S.open.has(it.id);
@@ -942,7 +961,7 @@ function rowHTML(it){
       ${webNote(it)?`<div class="note">${esc(webNote(it))}</div>`:''}
     </div>
     <div class="order">
-      <div class="ordtop"><div class="sub" data-sub>${subHTML(it)}</div></div>
+      <div class="ordtop">${ITEMS.some(x=>x.style===it.style&&(x.price||0)!==(it.price||0))?`<div class="price">${priceHTML(it)}</div>`:''}<div class="sub" data-sub>${subHTML(it)}</div></div>
       ${sizesBlock}
     </div>
   </article>`;
@@ -952,9 +971,10 @@ function groupHTML(its){
   const cnt=its.length<total?`同款 ${total} 色・顯示 ${its.length} 色`:`同款 ${total} 色`;
   return `<div class="sgrp" data-unit="${esc(it.style)}">
     <div class="sg-h" data-id="${esc(it.id)}">
+      ${grpPriceBlk(its)}
       <div class="t1">${fitOf(it)?`<span class="fitB">${esc(fitOf(it))}</span>`:''}${it.theme&&it.theme!=='CORE'?`<span class="thmB">${esc(it.theme)}</span>`:''}<h3>${esc(it.zh||it.en)}</h3><span class="en">${esc(it.en)}</span></div>
       <div class="meta"><span class="tag sgn">${cnt}</span>${it.cat?`<span class="tag">${esc(it.cat)}</span>`:''}${it.gen?`<span class="tag">${esc(it.gen)}</span>`:''}${it.icon?`<span class="tag">${esc(it.icon)}</span>`:''}${refBadge(it)}</div>
-      <div class="code">${esc(it.style||'')}${it.theme&&it.theme!=='CORE'?' ／ '+esc(it.theme)+(it.drop?' '+esc(it.drop):''):''}・${grpPrice(its)}・尺寸待更新（目前參考前季）${its.some(x=>!(x.photos||[]).length)?'・實體圖待更新':''}${refShare(it)?`・尺寸格下方 %＝${esc(refShare(it).k)}尺寸銷售佔比`:''}</div>
+      <div class="code">${esc(it.style||'')}${it.theme&&it.theme!=='CORE'?' ／ '+esc(it.theme)+(it.drop?' '+esc(it.drop):''):''}・尺寸待更新（目前參考前季）${its.some(x=>!(x.photos||[]).length)?'・實體圖待更新':''}${refShare(it)?`・尺寸格下方 %＝${esc(refShare(it).k)}尺寸銷售佔比`:''}</div>
       ${it.ov?`<p class="ov">${esc(it.ov)}</p>`:''}
       ${chgHTML(it)}
       <div class="btnrow">${(it.dt||it.tech||it.fab)?`<button class="more${open?' on':''}" data-more>${open?'收合':'看商品細節與材質'}</button>`:''}${refBtnHTML(it)}</div>
@@ -962,6 +982,7 @@ function groupHTML(its){
       ${refHTML(it)}
     </div>
     ${its.map(rowHTML).join('')}
+    <div class="sg-tot" data-gtot="${esc(it.style)}">${grpTotHTML(it.style)}</div>
   </div>`;
 }
 function unitHTML(its){ return its.length>1?groupHTML(its):itemHTML(its[0]); }
@@ -1096,6 +1117,7 @@ $('#list').addEventListener('input',e=>{
   const tq=itemQty(id), it=BY[id];
   card.classList.toggle('has',!!tq);
   card.querySelector('[data-sub]').innerHTML = subHTML(it);
+  { const g=card.closest('.sgrp'); const gt=g&&g.querySelector('[data-gtot]'); if(gt) gt.innerHTML=grpTotHTML(it.style); }
   if(inp.dataset.brq){ const b=inp.dataset.brq; const m=(S.bq[b]||{})[id]||{}; let t=0; for(const z in m) t+=m[z]; const bt=card.querySelector(`[data-bt="${b}"]`); if(bt) bt.textContent=t||''; let ct=0; S.br.forEach(x=>{ ct+=(((S.bq[x.id]||{})[id]||{})[sz])||0; }); const c=card.querySelector(`[data-ct="${CSS.escape(sz)}"]`); if(c) c.textContent=ct||''; const ctt=card.querySelector('[data-ctt]'); if(ctt) ctt.textContent=tq||''; }
   saveDraft(); renderTally(); renderTabsDots(); renderBranchBar();
 });
