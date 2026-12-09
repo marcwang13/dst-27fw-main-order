@@ -1,4 +1,11 @@
 REPO='/home/claude/dst-27fw-main-order'; KEY='dst-27fw'
+SALES_BRAND='DESCENTE'
+SALES_CHAINS=('直營','動力','雷根')
+def SALES_LINE(mc,cd):
+    L=cd[5:6] if len(cd)>5 else ''
+    if mc=='APP': return {'T':'TRAINING','G':'TRAINING','R':'RUNNING','I':'INSPIRED','S':'SNOW','U':'PREMIUM TECH ESSENTIAL','P':'WOMENS'}.get(L,'其他（過季服裝）')
+    if mc=='FTW': return {'R':'FTW RUNNING','L':'FTW MOVEWEAR','H':'FTW MOVEWEAR'}.get(L,'其他（過季鞋款）')
+    if mc=='ACC': return '配件'
 TITLE='DESCENTE 27FW 系列樹狀圖'; WM='DESCENTE'; H1='27FW（27Q3Q4）系列樹狀圖'
 LINK='https://marcwang13.github.io/dst-27fw-main-order/'; PDF='DESCENTE_27FW_系列樹狀圖.pdf'
 ROOT='DESCENTE 27FW'; ROOTSUB='27Q3Q4 正式訂貨'; COLS=4
@@ -18,21 +25,19 @@ def intro(name,v):
     return v[0].get('ov','')
 def M(s): return lambda x:x['sheet']==s
 BOOKS=[
- dict(k='app',t='運動服裝',sub='Training・Running・Premium Tech',season='27Q3＋27Q4',col='#0a3f94',lines=[
+ dict(k='app',t='服裝',sub='Apparel',season='27Q3＋27Q4',col='#0a3f94',span=1,mc='APP',lines=[
    dict(name='TRAINING',match=M('TRAINING'),t='訓練系列：涼感、F-360 人體工學版型到寬版 GIANT，Q3 透氣速乾、Q4 加入防風保暖。'),
    dict(name='RUNNING',match=M('RUNNING'),t='跑步系列：頂規 DELTA PRO、通風 HYPER-ENGINEERED、日常 DAILY RUN 到冬季 DAWN CHASER。'),
    dict(name='INSPIRED',match=M('INSPIRED'),t='威爾斯鐵人三項隊圖案的夏轉秋涼感系列。'),
    dict(name='PREMIUM TECH ESSENTIAL',match=M('PREMIUM TECH ESSENTIAL'),t='都會機能與日常系列：招牌 TOUGH 布、D-ESSENTIAL 日常套裝、D-TECH 通勤機能。'),
- ]),
- dict(k='app2',t='雪地・女款服裝',sub='Snow・Womens',season='27Q3＋27Q4',col='#2f6db5',lines=[
-   dict(name='SNOW',match=M('SNOW'),t='瑞士國家滑雪隊靈感的 SWISS SKI、超輕羽絨 DE:LIGHT 與 Polartec 中層。'),
-   dict(name='WOMENS SNOW',match=M('WOMENS SNOW'),t='女款冬季：去掉臃腫感的 NEW CONTOUR 羽絨。'),
+   dict(name='SNOW',snote='含 WOMENS SNOW',match=M('SNOW'),t='瑞士國家滑雪隊靈感的 SWISS SKI、超輕羽絨 DE:LIGHT 與 Polartec 中層。'),
+   dict(name='WOMENS SNOW',sl='SNOW',snote='與 SNOW 合計',match=M('WOMENS SNOW'),t='女款冬季：去掉臃腫感的 NEW CONTOUR 羽絨。'),
    dict(name='WOMENS',match=M('WOMENS'),t='女款運動：GYM FIT 訓練、ALL DAY FIT 運動休閒、RUN FIT 跑步。'),
  ]),
- dict(k='acc',t='配件',sub='ACC',season='27Q3＋27Q4',col='#6b7f5a',lines=[
+ dict(k='acc',t='配件',sub='ACC',season='27Q3＋27Q4',col='#6b7f5a',mc='ACC',lines=[
    dict(name='配件',match=M('ACC 配件'),t='帽款、包款、跑步與保暖配件，跟著服裝系列分組；大部分是新款或改款。'),
  ]),
- dict(k='ftw',t='鞋款',sub='Footwear',season='27Q3＋27Q4',col='#8a5a2b',lines=[
+ dict(k='ftw',t='鞋款',sub='Footwear',season='27Q3＋27Q4',col='#8a5a2b',mc='FTW',lines=[
    dict(name='FTW RUNNING',match=M('FTW RUNNING'),t='跑鞋：競速 DELTA、日常 ENERZITE、好穿脫 EASY、越野 TRAIL。'),
    dict(name='FTW MOVEWEAR',match=M('FTW MOVEWEAR'),t='生活鞋：CHRON 復刻、復古跑鞋、球場鞋、機能休閒鞋與聯名。'),
  ]),
