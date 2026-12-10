@@ -1,0 +1,617 @@
+[
+ {
+  "id": "SS323TTS70-LGRY",
+  "old": 2780,
+  "new": 2480
+ },
+ {
+  "id": "SS323TTS70-BLK0",
+  "old": 2780,
+  "new": 2480
+ },
+ {
+  "id": "SS323TTS70-WHT0",
+  "old": 2780,
+  "new": 2480
+ },
+ {
+  "id": "SS321TTS77-BLK0",
+  "old": 2780,
+  "new": 2680
+ },
+ {
+  "id": "SS321TTS77-WHT0",
+  "old": 2780,
+  "new": 2680
+ },
+ {
+  "id": "SS321TTS77-BLU0",
+  "old": 2780,
+  "new": 2680
+ },
+ {
+  "id": "SS321THP75-BLK0",
+  "old": 3980,
+  "new": 4280
+ },
+ {
+  "id": "SS321TPS77-BLK0",
+  "old": 3380,
+  "new": 3280
+ },
+ {
+  "id": "SS321TPS77-BLU0",
+  "old": 3380,
+  "new": 3280
+ },
+ {
+  "id": "SS321TPS77-LGRY",
+  "old": 3380,
+  "new": 3280
+ },
+ {
+  "id": "SS321TTS79-BLK0",
+  "old": 3080,
+  "new": 2780
+ },
+ {
+  "id": "SS321TTS79-PAT0",
+  "old": 3080,
+  "new": 2780
+ },
+ {
+  "id": "SS321TST77-PAT0",
+  "old": 2480,
+  "new": 2680
+ },
+ {
+  "id": "SS321TST77-BLK0",
+  "old": 2480,
+  "new": 2680
+ },
+ {
+  "id": "SS321TPL78-BLK0",
+  "old": 4080,
+  "new": 4280
+ },
+ {
+  "id": "SS321TPL78-NAVY",
+  "old": 4080,
+  "new": 4280
+ },
+ {
+  "id": "SS321TWT99-BLK0",
+  "old": 6980,
+  "new": 7280
+ },
+ {
+  "id": "SS321TWT99-DBRN",
+  "old": 6980,
+  "new": 7280
+ },
+ {
+  "id": "SS321TTS99-BLK0",
+  "old": 3380,
+  "new": 3280
+ },
+ {
+  "id": "SS321TTS99-DBLU",
+  "old": 3380,
+  "new": 3280
+ },
+ {
+  "id": "SS321TTS99-IVY0",
+  "old": 3380,
+  "new": 3280
+ },
+ {
+  "id": "SS423TKTO2-LGRY",
+  "old": 7980,
+  "new": 8280
+ },
+ {
+  "id": "SS423TKTO2-BLK0",
+  "old": 7980,
+  "new": 8280
+ },
+ {
+  "id": "SS323RTS73-BLK0",
+  "old": 2780,
+  "new": 2680
+ },
+ {
+  "id": "SS323RTS73-TEAL",
+  "old": 2780,
+  "new": 2680
+ },
+ {
+  "id": "SS323RTS73-WHT0",
+  "old": 2780,
+  "new": 2680
+ },
+ {
+  "id": "SS321RHP74-BLK0",
+  "old": 4280,
+  "new": 3980
+ },
+ {
+  "id": "SS321RHP74-PUBR",
+  "old": 4280,
+  "new": 3980
+ },
+ {
+  "id": "SS323RTL72-BLK0",
+  "old": 3980,
+  "new": 3780
+ },
+ {
+  "id": "SS323RTL72-MGRY",
+  "old": 3980,
+  "new": 3780
+ },
+ {
+  "id": "SS323RTL85-BLK0",
+  "old": 3680,
+  "new": 3780
+ },
+ {
+  "id": "SS321RTL85-SBLU",
+  "old": 3680,
+  "new": 3780
+ },
+ {
+  "id": "SS323RWP81-BLK0",
+  "old": 3980,
+  "new": 3880
+ },
+ {
+  "id": "SS323RWP81-BEG0",
+  "old": 3980,
+  "new": 3880
+ },
+ {
+  "id": "SS421RPDO1-BLK0",
+  "old": 9980,
+  "new": 10800
+ },
+ {
+  "id": "SS421RPDO1-BRW0",
+  "old": 9980,
+  "new": 10800
+ },
+ {
+  "id": "SS323IWT71-BLK0",
+  "old": 6880,
+  "new": 7280
+ },
+ {
+  "id": "SS323IWT71-LGRY",
+  "old": 6880,
+  "new": 7280
+ },
+ {
+  "id": "SS323IWT71-GRN0",
+  "old": 6880,
+  "new": 7280
+ },
+ {
+  "id": "SS323IHP71-LGRY",
+  "old": 3080,
+  "new": 3380
+ },
+ {
+  "id": "SS323IHP71-BLK0",
+  "old": 3080,
+  "new": 3380
+ },
+ {
+  "id": "SS323IPS71-WHT0",
+  "old": 3680,
+  "new": 3580
+ },
+ {
+  "id": "SS323IPS71-RED0",
+  "old": 3680,
+  "new": 3580
+ },
+ {
+  "id": "SS323IPS71-BLK0",
+  "old": 3680,
+  "new": 3580
+ },
+ {
+  "id": "SS323ITS72-WHT0",
+  "old": 2780,
+  "new": 2980
+ },
+ {
+  "id": "SS323ITS72-BLK0",
+  "old": 2780,
+  "new": 2980
+ },
+ {
+  "id": "SS323ITS72-RED0",
+  "old": 2780,
+  "new": 2980
+ },
+ {
+  "id": "SS323ITL71-BLK0",
+  "old": 3480,
+  "new": 3680
+ },
+ {
+  "id": "SS323ITL71-RED0",
+  "old": 3480,
+  "new": 3680
+ },
+ {
+  "id": "SS323ITL71-WHT0",
+  "old": 3480,
+  "new": 3680
+ },
+ {
+  "id": "SS421SLDO2-BLK0",
+  "old": 9800,
+  "new": 10200
+ },
+ {
+  "id": "SS421SLDO2-WHT0",
+  "old": 9800,
+  "new": 10200
+ },
+ {
+  "id": "SS423SKTO3-BLK0",
+  "old": 8200,
+  "new": 7980
+ },
+ {
+  "id": "SS423SKTO3-IVY0",
+  "old": 8200,
+  "new": 7980
+ },
+ {
+  "id": "SS423SFTO1-BLK0",
+  "old": 6680,
+  "new": 6980
+ },
+ {
+  "id": "SS423SFTO1-CHC0",
+  "old": 6680,
+  "new": 6980
+ },
+ {
+  "id": "SS421SWTO1-BLK0",
+  "old": 6380,
+  "new": 6580
+ },
+ {
+  "id": "SS421SWTO1-GRY0",
+  "old": 6380,
+  "new": 6580
+ },
+ {
+  "id": "SS421SWTO1-IVY0",
+  "old": 6380,
+  "new": 6580
+ },
+ {
+  "id": "SS411SFTO2-BLK0",
+  "old": 0,
+  "new": 6680
+ },
+ {
+  "id": "SS411SFTO2-WHT0",
+  "old": 0,
+  "new": 6680
+ },
+ {
+  "id": "SS411SFTO2-NVY0",
+  "old": 0,
+  "new": 6680
+ },
+ {
+  "id": "SS411SFPO2-BLK0",
+  "old": 0,
+  "new": 4980
+ },
+ {
+  "id": "SS322STL91-BEG0",
+  "old": 3380,
+  "new": 3280
+ },
+ {
+  "id": "SS322STL91-CHC0",
+  "old": 3380,
+  "new": 3280
+ },
+ {
+  "id": "SS322STL91-BLK0",
+  "old": 3380,
+  "new": 3280
+ },
+ {
+  "id": "SS422SLDO8-IVRY",
+  "old": 9100,
+  "new": 8200
+ },
+ {
+  "id": "SS422SLDO8-BLK0",
+  "old": 9100,
+  "new": 8200
+ },
+ {
+  "id": "SS322SPT92-BLK0",
+  "old": 0,
+  "new": 5980
+ },
+ {
+  "id": "SS322SHJ91-BEG0",
+  "old": 0,
+  "new": 10200
+ },
+ {
+  "id": "SS322SHJ91-BLK0",
+  "old": 0,
+  "new": 10200
+ },
+ {
+  "id": "SS323UKH71-IVY0",
+  "old": 2680,
+  "new": 3080
+ },
+ {
+  "id": "SS323UKH71-KHK0",
+  "old": 2680,
+  "new": 3080
+ },
+ {
+  "id": "SS323UKH71-BLK0",
+  "old": 2680,
+  "new": 3080
+ },
+ {
+  "id": "SS323UKH72-MGRY",
+  "old": 2980,
+  "new": 3280
+ },
+ {
+  "id": "SS323UKH72-BLK0",
+  "old": 2980,
+  "new": 3280
+ },
+ {
+  "id": "SS323UFP82-MGRY",
+  "old": 4080,
+  "new": 4280
+ },
+ {
+  "id": "SS323UFP82-BEG0",
+  "old": 4080,
+  "new": 4280
+ },
+ {
+  "id": "SS321UPS86-IVRY",
+  "old": 6080,
+  "new": 5980
+ },
+ {
+  "id": "SS321UPS86-BLK0",
+  "old": 6080,
+  "new": 5980
+ },
+ {
+  "id": "SS321UTS86-MINT",
+  "old": 3580,
+  "new": 3680
+ },
+ {
+  "id": "SS321UTS86-IVRY",
+  "old": 3580,
+  "new": 3680
+ },
+ {
+  "id": "SS321UTS86-CHC0",
+  "old": 3580,
+  "new": 3680
+ },
+ {
+  "id": "SS321UTS86-BLK0",
+  "old": 3580,
+  "new": 3680
+ },
+ {
+  "id": "SS323ULD92-LBL0",
+  "old": 9080,
+  "new": 8680
+ },
+ {
+  "id": "SS323ULD92-BRW0",
+  "old": 9080,
+  "new": 8680
+ },
+ {
+  "id": "SS323ULD92-BLK0",
+  "old": 9080,
+  "new": 8680
+ },
+ {
+  "id": "SS321UPL96-BLK0",
+  "old": 6280,
+  "new": 6080
+ },
+ {
+  "id": "SS321UPL96-BRW0",
+  "old": 6280,
+  "new": 6080
+ },
+ {
+  "id": "SS321UWP98-BRW0",
+  "old": 4880,
+  "new": 4980
+ },
+ {
+  "id": "SS321UWP98-BLK0",
+  "old": 4880,
+  "new": 4980
+ },
+ {
+  "id": "SS322UHT96-IVRY",
+  "old": 5880,
+  "new": 5980
+ },
+ {
+  "id": "SS322UHT96-BLK0",
+  "old": 5880,
+  "new": 5980
+ },
+ {
+  "id": "SS421UPTO6-CHC0",
+  "old": 5480,
+  "new": 5080
+ },
+ {
+  "id": "SS421UPTO6-BLK0",
+  "old": 5480,
+  "new": 5080
+ },
+ {
+  "id": "SS323UHT82-MGRY",
+  "old": 4080,
+  "new": 3980
+ },
+ {
+  "id": "SS323UHT82-BEG0",
+  "old": 4080,
+  "new": 3980
+ },
+ {
+  "id": "SS323UHT82-BLK0",
+  "old": 4080,
+  "new": 3980
+ },
+ {
+  "id": "SS322PHP73-YEL0",
+  "old": 3380,
+  "new": 3480
+ },
+ {
+  "id": "SS322PHP73-BLK0",
+  "old": 3380,
+  "new": 3480
+ },
+ {
+  "id": "SS322PKP71-BLK0",
+  "old": 4080,
+  "new": 4280
+ },
+ {
+  "id": "SS322PKP71-BRWN",
+  "old": 4080,
+  "new": 4280
+ },
+ {
+  "id": "SS322PPS71-BLK0",
+  "old": 3080,
+  "new": 3280
+ },
+ {
+  "id": "SS322PPS71-IVRY",
+  "old": 3080,
+  "new": 3280
+ },
+ {
+  "id": "SS322PPS71-BRGD",
+  "old": 3080,
+  "new": 3280
+ },
+ {
+  "id": "SS322PTS76-BRGD",
+  "old": 2780,
+  "new": 2480
+ },
+ {
+  "id": "SS322PTS76-IVRY",
+  "old": 2780,
+  "new": 2480
+ },
+ {
+  "id": "SS322PTS76-BLK0",
+  "old": 2780,
+  "new": 2480
+ },
+ {
+  "id": "SS322PSK71-BEG0",
+  "old": 3780,
+  "new": 3980
+ },
+ {
+  "id": "SS322PWT71-YEL0",
+  "old": 6380,
+  "new": 6080
+ },
+ {
+  "id": "SS322PWT71-IVRY",
+  "old": 6380,
+  "new": 6080
+ },
+ {
+  "id": "SS322PWT71-BLK0",
+  "old": 6380,
+  "new": 6080
+ },
+ {
+  "id": "SS322PWP71-IVRY",
+  "old": 3980,
+  "new": 3880
+ },
+ {
+  "id": "SS322PWP71-BLK0",
+  "old": 3980,
+  "new": 3880
+ },
+ {
+  "id": "SS322PTS73-IVRY",
+  "old": 2780,
+  "new": 2480
+ },
+ {
+  "id": "SS322PTS73-BLK0",
+  "old": 2780,
+  "new": 2480
+ },
+ {
+  "id": "SS322PTL73-BLK0",
+  "old": 3380,
+  "new": 3980
+ },
+ {
+  "id": "SS322PTL73-MGRY",
+  "old": 3380,
+  "new": 3980
+ },
+ {
+  "id": "SS322PHP75-BURG",
+  "old": 3080,
+  "new": 3280
+ },
+ {
+  "id": "SS322PHP75-PUR0",
+  "old": 3080,
+  "new": 3280
+ },
+ {
+  "id": "SS322PHP75-BLK0",
+  "old": 3080,
+  "new": 3280
+ },
+ {
+  "id": "SS322PPD91-IVRY",
+  "old": 9080,
+  "new": 8280
+ },
+ {
+  "id": "SS322PPD91-BLK0",
+  "old": 9080,
+  "new": 8280
+ }
+]
