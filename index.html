@@ -128,6 +128,7 @@ button{cursor:pointer}
 .brand b{font-family:var(--f-disp);font-weight:700;font-size:26px;letter-spacing:.1em;color:var(--brand-ink);line-height:1}
 .brand span{font-family:var(--f-disp);font-weight:600;font-size:18px;letter-spacing:.08em;text-transform:uppercase}
 .brand em{font-style:normal;color:color-mix(in srgb,var(--brand-ink) 70%,transparent);font-size:13px}
+.brand .bt-due{display:inline-block;padding:3px 10px;border:1px solid #f2c94c;border-radius:999px;color:#f2c94c;font-weight:700;letter-spacing:.02em;white-space:nowrap}
 .views{margin-left:auto;display:flex;gap:4px;background:var(--brand-2);padding:3px;border-radius:999px}
 .views button{border:1.5px solid transparent;background:transparent;padding:6px 14px;border-radius:999px;font-size:13px;color:color-mix(in srgb,var(--brand-ink) 75%,transparent)}
 .views button[aria-pressed="true"]{background:#fff;color:#0a3f94;font-weight:600}
@@ -751,7 +752,7 @@ tfoot td{font-weight:700;background:var(--sunk)}
 
 <div id="overlay"></div>
 
-<script src="config.js?v=20261118c"></script>
+<script src="config.js?v=20261210a"></script>
 <script>
 /* GitHub Pages 版：以本機模擬原本 Claude 頁面的能力；送單改送到 Google Apps Script */
 (function(){
@@ -816,12 +817,20 @@ tfoot td{font-weight:700;background:var(--sunk)}
   window.claude={ use:async n=> n==='downloads'?downloads : n==='user'?user : n==='db'?(URL_?db:null) : null };
 })();
 </script>
-<script src="data.js?v=20261209a"></script>
+<script src="data.js?v=20261210a"></script>
 <script src="imgs.js?v=20261209a"></script>
 <script src="pc.js?v=20261209a"></script>
 <script src="rp.js?v=20261209a"></script>
 <script src="ref.js?v=20261119u"></script>
 <script src="story.js?v=20261204a"></script>
+<script>
+/* 1st／2nd 兩次收單：只留本批款色（config.js 的 BATCH）。2026-12-10 */
+(function(){ var C=window.SDR_CONFIG||{}, B=C.BATCH||'1st'; window.DSTC_BATCH=B; window.DSTC_DEADLINE=C.DEADLINE||'';
+  window.SDR_ITEMS=(window.SDR_ITEMS||[]).filter(function(x){ return (x.batch||'1st')===B; });
+  document.title='DESCENTE 27FW 正式訂貨 '+B+' Order（27Q3Q4）';
+  var em=document.querySelector('.brand em'); if(em) em.innerHTML='<b class="bt-due">'+B+' Order・交單截止 '+window.DSTC_DEADLINE+'</b>';
+})();
+</script>
 <script>
 (function(){
 const ITEMS = window.SDR_ITEMS || [];
@@ -916,7 +925,7 @@ function renderTabs(){
   $('#cgs').innerHTML = ct('','全部',gI.length,S.cgs.size===0)+CG_ORDER.map(g=>ct(g,g,gI.filter(i=>cgOf(i)===g).length,S.cgs.has(g))).join('');
   const isSub=s=>/^(ACC|FTW)/.test(s);
   const btn=(s,cls)=>{ const n=gI.filter(i=>i.sheet===s&&inCg(i)).length; const d=t.bySheet[s]; return `<button class="${cls}" data-s="${s}" aria-pressed="${S.sheet===s}"${n?'':' disabled'}>${s}<small>${n}</small>${d?`<span class="dot">${d}</span>`:''}</button>`; };
-  $('#tabs').innerHTML = TAB_ORDER.map(s=>btn(s,'tab')).join('');
+  $('#tabs').innerHTML = TAB_ORDER.filter(s=>ITEMS.some(i=>i.sheet===s)).map(s=>btn(s,'tab')).join('');
 }
 // 性別／大類：上方膠囊列，單選；目前大類在新性別下沒有商品就回到全部大類，目前分頁沒有符合的就跳到第一個有的分頁
 function fixSel(){ const inG=i=>!S.gens.size||S.gens.has(i.gen); if(S.cgs.size&&!ITEMS.some(i=>inG(i)&&S.cgs.has(cgOf(i)))) S.cgs.clear();
@@ -1346,7 +1355,7 @@ function openReview(){
       <button class="btn" id="b-xls">下載 Excel</button>
       <button class="btn pri" id="b-submit">${adminEditing()?'儲存修改':OFF?'下載 Excel 訂單本':(S.editing?'更新並送出':'送出訂單')}</button>
     </div></div></div>`;
-  $('#b-csv').onclick=async()=>{ try{ await saveCSV(`DESCENTE_27Q3Q4_${S.dealer.store||'訂單'}.csv`,[CSV_HEAD,...csvRows({...S.dealer,oid:S.editing||'草稿',submittedAt:null,lines:L})]); }catch(e){ if(e?.code!=='declined'&&e?.code!=='cancelled') msg('#sub-msg','err',e.message||'下載未完成'); } };
+  $('#b-csv').onclick=async()=>{ try{ await saveCSV(`DESCENTE_27Q3Q4_${window.DSTC_BATCH||'1st'}_${S.dealer.store||'訂單'}.csv`,[CSV_HEAD,...csvRows({...S.dealer,oid:S.editing||'草稿',submittedAt:null,lines:L})]); }catch(e){ if(e?.code!=='declined'&&e?.code!=='cancelled') msg('#sub-msg','err',e.message||'下載未完成'); } };
   $('#b-xls').onclick=async()=>{ const b=$('#b-xls'); b.disabled=true; b.textContent='產生中…'; try{ await exportBook(S.qty,{...S.dealer,oid:S.editing,branches:branchesForExport()}); }catch(e){ if(e?.code!=='declined'&&e?.code!=='cancelled') msg('#sub-msg','err',e.message||'下載未完成'); } b.disabled=false; b.textContent='下載 Excel'; };
   $('#b-submit').onclick=adminEditing()?adminSubmit:OFF?offlineDownload:submit;
   if(OFF) $('#sub-msg').innerHTML='<div class="msg info">這個帳號無法線上送出。按下方按鈕取得訂單本（或複製內容），再用 LINE 或 Email 傳給 DESCENTE 業務即可。</div>';
@@ -1426,12 +1435,12 @@ async function submit(){
   if(!db||!uid){ msg('#sub-msg','err','目前無法連線到訂單資料庫。請登入 claude.ai 後重新開啟此頁；也可以先下載 CSV 寄給業務。'); btn.disabled=false; btn.textContent='送出訂單'; return; }
   const L=lines(S.qty); const t=totals();
   const now=new Date(); const p=n=>String(n).padStart(2,'0');
-  const oid=S.editing || `DSTC27-${String(now.getFullYear()).slice(2)}${p(now.getMonth()+1)}${p(now.getDate())}-${p(now.getHours())}${p(now.getMinutes())}${Math.random().toString(36).slice(2,5).toUpperCase()}`;
+  const oid=S.editing || `DSTC${(window.DSTC_BATCH||'1st').toUpperCase()}-${String(now.getFullYear()).slice(2)}${p(now.getMonth()+1)}${p(now.getDate())}-${p(now.getHours())}${p(now.getMinutes())}${Math.random().toString(36).slice(2,5).toUpperCase()}`;
   const body={oid,uid,store:S.dealer.store.trim(),contact:S.dealer.contact.trim(),phone:S.dealer.phone.trim(),email:S.dealer.email.trim(),note:S.dealer.note.trim(),
     lines:L,styles:t.sty,qty:t.qty,amount:t.amt,submittedAt:now.toISOString(),status:'已送出'};
   if(S.chain&&S.br.length) body.branches=S.br.map(b=>({name:b.name,lines:lines(S.bq[b.id]||{}).map(l=>({k:l.k,size:l.size,qty:l.qty}))}));
   if(AUTH){ btn.textContent='產生訂單本…'; const brs=branchesForExport(); const meta={...S.dealer,oid,branches:brs,_mode:brs&&brs.length?'chain':undefined};
-    const b64=await xlsxForMail(S.qty,meta); if(b64){ body._xlsx=b64; body._xlsxName=`DESCENTE_27Q3Q4_訂單本${meta._mode==='chain'?'_連鎖':''}_${(body.store||'經銷商').replace(/[\\/:*?"<>|]/g,'')}_${oid}.xlsx`; } btn.textContent='送出中…'; }
+    const b64=await xlsxForMail(S.qty,meta); if(b64){ body._xlsx=b64; body._xlsxName=`DESCENTE_27Q3Q4_${window.DSTC_BATCH||'1st'}_訂單本${meta._mode==='chain'?'_連鎖':''}_${(body.store||'經銷商').replace(/[\\/:*?"<>|]/g,'')}_${oid}.xlsx`; } btn.textContent='送出中…'; }
   try{
     await db.doc(`orders/${uid}/subs/${oid}`).set(body);
     await db.doc(`orders/${uid}`).set({uid,store:body.store,contact:body.contact,updatedAt:body.submittedAt});
@@ -1474,7 +1483,7 @@ async function adminSubmit(){
     lines:L,styles:t.sty,qty:t.qty,amount:t.amt,notifyCustomer};
   if(S.chain&&S.br.length) body.branches=S.br.map(b=>({name:b.name,lines:lines(S.bq[b.id]||{}).map(l=>({k:l.k,size:l.size,qty:l.qty}))}));
   btn.textContent='產生訂單本…'; const brs=branchesForExport(); const meta={...S.dealer,oid,branches:brs,_mode:brs&&brs.length?'chain':undefined};
-  const b64=await xlsxForMail(S.qty,meta); if(b64){ body._xlsx=b64; body._xlsxName=`DESCENTE_27Q3Q4_訂單本${meta._mode==='chain'?'_連鎖':''}_${(body.store||'經銷商').replace(/[\\/:*?"<>|]/g,'')}_${oid}.xlsx`; }
+  const b64=await xlsxForMail(S.qty,meta); if(b64){ body._xlsx=b64; body._xlsxName=`DESCENTE_27Q3Q4_${window.DSTC_BATCH||'1st'}_訂單本${meta._mode==='chain'?'_連鎖':''}_${(body.store||'經銷商').replace(/[\\/:*?"<>|]/g,'')}_${oid}.xlsx`; }
   btn.textContent='儲存中…';
   try{
     await window.SDR_ADMIN.save(body);
@@ -1512,7 +1521,7 @@ function storyHTML(){
 }
 function openStory(){ $('#overlay').innerHTML=`<div class="scrim"><div class="panel" role="dialog" aria-label="季節商品資訊"><div class="phead"><h2>${esc((window.DST_STORY&&window.DST_STORY.season.title)||'季節商品資訊')}</h2><button class="btn sm x" data-close>關閉</button></div>${storyHTML()}</div></div>`; }
 $('#v-story').addEventListener('click',openStory);
-$('#v-tree').addEventListener('click',()=>window.open('tree/?v=20261209b','_blank'));
+$('#v-tree').addEventListener('click',()=>window.open('tree/?v=20261210a','_blank'));
 
 // my orders
 let mineUnsub=null, mineDocs=[];
@@ -1544,7 +1553,7 @@ $('#mine').addEventListener('click',async e=>{
   if(xv){ const o=mineDocs.find(x=>x.oid===xv.dataset.xls); xv.disabled=true; try{ await exportBook(qtyFromLines(o.lines),{...o,branches:branchesFromOrder(o)}); }catch(err){ if(err?.code!=='declined'&&err?.code!=='cancelled') msg('#mine-msg','err',err.message||'下載未完成'); } xv.disabled=false; return; }
   if(ed){ const o=mineDocs.find(x=>x.oid===ed.dataset.edit); if(!o) return; S.qty={}; for(const l of o.lines||[]){ if(!BY[l.k]) continue; (S.qty[l.k]=S.qty[l.k]||{})[l.size]=l.qty; } S.chain=false; S.br=[]; S.bq={}; S.cur=null; if(o.branches&&o.branches.length){ S.chain=true; S.br=o.branches.map(b=>({id:brId(),name:b.name})); S.br.forEach((b,i)=>{ S.bq[b.id]=qtyFromLines(o.branches[i].lines); }); S.cur=S.br[0].id; recalcAgg(); }
     S.dealer={store:o.store||'',contact:o.contact||'',phone:o.phone||'',email:o.email||'',note:o.note||''}; ['store','contact','phone','email','note'].forEach(k=>$('#d-'+k).value=S.dealer[k]); S.editing=o.oid; saveDraft(); S.only=true; $('#only').checked=true; renderAll(); setView('order'); }
-  if(cv){ const o=mineDocs.find(x=>x.oid===cv.dataset.csv); try{ await saveCSV(`DESCENTE_27Q3Q4_${o.store}_${o.oid}.csv`,[CSV_HEAD,...csvRows(o)]); }catch(err){ if(err?.code!=='declined'&&err?.code!=='cancelled') msg('#mine-msg','err',err.message||'下載未完成'); } }
+  if(cv){ const o=mineDocs.find(x=>x.oid===cv.dataset.csv); try{ await saveCSV(`DESCENTE_27Q3Q4_${window.DSTC_BATCH||'1st'}_${o.store}_${o.oid}.csv`,[CSV_HEAD,...csvRows(o)]); }catch(err){ if(err?.code!=='declined'&&err?.code!=='cancelled') msg('#mine-msg','err',err.message||'下載未完成'); } }
 });
 
 // ---------- 下單分析：款色、尺寸、大類、系列 ----------
@@ -1702,8 +1711,8 @@ function renderAdmin(){
   ${aggRows.length?`<div class="section-title">款色彙總</div><div class="tbl"><table><thead><tr><th>分頁</th><th>品名</th><th>顏色</th><th>尺寸分布</th><th class="r">店數</th><th class="r">件數</th></tr></thead><tbody>${aggRows.map(a=>`<tr><td>${esc(a.l.sheet)}</td><td>${esc(a.l.zh||a.l.en)}<div class="code">${esc(a.l.style)} ／ ${esc(a.l.sku)}</div></td><td>${esc(a.l.color)}</td><td class="num" style="font-size:12px">${Object.entries(a.sz).map(([k,v])=>esc(k)+':'+v).join(' ')}</td><td class="r num">${a.stores.size}</td><td class="r num">${a.qty}</td></tr>`).join('')}</tbody></table></div>`:''}`;
   $('#a-handoff').onclick=async()=>{ const b=$('#a-handoff'); b.disabled=true; b.textContent='讀取最新訂單…'; try{ let use=os; if(window.SDR_ADMIN&&window.SDR_ADMIN.list){ use=await window.SDR_ADMIN.list(); } const bad=handoffCheck(use); if(bad.length){ throw new Error('有訂單的明細還沒完整寫進試算表，交單檔先不產生，請等 1～2 分鐘後再按一次：'+bad.join('、')); } b.textContent='整理中…'; const out=await exportHandoff(use); if(out) msg('#admin-msg','ok','交單檔已下載：'+out.map(([t,q,n])=>`${t} ${fmt(q)} 件${n?'（'+n+' 店）':''}`).join('、')+'。'); }catch(e){ msg('#admin-msg','err',e.message||'交單檔產生失敗'); } b.disabled=false; b.textContent='一鍵統整交單'; };
   $('#a-handoff-an').onclick=async()=>{ const b=$('#a-handoff-an'); b.disabled=true; b.textContent='讀取最新訂單…'; try{ let use=os; if(window.SDR_ADMIN&&window.SDR_ADMIN.list){ use=await window.SDR_ADMIN.list(); } const bad=handoffCheck(use); if(bad.length){ throw new Error('有訂單的明細還沒完整寫進試算表，交單檔先不產生，請等 1～2 分鐘後再按一次：'+bad.join('、')); } b.textContent='整理中…'; const out=await exportHandoff(use,true); if(out) msg('#admin-msg','ok','交單檔（含分析）已下載：'+out.map(([t,q,n])=>`${t} ${fmt(q)} 件${n?'（'+n+' 店）':''}`).join('、')+'。'); }catch(e){ msg('#admin-msg','err',e.message||'交單檔產生失敗'); } b.disabled=false; b.textContent='一鍵統整交單（含分析）'; };
-  $('#a-csv-all').onclick=async()=>{ try{ await saveCSV('DESCENTE_27Q3Q4_全部訂單明細.csv',[CSV_HEAD,...os.flatMap(csvRows)]); }catch(e){ if(e?.code!=='declined'&&e?.code!=='cancelled') msg('#admin-msg','err',e.message||'下載未完成'); } };
-  $('#a-csv-sku').onclick=async()=>{ const sizesAll=[]; aggRows.forEach(a=>Object.keys(a.sz).forEach(s=>{ if(!sizesAll.includes(s)) sizesAll.push(s); })); try{ await saveCSV('DESCENTE_27Q3Q4_款色彙總.csv',[['分頁','款號','色碼 SKU','英文品名','中文品名','顏色','店數','件數','台灣建議售價','零售金額',...sizesAll],...aggRows.map(a=>[a.l.sheet,a.l.style,a.l.sku,a.l.en,a.l.zh,a.l.color,a.stores.size,a.qty,a.l.price,a.qty*a.l.price,...sizesAll.map(s=>a.sz[s]||'')])]); }catch(e){ if(e?.code!=='declined'&&e?.code!=='cancelled') msg('#admin-msg','err',e.message||'下載未完成'); } };
+  $('#a-csv-all').onclick=async()=>{ try{ await saveCSV(`DESCENTE_27Q3Q4_${window.DSTC_BATCH||'1st'}_全部訂單明細.csv`,[CSV_HEAD,...os.flatMap(csvRows)]); }catch(e){ if(e?.code!=='declined'&&e?.code!=='cancelled') msg('#admin-msg','err',e.message||'下載未完成'); } };
+  $('#a-csv-sku').onclick=async()=>{ const sizesAll=[]; aggRows.forEach(a=>Object.keys(a.sz).forEach(s=>{ if(!sizesAll.includes(s)) sizesAll.push(s); })); try{ await saveCSV(`DESCENTE_27Q3Q4_${window.DSTC_BATCH||'1st'}_款色彙總.csv`,[['分頁','款號','色碼 SKU','英文品名','中文品名','顏色','店數','件數','台灣建議售價','零售金額',...sizesAll],...aggRows.map(a=>[a.l.sheet,a.l.style,a.l.sku,a.l.en,a.l.zh,a.l.color,a.stores.size,a.qty,a.l.price,a.qty*a.l.price,...sizesAll.map(s=>a.sz[s]||'')])]); }catch(e){ if(e?.code!=='declined'&&e?.code!=='cancelled') msg('#admin-msg','err',e.message||'下載未完成'); } };
   const scope=$('#an-scope'); if(scope) scope.onchange=()=>{ anScope=scope.value; renderAdmin(); };
 }
 $('#admin').addEventListener('click',async e=>{
@@ -1726,7 +1735,7 @@ $('#admin').addEventListener('click',async e=>{
     return; }
   const dt=e.target.closest('[data-adet]'); if(dt){ const id=dt.dataset.adet.split('|')[1]; ADET.has(id)?ADET.delete(id):ADET.add(id); renderAdmin(); return; }
   if(ax){ const [u,id]=ax.dataset.axls.split('|'); const o=(adminOrders[u]||[]).find(x=>x.oid===id); ax.disabled=true; try{ await exportBook(qtyFromLines(o.lines),{...o,branches:branchesFromOrder(o)}); }catch(err){ if(err?.code!=='declined'&&err?.code!=='cancelled') msg('#admin-msg','err',err.message||'下載未完成'); } ax.disabled=false; return; }
-  if(c){ const [u,id]=c.dataset.acsv.split('|'); const o=(adminOrders[u]||[]).find(x=>x.oid===id); try{ await saveCSV(`DESCENTE_27Q3Q4_${o.store}_${o.oid}.csv`,[CSV_HEAD,...csvRows(o)]); }catch(err){ if(err?.code!=='declined'&&err?.code!=='cancelled') msg('#admin-msg','err',err.message||'下載未完成'); } }
+  if(c){ const [u,id]=c.dataset.acsv.split('|'); const o=(adminOrders[u]||[]).find(x=>x.oid===id); try{ await saveCSV(`DESCENTE_27Q3Q4_${window.DSTC_BATCH||'1st'}_${o.store}_${o.oid}.csv`,[CSV_HEAD,...csvRows(o)]); }catch(err){ if(err?.code!=='declined'&&err?.code!=='cancelled') msg('#admin-msg','err',err.message||'下載未完成'); } }
   if(ok){ const [u,id]=ok.dataset.ok.split('|'); ok.disabled=true; try{ await db.doc(`orders/${u}/subs/${id}`).update({status:'已確認'}); const o=(adminOrders[u]||[]).find(x=>x.oid===id); if(o){ adminOrders[u]=adminOrders[u].map(x=>x.oid===id?{...x,status:'已確認'}:x); } renderAdmin(); }catch(err){ ok.disabled=false; msg('#admin-msg','err','更新失敗（'+(err?.code||'')+'）'); } }
 });
 
@@ -2161,7 +2170,7 @@ function addHandoffAnalysis(wb, os){
   const nOrd=os.filter(o=>o.status!=='作廢').length;
   buildAnalysis(wb,{qty:{},meta:{store:`全部有效訂單 ${nOrd} 張、${units.length} 家客戶`},pos,anWs,brInfo:{B:units.map(u=>({name:u.label})),c0:9,cP:0,last:0,tot:0},brSheets,F,border,fill,unitLabel:'客戶',staticQty});
 }
-const HO_BRAND='DESCENTE 27FW 27Q3Q4', HO_FILE='DESCENTE_27Q3Q4', HO_KEY='dstc-ho';
+const HO_BRAND='DESCENTE 27FW 27Q3Q4 '+(window.DSTC_BATCH||'1st'), HO_FILE='DESCENTE_27Q3Q4_'+(window.DSTC_BATCH||'1st'), HO_KEY='dstc-ho';
 // 交單前檢查：每張有效訂單的明細件數要等於訂單件數（含各分店加總），避免讀到寫入一半的資料
 function handoffCheck(os){ const bad=[]; for(const o of os){ if(o.status==='作廢') continue; const want=Number(o.qty)||0;
   const sum=ls=>(ls||[]).reduce((t,l)=>t+(Number(l.qty)||0),0); const got=sum(o.lines);
@@ -2307,7 +2316,7 @@ async function exportBook(qty, meta){
   let buf;
   try{ buf=await withTimeout((async()=>{ const wb=await buildBook(qty,meta); return await wb.xlsx.writeBuffer(); })(), 180000, null); }catch(e){ buf=null; }
   if(!buf){ openCopyPanel(qty,meta,true); return false; }
-  const name=`DESCENTE_27Q3Q4_訂單本${meta._mode==='chain'?'_連鎖':''}_${(meta.store||'經銷商').replace(/[\\/:*?"<>|]/g,'')}_${meta.oid||new Date().toISOString().slice(0,10)}.xlsx`;
+  const name=`DESCENTE_27Q3Q4_${window.DSTC_BATCH||'1st'}_訂單本${meta._mode==='chain'?'_連鎖':''}_${(meta.store||'經銷商').replace(/[\\/:*?"<>|]/g,'')}_${meta.oid||new Date().toISOString().slice(0,10)}.xlsx`;
   try{ const r=await withTimeout(dl.save({filename:name,data:new Blob([buf])}), 12000, '__timeout'); if(r==='__timeout'){ openCopyPanel(qty,meta,true); return false; } return true; }
   catch(e){ if(e?.code==='declined'||e?.code==='cancelled') throw e; openCopyPanel(qty,meta); return false; }
 }

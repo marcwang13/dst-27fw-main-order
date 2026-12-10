@@ -30,6 +30,10 @@
  * Email 通知：每張新訂單／修改都會寄信到 NOTIFY_TO（多個收件人用逗號分隔，留空就不寄）
  */
 
+// 1st／2nd 兩次收單（2026-12-10）：兩站各一份試算表＋Apps Script，只差這兩行
+const SITE = 'DESCENTE 27FW 正式訂貨 1st';
+const BATCH = '1st';
+
 const LOGO_URL = 'https://emerswhl-restock.surge.sh/brand/logo-full.png';
 const NOTIFY_TO = 'emerswhl-members@googlegroups.com';   // 11/11 起寄 EMERS WHL 會員群組（所有會員，排除只有體系權限）
 const REPLY_TO = 'emerswhlsystem.marc@gmail.com';   // 客人回信寄到系統信箱（群組只有系統能發文，不能當回信地址）
@@ -83,7 +87,7 @@ function doGet(e) {
     if (!adminOk_(p.key)) return json_({ error: 'forbidden' });
     return json_({ orders: listOrders_(SpreadsheetApp.getActiveSpreadsheet()) });
   }
-  return ContentService.createTextOutput('DESCENTE 27FW 正式訂貨 收單程式 v3 運作中');
+  return ContentService.createTextOutput(SITE + ' 收單程式 v3 運作中');
 }
 
 function json_(o) {
@@ -209,7 +213,7 @@ function saveOrder_(ss, d, acct, byAdmin) {
   } catch (err) { console.error('order tab failed: ' + err); }
   d.account = acct;
   let att = null;
-  try { if (d._xlsx) att = Utilities.newBlob(Utilities.base64Decode(d._xlsx), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', String(d._xlsxName || ('DESCENTE_27Q3Q4_訂單本_' + d.oid + '.xlsx'))); } catch (err) { console.error('xlsx decode failed: ' + err); }
+  try { if (d._xlsx) att = Utilities.newBlob(Utilities.base64Decode(d._xlsx), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', String(d._xlsxName || ('DESCENTE_27Q3Q4_' + BATCH + '_訂單本_' + d.oid + '.xlsx'))); } catch (err) { console.error('xlsx decode failed: ' + err); }
   if (byAdmin) {
     try { notify_(ss, d, rows, true, '訂單修改（業務）', att); } catch (err) { console.error('notify failed: ' + err); }
     if (d.notifyCustomer !== false) { try { customerMail_(d, rows, '訂單已由業務調整', acct, att); } catch (err) { console.error('customer mail failed: ' + err); } }
@@ -310,7 +314,7 @@ function writeOrderTab_(ss, log, oid, m, rows) {
   const hasBranch = rows.some(r => r[3]);
 
   const info = [
-    ['DESCENTE 27FW 正式訂貨 訂單', ''],
+    [SITE + ' 訂單', ''],
     ['訂單編號', oid],
     ['送出時間', m.t || ''],
     ['經銷商／店名', m.store || ''],
@@ -416,7 +420,7 @@ function orderHtml_(d, rows, title, intro, footer) {
   const th = s => `<th style="background:#0a3f94;color:#fff;padding:6px 8px;text-align:left;font-weight:600">${s}</th>`;
   return `<div style="font-family:Arial,'Microsoft JhengHei',sans-serif;font-size:14px;color:#222">
   <div style="background:#15181c;padding:18px 22px"><img src="https://emerswhl-restock.surge.sh/brand/logo-full.png" alt="EMERS-WHL TW" width="220" style="height:auto;width:220px;display:block;border:0"></div>
-  <h2 style="color:#0a3f94;margin:0 0 8px">DESCENTE 27FW 正式訂貨 ${esc(title)}</h2>
+  <h2 style="color:#0a3f94;margin:0 0 8px">${SITE} ${esc(title)}</h2>
   ${intro ? `<p style="margin:0 0 12px">${intro}</p>` : ''}
   <table style="border-collapse:collapse;margin-bottom:12px">
   <tr><td style="color:#666;padding:2px 12px 2px 0">訂單編號</td><td><b>${esc(d.oid)}</b></td></tr>
@@ -436,9 +440,9 @@ function notify_(ss, d, rows, isEdit, kindOverride, att) {
   if (!NOTIFY_TO) return;
   const fmt = n => Number(n || 0).toLocaleString('en-US');
   const kind = kindOverride || (isEdit ? '訂單修改' : '新訂單');
-  const subject = `【DESCENTE 27FW 正式訂貨 ${kind}】${d.store || '（未填店名）'}｜${fmt(d.qty)} 件｜NT$${fmt(d.amount)}`;
+  const subject = `【${SITE} ${kind}】${d.store || '（未填店名）'}｜${fmt(d.qty)} 件｜NT$${fmt(d.amount)}`;
   const html = orderHtml_(d, rows, kind, '', `<p><a href="${ss.getUrl()}" style="color:#0a3f94">開啟 Google 試算表看完整訂單</a></p>`);
-  const msg = { to: NOTIFY_TO, subject: subject, htmlBody: html, name: 'DESCENTE 27FW 正式訂貨' };
+  const msg = { to: NOTIFY_TO, subject: subject, htmlBody: html, name: SITE };
   if (att) msg.attachments = [att];
   MailApp.sendEmail(msg);
 }
@@ -454,7 +458,7 @@ function customerMail_(d, rows, kind, to, att) {
     ? `DESCENTE 業務已依雙方討論調整這張訂單，以下是調整後的內容。${att ? '最新的 Excel 訂單本在附件。' : ''}如有疑問請直接回覆此信。`
     : `感謝您的訂購，${kind === '訂單已更新' ? '訂單已更新為以下內容' : '我們已收到您的訂單'}。${att ? '完整的 Excel 訂單本在附件。' : ''}如需修改或刪除，請到下單網站的「我的訂單」操作。`;
   const html = orderHtml_(d, rows, kind, intro, '<p style="color:#888;font-size:12px">此信由系統自動寄出，有任何問題請直接回覆此信或聯絡 DESCENTE 業務。</p>');
-  const msg = { to: to, subject: `【DESCENTE 27FW 正式訂貨】${kind}｜${d.oid}`, htmlBody: html, name: 'DESCENTE 台灣', replyTo: REPLY_TO };
+  const msg = { to: to, subject: `【${SITE}】${kind}｜${d.oid}`, htmlBody: html, name: 'DESCENTE 台灣', replyTo: REPLY_TO };
   if (att) msg.attachments = [att];
   MailApp.sendEmail(msg);
 }
@@ -487,8 +491,8 @@ function otpSend_(email) {
   c.put('otp:' + em, code, 600);
   c.put('otptry:' + em, '0', 600);
   c.put('otpwait:' + em, '1', 60);
-  MailApp.sendEmail({ to: em, subject: `DESCENTE 27FW 正式訂貨 登入驗證碼：${code}`, name: 'DESCENTE 台灣',
-    htmlBody: `<div style="font-family:Arial,'Microsoft JhengHei',sans-serif;font-size:14px;color:#222"><div style="background:#15181c;padding:18px 22px"><img src="https://emerswhl-restock.surge.sh/brand/logo-full.png" alt="EMERS-WHL TW" width="220" style="height:auto;width:220px;display:block;border:0"></div><h2 style="color:#0a3f94;margin:0 0 8px">DESCENTE 27FW 正式訂貨</h2><p>您的登入驗證碼是：</p><p style="font-size:28px;font-weight:bold;letter-spacing:6px;margin:8px 0">${code}</p><p style="color:#666">10 分鐘內有效。如果不是您本人要登入，請忽略這封信。</p></div>` });
+  MailApp.sendEmail({ to: em, subject: `${SITE} 登入驗證碼：${code}`, name: 'DESCENTE 台灣',
+    htmlBody: `<div style="font-family:Arial,'Microsoft JhengHei',sans-serif;font-size:14px;color:#222"><div style="background:#15181c;padding:18px 22px"><img src="https://emerswhl-restock.surge.sh/brand/logo-full.png" alt="EMERS-WHL TW" width="220" style="height:auto;width:220px;display:block;border:0"></div><h2 style="color:#0a3f94;margin:0 0 8px">${SITE}</h2><p>您的登入驗證碼是：</p><p style="font-size:28px;font-weight:bold;letter-spacing:6px;margin:8px 0">${code}</p><p style="color:#666">10 分鐘內有效。如果不是您本人要登入，請忽略這封信。</p></div>` });
   return 'ok';
 }
 function otpVerify_(email, code) {
