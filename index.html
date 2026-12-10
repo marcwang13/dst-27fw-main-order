@@ -128,6 +128,7 @@ button{cursor:pointer}
 .brand b{font-family:var(--f-disp);font-weight:700;font-size:26px;letter-spacing:.1em;color:var(--brand-ink);line-height:1}
 .brand span{font-family:var(--f-disp);font-weight:600;font-size:18px;letter-spacing:.08em;text-transform:uppercase}
 .brand em{font-style:normal;color:color-mix(in srgb,var(--brand-ink) 70%,transparent);font-size:13px}
+#dnote:empty{display:none}
 .brand .bt-due{display:inline-block;padding:3px 10px;border:1px solid #f2c94c;border-radius:999px;color:#f2c94c;font-weight:700;letter-spacing:.02em;white-space:nowrap}
 .views{margin-left:auto;display:flex;gap:4px;background:var(--brand-2);padding:3px;border-radius:999px}
 .views button{border:1.5px solid transparent;background:transparent;padding:6px 14px;border-radius:999px;font-size:13px;color:color-mix(in srgb,var(--brand-ink) 75%,transparent)}
@@ -752,7 +753,7 @@ tfoot td{font-weight:700;background:var(--sunk)}
 
 <div id="overlay"></div>
 
-<script src="config.js?v=20261210b"></script>
+<script src="config.js?v=20261210c"></script>
 <script>
 /* GitHub Pages 版：以本機模擬原本 Claude 頁面的能力；送單改送到 Google Apps Script */
 (function(){
@@ -910,7 +911,7 @@ function totals(){ let sty=0,qty=0,amt=0; const bySheet={}; for(const id in S.qt
 ['store','contact','phone','email','note'].forEach(k=>{ const el=$('#d-'+k); el.value=S.dealer[k]||''; el.addEventListener('input',()=>{ S.dealer[k]=el.value; saveDraft(); renderDsum(); }); });
 
 // ---------- tabs & filters ----------
-document.getElementById('dnote').innerHTML='<details><summary>資料待更新說明（'+dataNotes(true).length+' 項，點開查看）</summary><ul>'+dataNotes(true).map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></details>';
+document.getElementById('dnote').innerHTML=''; // 12/10 Marc：資料待更新說明不再顯示
 const CGI={'':'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>',
  '上身':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l6 2v5h-3v8a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-8H3V6l6-2a3 3 0 0 0 6 0"/></svg>',
  '下身':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l1.5 18h-5L12 9.5 10.5 21h-5z"/></svg>',
@@ -944,7 +945,7 @@ function picHTML(it){
   const ph=it.photos||[];
   const h = it.doll||ph[0];
   const src = h && IMG[h];
-  const sw = `<div class="sw">${it.doll?'<button data-pic="doll">款式圖</button>':''}<button data-pic="photo"${ph.length?'':' disabled title="實體圖待更新"'}${(it.rpBorrow||it.rpNote)?` title="${esc(it.rpBorrow||it.rpNote)}"`:''}>${it.rpBorrowOnly?'同款實體圖':'實體圖'}${ph.length>1?' '+ph.length:''}</button></div>`;
+  const sw = `<div class="sw">${it.doll?'<button data-pic="doll">款式圖</button>':''}<button data-pic="photo"${ph.length?'':' disabled title="沒有實體圖"'}${(it.rpBorrow||it.rpNote)?` title="${esc(it.rpBorrow||it.rpNote)}"`:''}>${it.rpBorrowOnly?'同款實體圖':'實體圖'}${ph.length>1?' '+ph.length:''}</button></div>`;
   if(!h&&!src) return `<span class="none">圖片待補</span>`;
   const pc=(PC[it.id]&&h&&h===it.doll)?` data-pc="${esc(it.id)}"`:'';
   const fb=src?` onerror="this.onerror=null;this.src='${src}'"`:'';
@@ -1066,7 +1067,6 @@ function itemHTML(it){
     ${refHTML(it)}
     <div class="order">
       <div class="ordtop"><div class="price">${priceHTML(it)}</div><div class="sub" data-sub>${subHTML(it)}</div></div>
-      <div class="share">尺寸待更新（目前參考前季）${(it.photos||[]).length?'':'・實體圖待更新'}</div>
       ${sizesBlock}
       ${sh?(sh.ref?`<div class="share">格子下方 %＝${esc(sh.k)}尺寸銷售佔比</div>`:`<div class="share">上季 尺寸銷售佔比參考・<b>${esc(sh.k)}</b>${it.cat==="短褲"?"（依長褲腰圍）":""}</div>`):""}
     </div>
@@ -1098,7 +1098,7 @@ function groupHTML(its){
       ${grpPriceBlk(its)}
       <div class="t1">${fitOf(it)?`<span class="fitB">${esc(fitOf(it))}</span>`:''}${it.theme&&it.theme!=='CORE'?`<span class="thmB">${esc(it.theme)}</span>`:''}<h3>${esc(it.zh||it.en)}</h3><span class="en">${esc(it.en)}</span></div>
       <div class="meta"><span class="tag sgn">${cnt}</span>${it.cat?`<span class="tag">${esc(it.cat)}</span>`:''}${it.gen?`<span class="tag">${esc(it.gen)}</span>`:''}${it.icon?`<span class="tag">${esc(it.icon)}</span>`:''}${refBadge(it)}</div>
-      <div class="code">${esc(it.style||'')}${it.theme&&it.theme!=='CORE'?' ／ '+esc(it.theme)+(it.drop?' '+esc(it.drop):''):''}・尺寸待更新（目前參考前季）${its.some(x=>!(x.photos||[]).length)?'・實體圖待更新':''}${refShare(it)?`・尺寸格下方 %＝${esc(refShare(it).k)}尺寸銷售佔比`:''}</div>
+      <div class="code">${esc(it.style||'')}${it.theme&&it.theme!=='CORE'?' ／ '+esc(it.theme)+(it.drop?' '+esc(it.drop):''):''}${refShare(it)?`・尺寸格下方 %＝${esc(refShare(it).k)}尺寸銷售佔比`:''}</div>
       ${it.ov?`<p class="ov">${esc(it.ov)}</p>`:''}
       ${chgHTML(it)}
       <div class="btnrow">${(it.dt||it.tech||it.fab)?`<button class="more${open?' on':''}" data-more>${open?'收合':'看商品細節與材質'}</button>`:''}${refBtnHTML(it)}</div>
@@ -1780,7 +1780,7 @@ async function buildBook(qty, meta){
     const head=[...FIXED,...sizes,'訂購總數','零售金額'];
     const cTot=FIXED.length+sizes.length+1, cAmt=cTot+1, cPrice=FIXED.indexOf('台灣建議售價')+1, cS0=FIXED.length+1, cS1=FIXED.length+sizes.length, cGrp=cAmt+1, cSer=cAmt+2, cSzN=cAmt+3;
     ws.getCell('B1').value=`DESCENTE 27Q3Q4 訂單本｜${sh}`; ws.getCell('B1').font={name:'Arial',size:16,bold:true,color:{argb:'FF0A3F94'}};
-    ws.getCell('B2').value='黃色格填訂購數量，灰色為無此尺寸。請勿更動欄位順序與隱藏的 A 欄（KEY），以便重新匯入下單頁。｜台灣定價待定、尺寸參考前季等「資料待更新說明」見「總表」G 欄。'; ws.getCell('B2').font={...F,color:{argb:'FF6B6B70'}};
+    ws.getCell('B2').value='黃色格填訂購數量，灰色為無此尺寸。請勿更動欄位順序與隱藏的 A 欄（KEY），以便重新匯入下單頁。'; ws.getCell('B2').font={...F,color:{argb:'FF6B6B70'}};
     const hr=ws.getRow(4); head.forEach((h,k)=>{ const c=hr.getCell(k+1); c.value=h; c.font={name:'Arial',size:10,bold:true,color:{argb:'FFFFFFFF'}}; c.fill=fill('FF0A3F94'); c.alignment={horizontal:'center',vertical:'middle',wrapText:true}; c.border=border; }); hr.height=30;
     const widths={'KEY':10,'No.':5,'款式圖':14,'實體圖':14,'月份':7,'主題':16,'Drop':9,'品類':11,'性別':6,'款號':12,'中文品名':22,'英文品名':24,'顏色':16,'色號':7,'色碼 SKU':10,'Icon':12,'布料':22,'系列／尺寸':22,'商品概述':34,'商品細節':40,'材質與科技':26,'備註':18,'ETA':10,'台灣建議售價':10};
     head.forEach((h,k)=>{ ws.getColumn(k+1).width = widths[h] || (k+1===cTot?9:k+1===cAmt?13:6.5); });
@@ -1822,7 +1822,7 @@ async function buildBook(qty, meta){
     const head=['KEY','分頁','款號','色碼 SKU','英文品名','中文品名','顏色','尺寸',...B.map(b=>b.name),'合計','台灣建議售價','零售金額'];
     const c0=9, c1=8+B.length, cT=c1+1, cP=cT+1, cA=cP+1;
     ws.getCell('B1').value='DESCENTE 27Q3Q4 分店配貨'; ws.getCell('B1').font={name:'Arial',size:16,bold:true,color:{argb:'FF0A3F94'}};
-    ws.getCell('B2').value='每列一個款色尺寸，各分店一欄。請勿更動隱藏的 A 欄（KEY）與欄位順序，以便重新匯入。｜尺寸待原廠更新，目前參考之前的尺寸。'; ws.getCell('B2').font={...F,color:{argb:'FF6B6B70'}};
+    ws.getCell('B2').value='每列一個款色尺寸，各分店一欄。請勿更動隱藏的 A 欄（KEY）與欄位順序，以便重新匯入。'; ws.getCell('B2').font={...F,color:{argb:'FF6B6B70'}};
     const hr=ws.getRow(4); head.forEach((h,k)=>{ const c=hr.getCell(k+1); c.value=h; c.font={name:'Arial',size:10,bold:true,color:{argb:'FFFFFFFF'}}; c.fill=fill('FF0A3F94'); c.alignment={horizontal:'center',vertical:'middle',wrapText:true}; c.border=border; }); hr.height=30;
     [10,9,12,10,26,24,16,8].forEach((w,k)=>ws.getColumn(k+1).width=w); for(let c=c0;c<=c1;c++) ws.getColumn(c).width=11; ws.getColumn(cT).width=8; ws.getColumn(cP).width=11; ws.getColumn(cA).width=13; ws.getColumn(1).hidden=true;
     let r=5;
@@ -1852,8 +1852,7 @@ async function buildBook(qty, meta){
   sum.getCell('A1').value='DESCENTE 27Q3Q4 訂單總表'; sum.getCell('A1').font={name:'Arial',size:16,bold:true,color:{argb:'FF0A3F94'}};
   const info=[['經銷商／店名',meta.store],['聯絡人',meta.contact],['電話',meta.phone],['Email',meta.email],['訂單備註',meta.note],['訂單編號',meta.oid||'（尚未送出）'],['匯出時間',fmtTime(new Date().toISOString())]];
   info.forEach(([k,v],n)=>{ const r=3+n; const a=sum.getCell(`A${r}`), b=sum.getCell(`B${r}`); a.value=k; b.value=v||''; a.font={...F,bold:true}; b.font=F; a.fill=fill('FFEBEBE8'); a.border=border; b.border=border; });
-  sum.getColumn(7).width=110; sum.getCell('G1').value='資料待更新說明'; sum.getCell('G1').font={name:'Arial',size:12,bold:true,color:{argb:'FF0A3F94'}};
-  dataNotes(false).forEach((t,n)=>{ const c=sum.getCell(`G${2+n}`); c.value='・'+t; c.font={...F,color:{argb:'FF444444'}}; c.alignment={wrapText:true,vertical:'top'}; });
+  
   const H0=12; paintHead(H0,['分頁','款色數','尺寸數','訂購總數','零售金額']);
   sum.getCell(`A${H0-1}`).value='各分頁下單'; sum.getCell(`A${H0-1}`).font={...F,bold:true,size:12};
   let r=H0+1;
