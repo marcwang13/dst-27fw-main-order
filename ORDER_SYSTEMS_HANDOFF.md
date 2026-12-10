@@ -454,3 +454,4 @@ Excel 訂單本「總表」有同樣的分頁、大類、系列（款色數、�
 | 2026-12-10 | Claude | DSTC 1st | 1st 後台收尾：試算表改名「DESCENTE 27FW 正式訂貨 1st 線上訂單」；Apps Script 線上版（舊的韓幣參考金額欄名）換成 repo 的 Code.gs（SITE='…1st'、台幣零售欄名），原部署發 Version 2（網址不變）；補指令碼屬性 ADMIN_KEY。exec 回「DESCENTE 27FW 正式訂貨 1st 收單程式 v3 運作中」，管理者 list 正常 | （本次） |
 | 2026-12-10 | Claude | DSTC 1st／2nd | 台灣建議售價改用原廠 1209 定價版（27Q3Q4_DST_APP_1st_ORDER_Emers_1209定價_1st_WHSL）：APP 123 款色／54 款改價（漲 66、降 57），韓幣價一起更新；`tools/batch/apply_price_1209.py`，改動清單 `price_1209_log.json`。月份、顏色與表一致。ACC／FTW 仍無台灣定價（顯示定價待定）。兩份樹狀圖重產 | （本次） |
 | 2026-12-10 | Claude | DSTC 1st／2nd | 過往參考重跑（tools/build_ref.py --whl ../emers-whl-system）：資料更新到直營 2025/04–2026/11、雷根與動力 2026/06–2026/11；用 1209 新定價配對 L2／L3。376 款：L1 44／L2 200／L3 76／新款無對照 56，去年熱賣 24 款 | （本次） |
+| 2026-12-10 | Claude | DSTC 1st／2nd | 頁首按鈕改名「本次下單-季節商品資訊」「本次下單-系列樹狀圖」（Marc 指示，只改 DSTC 兩站） | （本次） |
