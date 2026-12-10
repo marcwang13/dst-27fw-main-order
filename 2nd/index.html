@@ -263,7 +263,7 @@ main{padding-block:12px}
 .ref-h{margin:2px 0 -2px;font-size:12px;font-weight:600;color:var(--ink,inherit)}
 .ref-l{margin:0;padding:0;list-style:none;font-size:12px;display:grid;gap:3px}
 .ref-l span{font-family:var(--f-mono);color:var(--muted);margin-right:4px}.ref-l small{color:var(--muted)}
-.ref-m{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.ref-m{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .ref-m div{background:var(--sunk);border-radius:4px;padding:6px 8px}
 .ref-m small{display:block;font-size:11px;color:var(--muted)}.ref-m b{font-size:16px;font-variant-numeric:tabular-nums}
 .ref-g{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px}
@@ -301,7 +301,7 @@ main{padding-block:12px}
 .item.row .info{justify-content:center}
 .item.row .cn{font-size:15px;font-weight:700}
 @media (min-width:761px){.sgrp .item.row{grid-template-columns:160px minmax(0,1fr) auto;align-items:center}.sgrp .row .pic{width:160px;align-self:center}}
-@media (max-width:760px){.item>.ref{grid-column:1/-1;margin-top:0}.ref-m{grid-template-columns:repeat(3,minmax(0,1fr))}.ref-g{grid-template-columns:1fr}}
+@media (max-width:760px){.item>.ref{grid-column:1/-1;margin-top:0}.ref-m{grid-template-columns:repeat(2,minmax(0,1fr))}.ref-g{grid-template-columns:1fr}}
 .fitB{display:inline-flex;align-items:baseline;gap:5px;align-self:center;background:var(--fg);color:var(--bg);border-radius:4px;padding:2px 9px;font-family:var(--f-body);font-size:14px;font-weight:700;line-height:1.35;letter-spacing:.02em}
 .fitB small{font-size:11px;font-weight:600;opacity:.75;letter-spacing:.04em}
 .thmB{display:inline-flex;align-items:center;align-self:center;background:var(--brand);color:var(--brand-ink);border-radius:4px;padding:2px 9px;font-family:var(--f-disp);font-size:15px;font-weight:700;line-height:1.35;letter-spacing:.06em;text-transform:uppercase}
@@ -1181,7 +1181,7 @@ function refBadge(it){ const r=refOf(it); if(!r) return ''; if(r.hot) return '<s
 function refBtnHTML(it){
   const r=refOf(it); if(!r||r.t==='none') return '';
   const open=refOpen.has(it.style), A=r.R.a;
-  const sum=A?`綜合 售罄 ${A.st==null?'–':A.st+'%'}・店均月銷 ${A.m} 件`:'舊款銷量太少';
+  const sum=A?`綜合 店均月銷 ${A.m} 件`:'舊款銷量太少';
   return `<button type="button" class="more ref-btn${open?' on':''}" data-ref aria-expanded="${open}">${open?'收合過往參考':'看過往參考'}</button><span class="ref-sum"><span class="ref-tier t-${esc(r.t)}">${REF_T[r.t]||esc(r.t)}</span>${sum}</span>`;
 }
 function refHTML(it){
@@ -1191,7 +1191,7 @@ function refHTML(it){
   const refs=r.r.map(x=>`<li><span>${esc(x[0])}</span>${esc(x[1])} <small>${esc(x[2])}</small></li>`).join('');
   let main='<p class="ref-empty ref-none">這個區域的舊款銷售太少，沒有參考數字。</p>';
   if(d){
-    const m=[['店均月銷',d.m+' 件',''],['售罄率',d.st==null?'–':d.st+'%','賣出件數 ÷（賣出＋目前庫存）'],['參考店數',d.k+' 家','']].map(([l,v,t])=>`<div${t?` title="${t}"`:''}><small>${l}</small><b>${v}</b></div>`).join('');
+    const m=[['店均月銷',d.m+' 件',''],['參考店數',d.k+' 家','']].map(([l,v,t])=>`<div${t?` title="${t}"`:''}><small>${l}</small><b>${v}</b></div>`).join('');
     let sz='';
     if(d.sz){ const keys=fullSizes(it).filter(z=>d.sz[z]!=null).concat(Object.keys(d.sz).filter(z=>!fullSizes(it).includes(z))); const mx=Math.max(...keys.map(z=>d.sz[z]),1); const many=keys.length>10;
       sz=`<div><h5>尺寸分布${many?'<small>（滑鼠移到長條看比例）</small>':''}</h5><div class="ref-sz">${keys.map((z,i)=>`<div title="${esc(z)}：${d.sz[z]}%"><span>${many?'':d.sz[z]+'%'}</span><i style="height:${Math.max(2,Math.round(d.sz[z]/mx*46))}px"></i><span>${many&&i%2?'&nbsp;':esc(z)}</span></div>`).join('')}</div></div>`; }
