@@ -129,6 +129,7 @@ button{cursor:pointer}
 .brand span{font-family:var(--f-disp);font-weight:600;font-size:18px;letter-spacing:.08em;text-transform:uppercase}
 .brand em{font-style:normal;color:color-mix(in srgb,var(--brand-ink) 70%,transparent);font-size:13px}
 #dnote:empty{display:none}
+.szcap{margin-top:4px;font-size:11px;color:var(--muted);text-align:right;letter-spacing:.02em}
 .brand .bt-due{display:inline-block;padding:3px 10px;border:1px solid #f2c94c;border-radius:999px;color:#f2c94c;font-weight:700;letter-spacing:.02em;white-space:nowrap}
 .views{margin-left:auto;display:flex;gap:4px;background:var(--brand-2);padding:3px;border-radius:999px}
 .views button{border:1.5px solid transparent;background:transparent;padding:6px 14px;border-radius:999px;font-size:13px;color:color-mix(in srgb,var(--brand-ink) 75%,transparent)}
@@ -1028,12 +1029,16 @@ function grpPrice(its){ const p=[...new Set(its.map(x=>x.price||0))]; if(p.lengt
 function chgHTML(it){ const c=it.chg||[]; if(!c.length&&!it.pre) return ''; const L=[...(it.pre?[`原款號 ${it.pre} 改為 ${it.style}`]:[]),...c.filter(x=>!/^款號變更/.test(x)||!it.pre)]; return `<div class="chg"><b>原廠變更</b><ul>${L.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`; }
 function webNote(it){ const n=it.note||''; return /已下單$/.test(n)?'':n; }
 function ebLabel(v){ if(v===1||v==='Early Buy 已開訂') return 'Early Buy 已訂購款'; return String(v); }
+// 12/11 Zero：尺寸格下方 % 直接標註「尺寸銷售佔比」
+function szCap(sh){ return sh?`<div class="szcap">▲ 尺寸銷售佔比（${esc(sh.ref?sh.k:'上季 '+sh.k)}）</div>`:''; }
 function pctHTML(sh,z){ if(!sh) return ''; const p=sh.m[z]; if(p==null) return '<span class="pct na">–</span>'; const mx=Math.max(...Object.values(sh.m))||1, t=p/mx, mixv=Math.round(12+76*t), fg=t>=.55?'#fff':t>=.25?'var(--fg)':'var(--muted)'; return `<span class="pct heat" style="background:color-mix(in srgb,var(--heat) ${mixv}%,var(--sunk));color:${fg}" title="${sh.ref?'':'上季 '}${esc(sh.k)} 尺寸銷售佔比"><b>${Math.round(p*100)}%</b></span>`; }
 function refRegName(){ return (REF_REG.find(x=>x[0]===refReg)||[,'綜合'])[1]; }
 function refD(it){ const r=window.DSTC_REF&&DSTC_REF.s[it.pre||it.style]; return r&&r.t!=='none'?r.R[refReg]:null; }
 function refShare(it){ const d=refD(it); if(!d||!d.sz) return null; const m={}; for(const z in d.sz) m[z]=d.sz[z]/100; return {k:'過往'+refRegName(),m,ref:1}; }
 function refColor(it){ const d=refD(it); if(!d||!d.c) return null; const hit=d.c.find(x=>x[0]===it.cc); return hit?hit[1]:null; }
-function refColorHTML(it){ const p=refColor(it); if(p==null){ const d=refD(it); return d&&d.c?'<span class="tag nc" title="對照的舊款沒有這個顏色">此系列新色</span>':''; } return `<span class="tag rc" title="過往對照款同色的銷售佔比（${refRegName()}）">過往${refRegName()} 此色 ${p}%</span>`; }
+function refColorHTML(it){ const p=refColor(it); if(p==null){ const d=refD(it); return d&&d.c?'<span class="tag nc" title="對照的舊款沒有這個顏色">此系列新色</span>':''; } return `<span class="tag rc" title="過往對照款賣出件數中，這個顏色的佔比（${refRegName()}）">過往此款此色銷售佔比 ${p}%</span>`; }
+// 12/11 Zero／Marc：顏色列加「過往此款銷售率」＝對照款 賣出÷（賣出＋目前庫存），依左側過往數據區域
+function refStHTML(it){ const d=refD(it); if(!d||d.st==null) return ''; return `<span class="tag rc" title="過往對照款 賣出件數 ÷（賣出＋目前庫存），${refRegName()}">過往此款銷售率 ${d.st}%</span>`; }
 function matrixHTML(it,sh){
   const head=fullSizes(it).map(z=>{ const p=sh?sh.m[z]:null; return `<th class="${it.sizes.includes(z)?'':'na'}"><span>${SZL(z,it)}</span>${pctHTML(sh,z)}</th>`; }).join('');
   const rows=S.br.map(b=>{ const m=(S.bq[b.id]||{})[it.id]||{}; let t=0; const cells=fullSizes(it).map(z=>{ if(!it.sizes.includes(z)) return `<td><input class="na" disabled tabindex="-1" aria-label="無此尺寸"></td>`; const v=m[z]||''; t+=m[z]||0; return `<td><input class="${v?'on':''}" type="number" min="0" step="1" inputmode="numeric" id="q-${esc(it.id)}-${esc(z)}-${b.id}" data-sz="${esc(z)}" data-brq="${b.id}" value="${v}" aria-label="${esc(b.name+' '+it.en+' '+it.color+' '+z)} 數量"></td>`; }).join(''); return `<tr><th class="bn" title="${esc(b.name)}">${esc(b.name)}</th>${cells}<td class="bt" data-bt="${b.id}">${t||''}</td></tr>`; }).join('');
@@ -1052,12 +1057,12 @@ function itemHTML(it){
   const open=S.open.has(it.id);
   const sh=shareFor(it);
   const sizes = fullSizes(it).map(sz=>{ if(!it.sizes.includes(sz)) return `<label class="sz na"><span>${SZL(sz,it)}</span><input disabled tabindex="-1" aria-label="${esc(sz)} 無此尺寸"></label>`; const v=q[sz]||''; const p=sh?sh.m[sz]:null; const pct=pctHTML(sh,sz); return `<label class="sz"><span>${SZL(sz,it)}</span><input class="${v?'on':''}" type="number" min="0" step="1" inputmode="numeric" id="q-${esc(it.id)}-${esc(sz)}" data-sz="${esc(sz)}" value="${v}" aria-label="${esc(it.en+' '+it.color+' '+sz)} 數量">${pct}</label>`; }).join('').replace((it.run==='U'?/(<label class="sz[^"]*"><span>M<small)/:/(?!)/),'<span class="szbr"></span>$1');
-  const sizesBlock = S.chain ? matrixHTML(it,sh) : `<div class="sizes">${sizes}</div>`;
+  const sizesBlock = (S.chain ? matrixHTML(it,sh) : `<div class="sizes">${sizes}</div>`)+szCap(sh);
   return `<article class="item ${tq?'has':''}" data-id="${esc(it.id)}" data-unit="${esc(it.style)}">
     <div class="pic">${picHTML(it)}</div>
     <div class="info">
       <div class="t1">${fitOf(it)?`<span class="fitB">${esc(fitOf(it))}</span>`:''}${it.theme&&it.theme!=='CORE'?`<span class="thmB">${esc(it.theme)}</span>`:''}<h3>${esc(it.zh||it.en)}</h3><span class="en">${esc(it.en)}</span></div>
-      <div class="meta"><span class="tag c">${esc(it.color)}${it.cc?' · '+esc(it.cc):''}</span>${it.cat?`<span class="tag">${esc(it.cat)}</span>`:''}${it.gen?`<span class="tag">${esc(it.gen)}</span>`:''}${it.icon?`<span class="tag">${esc(it.icon)}</span>`:''}${it.eb?`<span class="tag eb">${esc(ebLabel(it.eb))}</span>`:''}${refBadge(it)}${refColorHTML(it)}</div>
+      <div class="meta"><span class="tag c">${esc(it.color)}${it.cc?' · '+esc(it.cc):''}</span>${it.cat?`<span class="tag">${esc(it.cat)}</span>`:''}${it.gen?`<span class="tag">${esc(it.gen)}</span>`:''}${it.icon?`<span class="tag">${esc(it.icon)}</span>`:''}${it.eb?`<span class="tag eb">${esc(ebLabel(it.eb))}</span>`:''}${refBadge(it)}${refColorHTML(it)}${refStHTML(it)}</div>
       <div class="code">${esc(it.style||'')}${it.sku?' ／ '+esc(it.sku):''}${it.theme&&it.theme!=='CORE'?' ／ '+esc(it.theme)+(it.drop?' '+esc(it.drop):''):''}</div>
       ${it.ov?`<p class="ov">${esc(it.ov)}</p>`:''}
       ${chgHTML(it)}
@@ -1076,13 +1081,14 @@ function itemHTML(it){
 function rowHTML(it){
   const tq=itemQty(it.id), sh=shareFor(it);
   const sizes=fullSizes(it).map(sz=>{ if(!it.sizes.includes(sz)) return `<label class="sz na"><span>${SZL(sz,it)}</span><input disabled tabindex="-1" aria-label="${esc(sz)} 無此尺寸"></label>`; const v=(curQ()[it.id]||{})[sz]||''; const p=sh?sh.m[sz]:null; const pct=pctHTML(sh,sz); return `<label class="sz"><span>${SZL(sz,it)}</span><input class="${v?'on':''}" type="number" min="0" step="1" inputmode="numeric" id="q-${esc(it.id)}-${esc(sz)}" data-sz="${esc(sz)}" value="${v}" aria-label="${esc(it.en+' '+it.color+' '+sz)} 數量">${pct}</label>`; }).join('').replace((it.run==='U'?/(<label class="sz[^"]*"><span>M<small)/:/(?!)/),'<span class="szbr"></span>$1');
-  const sizesBlock=S.chain?matrixHTML(it,sh):`<div class="sizes">${sizes}</div>`;
+  const sizesBlock=(S.chain?matrixHTML(it,sh):`<div class="sizes">${sizes}</div>`)+szCap(sh);
   return `<article class="item row ${tq?'has':''}" data-id="${esc(it.id)}">
     <div class="pic">${picHTML(it)}</div>
     <div class="info">
       <div class="cn">${esc(it.color)}</div>
       <div class="meta"><span class="tag c">${esc(it.cc||'')}</span>${refColorHTML(it)}${it.eb?`<span class="tag eb">${esc(ebLabel(it.eb))}</span>`:''}</div>
       <div class="code">${esc(it.sku||'')}</div>
+      ${refStHTML(it)?`<div class="meta">${refStHTML(it)}</div>`:''}
       ${webNote(it)?`<div class="note">${esc(webNote(it))}</div>`:''}
     </div>
     <div class="order">
