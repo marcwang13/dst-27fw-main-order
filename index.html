@@ -301,6 +301,7 @@ main{padding-block:12px}
 .item.row .cn{font-size:15px;font-weight:700}
 @media (min-width:761px){.sgrp .item.row{grid-template-columns:160px minmax(0,1fr) auto;align-items:center}.sgrp .row .pic{width:160px;align-self:center}}
 @media (max-width:760px){.item>.ref{grid-column:1/-1;margin-top:0}.ref-m{grid-template-columns:repeat(2,minmax(0,1fr))}.ref-g{grid-template-columns:1fr}}
+.monB{display:inline-flex;align-items:baseline;align-self:center;background:#f2c94c;color:#1a1400;border-radius:4px;padding:2px 9px;font-family:var(--f-body);font-size:14px;font-weight:800;line-height:1.35;letter-spacing:.02em;margin-right:6px;white-space:nowrap}
 .fitB{display:inline-flex;align-items:baseline;gap:5px;align-self:center;background:var(--fg);color:var(--bg);border-radius:4px;padding:2px 9px;font-family:var(--f-body);font-size:14px;font-weight:700;line-height:1.35;letter-spacing:.02em}
 .fitB small{font-size:11px;font-weight:600;opacity:.75;letter-spacing:.04em}
 .thmB{display:inline-flex;align-items:center;align-self:center;background:var(--brand);color:var(--brand-ink);border-radius:4px;padding:2px 9px;font-family:var(--f-disp);font-size:15px;font-weight:700;line-height:1.35;letter-spacing:.06em;text-transform:uppercase}
@@ -717,6 +718,7 @@ tfoot td{font-weight:700;background:var(--sunk)}
       <div class="rail-body" id="railBody">
       <div class="brbar" id="brbar" hidden></div>
       <div class="lv lv-gen"><span class="lv-l">性別</span><div class="seg" id="gens" role="toolbar" aria-label="性別"></div></div>
+      <div class="lv lv-mon"><span class="lv-l">上市月份</span><div class="seg" id="mons" role="toolbar" aria-label="上市月份"></div></div>
       <div class="lv lv-cg"><span class="lv-l">大類</span><div class="cgs" id="cgs" role="toolbar" aria-label="大類"></div></div>
       <div class="lv lv-sr"><span class="lv-l">系列</span><div class="tabs" id="tabs" role="toolbar" aria-label="系列"></div></div>
       <div id="subtabs" hidden></div>
@@ -920,10 +922,12 @@ const CGI={'':'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" wid
  '配件':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 12H5z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
  '鞋類':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17v-5c3 0 4-1 5-3l3 2c1 .6 2 .8 3 .8 2.5 0 5 1.2 6 3.2v3z"/><path d="M3 19.5h18"/></svg>'};
 function renderTabs(){
-  const t=totals(); const inG=i=>!S.gens.size||S.gens.has(i.gen), inCg=i=>!S.cgs.size||S.cgs.has(cgOf(i));
+  const t=totals(); const inM=i=>!S.months.size||S.months.has(i.mon), inG=i=>(!S.gens.size||S.gens.has(i.gen))&&inM(i), inCg=i=>!S.cgs.size||S.cgs.has(cgOf(i));
   const seg=(v,l,n,on)=>`<button class="sg" data-gn="${v}" aria-pressed="${on}"${n||!v?'':' disabled'}>${l}<small>${n}</small></button>`;
   const ct=(v,l,n,on)=>`<button class="ct" data-cg="${v}" aria-pressed="${on}"${n||!v?'':' disabled'}>${CGI[v]}<span>${l}</span><small>${n}</small></button>`;
-  $('#gens').innerHTML = seg('','全部',ITEMS.length,S.gens.size===0)+GEN_ORDER.map(g=>seg(g,g,ITEMS.filter(i=>i.gen===g).length,S.gens.has(g))).join('');
+  $('#gens').innerHTML = seg('','全部',ITEMS.filter(inM).length,S.gens.size===0)+GEN_ORDER.map(g=>seg(g,g,ITEMS.filter(i=>i.gen===g&&inM(i)).length,S.gens.has(g))).join('');
+  const sgM=(v,l,n,on)=>`<button class="sg" data-mn="${v}" aria-pressed="${on}"${n||!v?'':' disabled'}>${l}<small>${n}</small></button>`;
+  const ML=monList(); const mw=$('#mons'); if(mw){ mw.closest('.lv').hidden=ML.length<2; mw.innerHTML=sgM('','全部',ITEMS.filter(i=>!S.gens.size||S.gens.has(i.gen)).length,S.months.size===0)+ML.map(m=>sgM(m,m,ITEMS.filter(i=>i.mon===m&&(!S.gens.size||S.gens.has(i.gen))).length,S.months.has(m))).join(''); }
   const gI=ITEMS.filter(inG);
   $('#cgs').innerHTML = ct('','全部',gI.length,S.cgs.size===0)+CG_ORDER.map(g=>ct(g,g,gI.filter(i=>cgOf(i)===g).length,S.cgs.has(g))).join('');
   const isSub=s=>/^(ACC|FTW)/.test(s);
@@ -931,13 +935,14 @@ function renderTabs(){
   $('#tabs').innerHTML = TAB_ORDER.filter(s=>ITEMS.some(i=>i.sheet===s)).map(s=>btn(s,'tab')).join('');
 }
 // 性別／大類：上方膠囊列，單選；目前大類在新性別下沒有商品就回到全部大類，目前分頁沒有符合的就跳到第一個有的分頁
-function fixSel(){ const inG=i=>!S.gens.size||S.gens.has(i.gen); if(S.cgs.size&&!ITEMS.some(i=>inG(i)&&S.cgs.has(cgOf(i)))) S.cgs.clear();
+function fixSel(){ const inG=i=>(!S.gens.size||S.gens.has(i.gen))&&(!S.months.size||S.months.has(i.mon)); if(S.cgs.size&&!ITEMS.some(i=>inG(i)&&S.cgs.has(cgOf(i)))) S.cgs.clear();
   const ok=x=>ITEMS.some(i=>i.sheet===x&&inG(i)&&(!S.cgs.size||S.cgs.has(cgOf(i)))); if(!ok(S.sheet)){ const s2=TAB_ORDER.find(ok); if(s2) S.sheet=s2; } }
 const onSheet=e=>{ const b=e.target.closest('[data-s]'); if(!b||b.disabled) return; S.sheet=b.dataset.s; renderTabs(); renderList(); window.scrollTo({top:$('.rail').offsetTop-1}); };
 $('#tabs').addEventListener('click',onSheet); $('#subtabs').addEventListener('click',onSheet);
 // 大類：單選（上方膠囊列），切換後若目前分頁沒有該大類就跳到第一個有的分頁
 $('#cgs').addEventListener('click',e=>{ const b=e.target.closest('[data-cg]'); if(!b||b.disabled) return; const v=b.dataset.cg; S.cgs.clear(); if(v) S.cgs.add(v); fixSel(); renderTabs(); renderList(); toListTop(); });
 $('#gens').addEventListener('click',e=>{ const b=e.target.closest('[data-gn]'); if(!b||b.disabled) return; const v=b.dataset.gn; S.gens.clear(); if(v) S.gens.add(v); fixSel(); renderTabs(); renderList(); toListTop(); });
+$('#mons').addEventListener('click',e=>{ const b=e.target.closest('[data-mn]'); if(!b||b.disabled) return; const v=b.dataset.mn; S.months.clear(); if(v) S.months.add(v); fixSel(); renderTabs(); renderList(); toListTop(); });
 $('#hotsort').addEventListener('change',e=>{ S.hot=e.target.checked; renderList(); toListTop(); });
 let qT=null; $('#q').addEventListener('input',e=>{ clearTimeout(qT); qT=setTimeout(()=>{ S.q=e.target.value.trim().toLowerCase(); renderList(); },150); });
 $('#only').addEventListener('change',e=>{ S.only=e.target.checked; renderList(); toListTop(); });
@@ -1061,7 +1066,7 @@ function itemHTML(it){
   return `<article class="item ${tq?'has':''}" data-id="${esc(it.id)}" data-unit="${esc(it.style)}">
     <div class="pic">${picHTML(it)}</div>
     <div class="info">
-      <div class="t1">${fitOf(it)?`<span class="fitB">${esc(fitOf(it))}</span>`:''}${it.theme&&it.theme!=='CORE'?`<span class="thmB">${esc(it.theme)}</span>`:''}<h3>${esc(it.zh||it.en)}</h3><span class="en">${esc(it.en)}</span></div>
+      <div class="t1">${monBadge(it)}${fitOf(it)?`<span class="fitB">${esc(fitOf(it))}</span>`:''}${it.theme&&it.theme!=='CORE'?`<span class="thmB">${esc(it.theme)}</span>`:''}<h3>${esc(it.zh||it.en)}</h3><span class="en">${esc(it.en)}</span></div>
       <div class="meta"><span class="tag c">${esc(it.color)}${it.cc?' · '+esc(it.cc):''}</span>${it.cat?`<span class="tag">${esc(it.cat)}</span>`:''}${it.gen?`<span class="tag">${esc(it.gen)}</span>`:''}${it.icon?`<span class="tag">${esc(it.icon)}</span>`:''}${it.eb?`<span class="tag eb">${esc(ebLabel(it.eb))}</span>`:''}${refBadge(it)}${refColorHTML(it)}${refStHTML(it)}</div>
       <div class="code">${esc(it.style||'')}${it.sku?' ／ '+esc(it.sku):''}${it.theme&&it.theme!=='CORE'?' ／ '+esc(it.theme)+(it.drop?' '+esc(it.drop):''):''}</div>
       ${it.ov?`<p class="ov">${esc(it.ov)}</p>`:''}
@@ -1097,13 +1102,17 @@ function rowHTML(it){
     </div>
   </article>`;
 }
+// 12/13 Marc：上市月份篩選＋商品卡上市月份徽章（欄位 mon）
+const monNum=m=>parseInt(m,10)||99;
+function monList(){ return [...new Set(ITEMS.map(i=>i.mon).filter(Boolean))].sort((a,b)=>monNum(a)-monNum(b)); }
+function monBadge(it){ const ms=[...new Set(ITEMS.filter(x=>x.style===it.style).map(x=>x.mon).filter(Boolean))].sort((a,b)=>monNum(a)-monNum(b)); if(!ms.length) return ''; const t=ms.length===1?ms[0]:ms.map(m=>monNum(m)).join('/')+'月'; return `<span class="monB" title="上市月份${ms.length>1?'（各色不同，見顏色列）':''}">${esc(t)} 上市</span>`; }
 function groupHTML(its){
   const it=its[0], open=S.open.has(it.id), total=ITEMS.filter(x=>x.style===it.style).length;
   const cnt=its.length<total?`同款 ${total} 色・顯示 ${its.length} 色`:`同款 ${total} 色`;
   return `<div class="sgrp" data-unit="${esc(it.style)}">
     <div class="sg-h" data-id="${esc(it.id)}">
       ${grpPriceBlk(its)}
-      <div class="t1">${fitOf(it)?`<span class="fitB">${esc(fitOf(it))}</span>`:''}${it.theme&&it.theme!=='CORE'?`<span class="thmB">${esc(it.theme)}</span>`:''}<h3>${esc(it.zh||it.en)}</h3><span class="en">${esc(it.en)}</span></div>
+      <div class="t1">${monBadge(it)}${fitOf(it)?`<span class="fitB">${esc(fitOf(it))}</span>`:''}${it.theme&&it.theme!=='CORE'?`<span class="thmB">${esc(it.theme)}</span>`:''}<h3>${esc(it.zh||it.en)}</h3><span class="en">${esc(it.en)}</span></div>
       <div class="meta"><span class="tag sgn">${cnt}</span>${it.cat?`<span class="tag">${esc(it.cat)}</span>`:''}${it.gen?`<span class="tag">${esc(it.gen)}</span>`:''}${it.icon?`<span class="tag">${esc(it.icon)}</span>`:''}${refBadge(it)}</div>
       <div class="code">${esc(it.style||'')}${it.theme&&it.theme!=='CORE'?' ／ '+esc(it.theme)+(it.drop?' '+esc(it.drop):''):''}${refShare(it)?`・尺寸格下方 %＝${esc(refShare(it).k)}尺寸銷售佔比`:''}</div>
       ${it.ov?`<p class="ov">${esc(it.ov)}</p>`:''}
@@ -1125,6 +1134,7 @@ function filtered(){
     else if(i.sheet!==S.sheet) return false;
     if(S.cgs.size && !S.cgs.has(cgOf(i))) return false;
     if(S.gens.size && !S.gens.has(i.gen)) return false;
+    if(S.months.size && !S.months.has(i.mon)) return false;
     if(S.q){ const hay=[i.zh,i.en,i.ko,i.style,i.sku,i.color,i.cc,i.cat,i.theme].join(' ').toLowerCase(); if(!hay.includes(S.q)) return false; }
     return true;
   });
@@ -2486,7 +2496,7 @@ renderAll();
   function pressed(sel){ return document.querySelector(sel+' [aria-pressed="true"]'); }
   function update(){
     var path=[], filtered=false;
-    ['#gens','#cgs'].forEach(function(id){ var b=pressed(id); if(b){ var t=lab(b); if(t&&t!=='全部'){ path.push(t); filtered=true; } } });
+    ['#mons','#gens','#cgs'].forEach(function(id){ var b=pressed(id); if(b){ var t=lab(b); if(t&&t!=='全部'){ path.push(t); filtered=true; } } });
     var only=document.getElementById('only'), q=document.getElementById('q');
     if(only&&only.checked){ path.push('只看已下單'); }
     else { var s=pressed('#tabs')||pressed('#subtabs'); if(s) path.push(lab(s)); }
@@ -2498,7 +2508,7 @@ renderAll();
     if(crumbX) crumbX.hidden=!filtered;
   }
   var tmr=null; function later(){ clearTimeout(tmr); tmr=setTimeout(update,40); }
-  ['list','tabs','subtabs','gens','cgs'].forEach(function(id){ var el=document.getElementById(id); if(el) new MutationObserver(later).observe(el,{childList:true,subtree:true}); });
+  ['list','tabs','subtabs','mons','gens','cgs'].forEach(function(id){ var el=document.getElementById(id); if(el) new MutationObserver(later).observe(el,{childList:true,subtree:true}); });
   ['only','q'].forEach(function(id){ var el=document.getElementById(id); if(el){ el.addEventListener('input',later); el.addEventListener('change',later); } });
   function fold(v,save){ rail.classList.toggle('folded',v); tg.setAttribute('aria-expanded',String(!v)); tg.querySelector('.tx').textContent=v?'展開篩選':'收合'; if(save){ try{ sessionStorage.setItem('railFold',v?'1':'0'); }catch(e){} } }
   function toggle(){ fold(!rail.classList.contains('folded'),true); }
@@ -2508,7 +2518,7 @@ renderAll();
   if(document.getElementById('gens')) document.addEventListener('click',function(e){
     if(!mq.matches) return; var b=e.target.closest&&e.target.closest('#tabs [data-s],#subtabs [data-s]'); if(b&&!b.disabled) fold(true,true);
   });
-  if(crumbX) crumbX.addEventListener('click',function(){ ['[data-gn=""]','[data-cg=""]'].forEach(function(s){ var b=document.querySelector(s); if(b&&b.getAttribute('aria-pressed')!=='true') b.click(); }); });
+  if(crumbX) crumbX.addEventListener('click',function(){ ['[data-mn=""]','[data-gn=""]','[data-cg=""]'].forEach(function(s){ var b=document.querySelector(s); if(b&&b.getAttribute('aria-pressed')!=='true') b.click(); }); });
   update();
 })();
 </script>
