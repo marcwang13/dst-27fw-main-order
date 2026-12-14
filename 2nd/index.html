@@ -1081,7 +1081,6 @@ function itemHTML(it){
     <div class="order">
       <div class="ordtop"><div class="price">${priceHTML(it)}</div><div class="sub" data-sub>${subHTML(it)}</div></div>
       ${sizesBlock}
-      ${sh?(sh.ref?`<div class="share">格子下方 %＝${esc(sh.k)}尺寸銷售佔比</div>`:`<div class="share">上季 尺寸銷售佔比參考・<b>${esc(sh.k)}</b>${it.cat==="短褲"?"（依長褲腰圍）":""}</div>`):""}
     </div>
   </article>`;
 }
@@ -1116,7 +1115,7 @@ function groupHTML(its){
       ${grpPriceBlk(its)}
       <div class="t1">${monBadge(it)}${fitOf(it)?`<span class="fitB">${esc(fitOf(it))}</span>`:''}${it.theme&&it.theme!=='CORE'?`<span class="thmB">${esc(it.theme)}</span>`:''}<h3>${esc(it.zh||it.en)}</h3><span class="en">${esc(it.en)}</span></div>
       <div class="meta"><span class="tag sgn">${cnt}</span>${it.cat?`<span class="tag">${esc(it.cat)}</span>`:''}${it.gen?`<span class="tag">${esc(it.gen)}</span>`:''}${it.icon?`<span class="tag">${esc(it.icon)}</span>`:''}${refBadge(it)}</div>
-      <div class="code">${esc(it.style||'')}${it.theme&&it.theme!=='CORE'?' ／ '+esc(it.theme)+(it.drop?' '+esc(it.drop):''):''}${refShare(it)?`・尺寸格下方 %＝${esc(refShare(it).k)}尺寸銷售佔比`:''}</div>
+      <div class="code">${esc(it.style||'')}${it.drop?' ／ '+esc(it.drop):''}</div>
       ${it.ov?`<p class="ov">${esc(it.ov)}</p>`:''}
       ${chgHTML(it)}
       <div class="btnrow">${(it.dt||it.tech||it.fab)?`<button class="more${open?' on':''}" data-more>${open?'收合':'看商品細節與材質'}</button>`:''}${refBtnHTML(it)}</div>
