@@ -156,10 +156,11 @@ button{cursor:pointer}
 .szhA .sz{width:48px}
 .szhA .sz span{color:var(--fg)}
 .szhA .szcap{margin-top:3px}
-.cardA .item.row .sz>span,.cardA .item.row .sz .pct,.cardA .item.row .szcap{display:none}
+.cardA .item.row .sz .pct,.cardA .item.row .szcap{display:none}
 .cardA .item.row .sizes{align-items:center}
 .cardA .item.row .code{font-size:11.5px}
-.barA{display:flex;align-items:center;gap:8px;margin-top:6px;max-width:190px}
+.barA{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;margin-top:6px;max-width:200px}
+.barA small{flex-basis:100%;font-size:11px;color:var(--muted)}
 .barA b{font-size:15px;font-weight:800;min-width:40px;font-family:var(--f-disp)}
 .barA span{flex:1;height:6px;border-radius:3px;background:color-mix(in srgb,var(--line) 80%,transparent);overflow:hidden}
 .barA i{display:block;height:100%;background:#f2c94c}
@@ -1154,7 +1155,7 @@ function kpiA(it){
   return `<div class="kpiA">${nums}<div class="src">過往參考・${REF_T[r.t]||esc(r.t)}${src?`<br><b>${esc(src[0])} ${esc(src[1])}</b> <small>（${esc(src[2])}）</small>${r.r.length>1?` <small>等 ${r.r.length} 款</small>`:''}`:''}</div><div class="rgA" role="group" aria-label="區域">${tabs}</div></div>`;
 }
 function colorBarA(it){ const p=refColor(it); if(p==null){ const d=refD(it); return d&&d.c?'<span class="newA" title="對照的舊款沒有這個顏色">此系列新色</span>':''; }
-  return `<div class="barA" title="過往對照款賣出件數中，這個顏色的佔比（${refRegName()}）"><b>${p}%</b><span><i style="width:${Math.min(100,p)}%"></i></span></div>`; }
+  return `<div class="barA" title="過往對照款賣出件數中，這個顏色的佔比（${refRegName()}）"><small>過往此色銷售佔比</small><b>${p}%</b><span><i style="width:${Math.min(100,p)}%"></i></span></div>`; }
 function szHeadA(it){
   if(S.chain) return '';
   const sh=shareFor(it);
