@@ -467,3 +467,4 @@ Excel 訂單本「總表」有同樣的分頁、大類、系列（款色數、�
 | 2026-12-14 | SS322PTS74 拿掉借用的 SS322PTL71 實體圖（Zoe：照片是 PTL71 不是這款） | rp.js DSTC_RPB |
 | 2026-12-14 | SS322PTL73 拿掉舊款（設計變更前）酒紅實拍，以 CAD 為準 | rp.js DSTC_RPB |
 | 2026-12-14 | 設計變更 8 款拿掉實拍（SS323TTS70 SS323TWT81 SS321THP81 SS321TWT79 SS321TTS99 SS413TKTO9 SS322SHT91 SS321UPS87），以 CAD 為準 | rp.js |
+| 2026-12-14 | 全站實體圖逐款跟款式圖目視核對：拿掉借別款照片（SS322PKP82 等）、品項不符的實拍（SS321TST75 LGRY、SS321TKL75、SS321RKL75、SS323SDV97 BRWN、SS421UDVO9、SS321THT99 樣品照、SS321STL93 樣品照）；SNOW PERTEX CANON 5 款配件款式圖錯位一格，改回（SCPO1/SCPO2/SGLOA/SWAO1/SBGO1）並拿掉舊裁切框；2nd 樹狀圖重產。之後放實體圖要品號＋款式圖雙重確認 | rp.js data.js pc.js 2nd/tree |
