@@ -466,3 +466,4 @@ Excel 訂單本「總表」有同樣的分頁、大類、系列（款色數、�
 | 2026-12-14 | Claude | DSTC 1st／2nd | Marc：顏色列尺寸格的尺寸名稱放回來（只拿掉每列重複的 %）；黃色橫條上加「過往此色銷售佔比」字樣 | （本次） |
 | 2026-12-14 | SS322PTS74 拿掉借用的 SS322PTL71 實體圖（Zoe：照片是 PTL71 不是這款） | rp.js DSTC_RPB |
 | 2026-12-14 | SS322PTL73 拿掉舊款（設計變更前）酒紅實拍，以 CAD 為準 | rp.js DSTC_RPB |
+| 2026-12-14 | 設計變更 8 款拿掉實拍（SS323TTS70 SS323TWT81 SS321THP81 SS321TWT79 SS321TTS99 SS413TKTO9 SS322SHT91 SS321UPS87），以 CAD 為準 | rp.js |
