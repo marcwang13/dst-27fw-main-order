@@ -468,3 +468,4 @@ Excel 訂單本「總表」有同樣的分頁、大類、系列（款色數、�
 | 2026-12-14 | SS322PTL73 拿掉舊款（設計變更前）酒紅實拍，以 CAD 為準 | rp.js DSTC_RPB |
 | 2026-12-14 | 設計變更 8 款拿掉實拍（SS323TTS70 SS323TWT81 SS321THP81 SS321TWT79 SS321TTS99 SS413TKTO9 SS322SHT91 SS321UPS87），以 CAD 為準 | rp.js |
 | 2026-12-14 | 全站實體圖逐款跟款式圖目視核對：拿掉借別款照片（SS322PKP82 等）、品項不符的實拍（SS321TST75 LGRY、SS321TKL75、SS321RKL75、SS323SDV97 BRWN、SS421UDVO9、SS321THT99 樣品照、SS321STL93 樣品照）；SNOW PERTEX CANON 5 款配件款式圖錯位一格，改回（SCPO1/SCPO2/SGLOA/SWAO1/SBGO1）並拿掉舊裁切框；2nd 樹狀圖重產。之後放實體圖要品號＋款式圖雙重確認 | rp.js data.js pc.js 2nd/tree |
+| 2026-12-14 | Grok | DSTC 1st／2nd | 原廠 12/14 檔（27Q3Q4 ORDER SHEET (EMERS) 1208，K 欄 발주 구분）把 9 個 Q4 款從 2nd 改到 1st（SS413TFPO2 SS423TCOO1 SS421TCBO1 SS423SKTO6 SS423SKTO7 SS423SKVO7 SS423SKPO6 SS422SDJO4 SS422PDVO5，月份 11月），43 款從 1st 改到 2nd（月份不變）。只改 data.js 的 batch。1st／2nd 試算表在 12/14 09:33 同步時訂單數為 0。系列樹狀圖已重產。 | （本次） |
