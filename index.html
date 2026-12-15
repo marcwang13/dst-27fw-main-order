@@ -388,8 +388,9 @@ main{padding-block:12px}
 .sz{display:flex;flex-direction:column;align-items:center;gap:2px}
 .sz span{font-family:var(--f-disp);font-weight:600;font-size:12px;letter-spacing:.04em;color:var(--muted);text-align:center;line-height:1.15}
 .szn{display:block;font-family:var(--f-mono);font-weight:400;font-size:10px;letter-spacing:0;color:var(--muted);opacity:.85}
-.sz.na input,.mx input.na{background:repeating-linear-gradient(135deg,var(--sunk) 0 4px,var(--line) 4px 6px);border-color:var(--line);cursor:not-allowed}
-.sz.na span,.mx th.na span{opacity:.55}
+.sz.na input,.mx input.na{background:repeating-linear-gradient(135deg,var(--sunk) 0 5px,var(--muted) 5px 6px);border:1px dashed var(--muted);opacity:.55;cursor:not-allowed}
+.sz.na span,.mx th.na span{opacity:.35;text-decoration:line-through}
+.szleg{font-size:11px;color:var(--muted);margin-top:4px;text-align:right}.szleg i{display:inline-block;width:14px;height:10px;vertical-align:-1px;margin-right:4px;border:1px dashed var(--muted);background:repeating-linear-gradient(135deg,var(--sunk) 0 3px,var(--muted) 3px 4px);opacity:.7}
 .sizes{align-items:flex-end}
 .szbr{flex-basis:100%;height:2px}
 .sz input{width:48px;height:36px;text-align:center;border:1.5px solid color-mix(in srgb,var(--acc) 35%,var(--line));border-radius:4px;background:var(--bg);font-family:var(--f-mono);font-size:14px;-moz-appearance:textfield}
@@ -859,7 +860,7 @@ tfoot td{font-weight:700;background:var(--sunk)}
   window.claude={ use:async n=> n==='downloads'?downloads : n==='user'?user : n==='db'?(URL_?db:null) : null };
 })();
 </script>
-<script src="data.js?v=20261214e"></script>
+<script src="data.js?v=20261215b"></script>
 <script src="imgs.js?v=20261209a"></script>
 <script src="pc.js?v=20261214d"></script>
 <script src="rp.js?v=20261215a"></script>
@@ -1160,7 +1161,7 @@ function szHeadA(it){
   if(S.chain) return '';
   const sh=shareFor(it);
   const cells=fullSizes(it).map(sz=>`<label class="sz${it.sizes.includes(sz)?'':' na'}"><span>${SZL(sz,it)}</span>${pctHTML(sh,sz)}</label>`).join('').replace((it.run==='U'?/(<label class="sz[^"]*"><span>M<small)/:/(?!)/),'<span class="szbr"></span>$1');
-  return `<div class="szhA"><div class="l1">款式圖</div><div class="l2">顏色<br><small>此色銷售佔比</small></div><div class="order"><div class="sizes">${cells}</div>${sh?`<div class="szcap">▲ 尺寸銷售佔比（${esc(sh.ref?sh.k:'上季 '+sh.k)}）</div>`:''}</div></div>`;
+  return `<div class="szhA"><div class="l1">款式圖</div><div class="l2">顏色<br><small>此色銷售佔比</small></div><div class="order"><div class="sizes">${cells}</div>${sh?`<div class="szcap">▲ 尺寸銷售佔比（${esc(sh.ref?sh.k:'上季 '+sh.k)}）</div>`:''}<div class="szleg"><i></i>斜線格＝原廠沒開的尺寸，不能下單</div></div></div>`;
 }
 function groupHTML(its){
   const it=its[0], open=S.open.has(it.id), total=ITEMS.filter(x=>x.style===it.style).length;
@@ -1826,8 +1827,9 @@ const SZ_NUM={W:{top:{'W-XS':80,'W-S':85,'W-M':90,'W-L':95,'W-XL':100,'W-2XL':10
   U:{top:{'W-XS':80,'W-S':85,'W-M':90,'W-L':92,M:95,L:100,XL:105,'2XL':110,'3XL':115,'4XL':120},bottom:{'W-XS':65,'W-S':70,'W-M':75,'W-L':80,M:85,L:90,XL:95,'2XL':100,'3XL':105,'4XL':110}}};
 const SIZE_COLS={};
 function SZL(z,it){ const t=(SZ_NUM[it&&it.run]||{})[(it&&it.part)||'top']||{}; const n=t[z]; return esc(z)+(n!=null?`<small class="szn">${n}</small>`:''); }
-function fullSizes(it){ const all=RUNS[it.run]||SZ_ORDER; const extra=it.sizes.filter(z=>!all.includes(z)); return [...all,...extra]; }
-function sheetSizes(sh){ const u=new Set(); ITEMS.filter(i=>i.sheet===sh).forEach(i=>(RUNS[i.run]||i.sizes).forEach(z=>u.add(z))); if(u.size) return SZ_ORDER.filter(z=>u.has(z)).concat([...u].filter(z=>!SZ_ORDER.includes(z))); const used=new Set(); ITEMS.filter(i=>i.sheet===sh).forEach(i=>i.sizes.forEach(z=>used.add(z))); const base=(SIZE_COLS[sh]||[]).filter(z=>used.has(z)); used.forEach(z=>{ if(!base.includes(z)) base.push(z); }); return base; }
+const _FS={};
+function fullSizes(it){ const k=(it.grp||it.style)+'|'+it.run; if(_FS[k]) return _FS[k]; const all=RUNS[it.run]||SZ_ORDER; const u=new Set(all); ITEMS.filter(x=>(x.grp||x.style)===(it.grp||it.style)&&x.run===it.run).forEach(x=>x.sizes.forEach(z=>u.add(z))); return _FS[k]=SZ_ORDER.filter(z=>u.has(z)).concat([...u].filter(z=>!SZ_ORDER.includes(z))); }
+function sheetSizes(sh){ const u=new Set(); ITEMS.filter(i=>i.sheet===sh).forEach(i=>{ (RUNS[i.run]||i.sizes).forEach(z=>u.add(z)); i.sizes.forEach(z=>u.add(z)); }); if(u.size) return SZ_ORDER.filter(z=>u.has(z)).concat([...u].filter(z=>!SZ_ORDER.includes(z))); const used=new Set(); ITEMS.filter(i=>i.sheet===sh).forEach(i=>i.sizes.forEach(z=>used.add(z))); const base=(SIZE_COLS[sh]||[]).filter(z=>used.has(z)); used.forEach(z=>{ if(!base.includes(z)) base.push(z); }); return base; }
 let ejP=null;
 function loadExcelJS(){ if(window.ExcelJS) return Promise.resolve(window.ExcelJS); if(!ejP) ejP=new Promise((res,rej)=>{ const s=document.createElement('script'); s.src='https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js'; s.onload=()=>res(window.ExcelJS); s.onerror=()=>{ ejP=null; rej(new Error('Excel 元件載入失敗，請檢查網路後再試一次。')); }; document.head.appendChild(s); }); return ejP; }
 const XIMG=new Map(); let XL_RP=[400,.85]; // Excel 實體圖嵌入解析度［長邊px, JPEG 品質］；寄信附檔超過 15MB 時 xlsxForMail 會降級
