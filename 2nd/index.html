@@ -146,6 +146,14 @@ button{cursor:pointer}
 .kpiA .k small{display:block;font-size:11px;color:var(--muted)}
 .kpiA .k b{font-size:19px;font-weight:800;font-family:var(--f-disp)}
 .kpiA .k b i{font-style:normal;font-size:12px;font-weight:500;color:var(--muted);margin-left:2px}
+.kpiA .k.stk{min-width:150px;background:color-mix(in srgb,var(--acc) 14%,transparent);border-left:3px solid var(--acc)}
+.kpiA .k.stk small{color:var(--fg);font-weight:700;font-size:12px}
+.kpiA .k.stk b{font-size:30px;line-height:1.1}
+.kpiA .k.stk b i{font-size:15px}
+.kpiA .k.stk.hi b{color:#4ade80}.kpiA .k.stk.mid b{color:#facc15}.kpiA .k.stk.lo b{color:#f87171}
+.kpiA .k.stk.hi{border-left-color:#4ade80}.kpiA .k.stk.mid{border-left-color:#facc15}.kpiA .k.stk.lo{border-left-color:#f87171}
+.stbar{display:block;height:5px;margin-top:4px;background:var(--line);border-radius:3px;overflow:hidden}.stbar em{display:block;height:100%;background:currentColor}
+.kpiA .k.stk.hi .stbar{color:#4ade80}.kpiA .k.stk.mid .stbar{color:#facc15}.kpiA .k.stk.lo .stbar{color:#f87171}
 .kpiA .k.none{display:flex;align-items:center;color:var(--muted);font-size:12.5px}
 .kpiA .src{flex:1;min-width:220px;padding:8px 16px;font-size:12px;color:var(--muted);line-height:1.55}
 .kpiA .src b{color:var(--fg);font-weight:600}
@@ -1153,8 +1161,9 @@ function kpiA(it){
   if(r.t==='none') return `<div class="kpiA"><div class="src"><span class="tag nref">新款無對照</span> 過去秋冬找不到可以對照的舊款，沒有參考數字</div></div>`;
   const d=r.R[refReg], src=r.r[0];
   const tabs=REF_REG.map(([k,l])=>`<button type="button" data-refreg="${k}" aria-pressed="${k===refReg}">${l}</button>`).join('');
+  const stK=v=>v==null?k('此款銷售率','–','','對照舊款 賣出 ÷（賣出＋目前庫存）'):`<div class="k stk ${v>=60?'hi':v>=40?'mid':'lo'}" title="對照舊款 賣出 ÷（賣出＋目前庫存）"><small>此款銷售率</small><b>${v}<i>%</i></b><span class="stbar"><em style="width:${Math.min(100,v)}%"></em></span></div>`;
   const k=(l,v,u,t)=>`<div class="k"${t?` title="${t}"`:''}><small>${l}</small><b>${v}<i>${u}</i></b></div>`;
-  const nums=d?k('店均月銷',d.m,'件','平均一家店一個月賣幾件')+k('此款銷售率',d.st==null?'–':d.st,d.st==null?'':'%','對照舊款 賣出 ÷（賣出＋目前庫存）')+k('參考店數',d.k,'家',''):`<div class="k none">${esc(refRegName())}舊款銷量太少，沒有數字</div>`;
+  const nums=d?stK(d.st)+k('店均月銷',d.m,'件','平均一家店一個月賣幾件')+k('參考店數',d.k,'家',''):`<div class="k none">${esc(refRegName())}舊款銷量太少，沒有數字</div>`;
   return `<div class="kpiA">${nums}<div class="src">過往參考・${REF_T[r.t]||esc(r.t)}${src?`<br><b>${esc(src[0])} ${esc(src[1])}</b> <small>（${esc(src[2])}）</small>${r.r.length>1?` <small>等 ${r.r.length} 款</small>`:''}`:''}</div><div class="rgA" role="group" aria-label="區域">${tabs}</div></div>`;
 }
 function colorBarA(it){ const p=refColor(it); if(p==null){ const d=refD(it); return d&&d.c?'<span class="newA" title="對照的舊款沒有這個顏色">此系列新色</span>':''; }
