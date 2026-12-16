@@ -334,7 +334,8 @@ main{padding-block:12px}
 .sg-h>.t1,.sg-h>.meta,.sg-h>.code{padding-right:190px}
 .pbig{font-size:20px;font-weight:600}
 .subamt{margin-left:8px;font-family:var(--f-mono);color:var(--fg);font-weight:600;font-size:13px}
-.rowmix{margin-top:3px}.rowmix:empty{display:none}
+.rowmix{margin-top:3px;align-items:center;position:relative}
+.rmlab{position:absolute;right:100%;top:2px;font-size:11px;color:var(--acc);font-weight:700;margin-right:8px;white-space:nowrap;line-height:16px}.rowmix:empty{display:none}
 .rowmix .sz{width:48px;text-align:center;min-height:0}
 .rowmix .sz b{display:block;font-family:var(--f-mono);font-size:12px;font-weight:700;color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,transparent);border-radius:4px;line-height:20px;min-height:20px}
 .rowmix .sz:not(.on) b{background:none}
@@ -346,7 +347,7 @@ main{padding-block:12px}
 .szmixA .sz.on b{color:var(--acc)}
 .szmixA .sz small{font-size:10px;color:var(--muted);min-height:12px}
 .szmixA .mixtxt{display:none}
-@media (max-width:760px){.szmixA{grid-template-columns:1fr}.szmixA .l1,.szmixA .sizes{display:none}.szmixA .mixtxt{display:block;color:var(--fg);font-size:12.5px}}
+@media (max-width:760px){.rmlab{position:static;flex-basis:100%;text-align:left;margin:2px 0 0}.szmixA{grid-template-columns:1fr}.szmixA .l1,.szmixA .sizes{display:none}.szmixA .mixtxt{display:block;color:var(--fg);font-size:12.5px}}
 .sg-tot{display:flex;justify-content:flex-end;gap:14px;padding:8px 14px;font-size:12px;color:var(--muted)}
 .sg-tot:empty{display:none}
 .sg-tot b{color:var(--fg)}
@@ -1184,14 +1185,14 @@ function rowMixHTML(it){
   const q=S.qty[it.id]||{}; let t=0; for(const z in q) t+=q[z]||0;
   if(!t) return '';
   const fs=fullSizes(it), br=it.run==='U'?fs.indexOf('M'):-1;
-  return fs.map((z,k)=>(k===br?'<span class="szbr"></span>':'')+`<label class="sz${q[z]?' on':''}"><b>${q[z]?Math.round(q[z]*1000/t)/10+'%':''}</b></label>`).join('');
+  return '<span class="rmlab">即時下單尺寸佔比</span>'+fs.map((z,k)=>(k===br?'<span class="szbr"></span>':'')+`<label class="sz${q[z]?' on':''}"><b>${q[z]?Math.round(q[z]*100/t)+'%':''}</b></label>`).join('');
 }
 function mixHTML(it){
   if(S.chain) return '';
   const st=it.style, its=ITEMS.filter(x=>x.style===st), m={}; let t=0;
   its.forEach(x=>{ const q=S.qty[x.id]||{}; for(const z in q){ m[z]=(m[z]||0)+(q[z]||0); t+=q[z]||0; } });
   if(!t) return '';
-  const pc=z=>m[z]?Math.round(m[z]*1000/t)/10:0;
+  const pc=z=>m[z]?Math.round(m[z]*100/t):0;
   const run=it.run==='U'?(()=>{ const fs=fullSizes(it); const i=fs.indexOf('M'); return i; })():-1;
   let html=fullSizes(it).map((z,k)=>(k===run?'<span class="szbr"></span>':'')+`<label class="sz${m[z]?' on':''}"><b>${m[z]?pc(z)+'%':'–'}</b><small>${m[z]?m[z]+'件':''}</small></label>`).join('');
   const txt=fullSizes(it).filter(z=>m[z]).map(z=>`${SZL(z,it).replace(/<[^>]+>.*$/,'')} ${pc(z)}%`).join('・');
