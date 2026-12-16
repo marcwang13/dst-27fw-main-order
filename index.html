@@ -334,6 +334,10 @@ main{padding-block:12px}
 .sg-h>.t1,.sg-h>.meta,.sg-h>.code{padding-right:190px}
 .pbig{font-size:20px;font-weight:600}
 .subamt{margin-left:8px;font-family:var(--f-mono);color:var(--fg);font-weight:600;font-size:13px}
+.rowmix{margin-top:3px}.rowmix:empty{display:none}
+.rowmix .sz{width:48px;text-align:center;min-height:0}
+.rowmix .sz b{display:block;font-family:var(--f-mono);font-size:12px;font-weight:700;color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,transparent);border-radius:4px;line-height:20px;min-height:20px}
+.rowmix .sz:not(.on) b{background:none}
 .szmixA{display:grid;grid-template-columns:160px minmax(0,1fr) auto;align-items:center;gap:12px;padding:8px 12px;border-top:1px dashed var(--line);background:color-mix(in srgb,var(--acc) 7%,transparent);font-size:12px}
 .szmixA:empty{display:none}
 .szmixA .l2 b{color:var(--fg);font-size:12.5px}.szmixA .l2 small{color:var(--muted);font-size:11px}
@@ -1140,7 +1144,7 @@ function itemHTML(it){
 function rowHTML(it){
   const tq=itemQty(it.id), sh=shareFor(it);
   const sizes=fullSizes(it).map(sz=>{ if(!it.sizes.includes(sz)) return `<label class="sz na"><span>${SZL(sz,it)}</span><input disabled tabindex="-1" aria-label="${esc(sz)} 無此尺寸"></label>`; const v=(curQ()[it.id]||{})[sz]||''; const p=sh?sh.m[sz]:null; const pct=pctHTML(sh,sz); return `<label class="sz"><span>${SZL(sz,it)}</span><input class="${v?'on':''}" type="number" min="0" step="1" inputmode="numeric" id="q-${esc(it.id)}-${esc(sz)}" data-sz="${esc(sz)}" value="${v}" aria-label="${esc(it.en+' '+it.color+' '+sz)} 數量">${pct}</label>`; }).join('').replace((it.run==='U'?/(<label class="sz[^"]*"><span>M<small)/:/(?!)/),'<span class="szbr"></span>$1');
-  const sizesBlock=(S.chain?matrixHTML(it,sh):`<div class="sizes">${sizes}</div>`)+szCap(sh);
+  const sizesBlock=(S.chain?matrixHTML(it,sh):`<div class="sizes">${sizes}</div><div class="sizes rowmix" data-rmix>${rowMixHTML(it)}</div>`)+szCap(sh);
   return `<article class="item row ${tq?'has':''}" data-id="${esc(it.id)}">
     <div class="pic">${picHTML(it)}</div>
     <div class="info">
@@ -1175,6 +1179,13 @@ function kpiA(it){
 }
 function colorBarA(it){ const p=refColor(it); if(p==null){ const d=refD(it); return d&&d.c?'<span class="newA" title="對照的舊款沒有這個顏色">此系列新色</span>':''; }
   return `<div class="barA" title="過往對照款賣出件數中，這個顏色的佔比（${refRegName()}）"><small>過往此色銷售佔比</small><b>${p}%</b><span><i style="width:${Math.min(100,p)}%"></i></span></div>`; }
+function rowMixHTML(it){
+  if(S.chain) return '';
+  const q=S.qty[it.id]||{}; let t=0; for(const z in q) t+=q[z]||0;
+  if(!t) return '';
+  const fs=fullSizes(it), br=it.run==='U'?fs.indexOf('M'):-1;
+  return fs.map((z,k)=>(k===br?'<span class="szbr"></span>':'')+`<label class="sz${q[z]?' on':''}"><b>${q[z]?Math.round(q[z]*1000/t)/10+'%':''}</b></label>`).join('');
+}
 function mixHTML(it){
   if(S.chain) return '';
   const st=it.style, its=ITEMS.filter(x=>x.style===st), m={}; let t=0;
@@ -1347,7 +1358,7 @@ $('#list').addEventListener('input',e=>{
   inp.classList.toggle('on',!!v);
   const tq=itemQty(id), it=BY[id];
   card.classList.toggle('has',!!tq);
-  card.querySelector('[data-sub]').innerHTML = subHTML(it);
+  card.querySelector('[data-sub]').innerHTML = subHTML(it); { const rm=card.querySelector('[data-rmix]'); if(rm) rm.innerHTML=rowMixHTML(it); }
   { const g=card.closest('.sgrp'); const gt=g&&g.querySelector('[data-gtot]'); if(gt) gt.innerHTML=grpTotHTML(it.style); const mx=g&&g.querySelector('[data-mix]'); if(mx) mx.innerHTML=mixHTML(it); }
   if(inp.dataset.brq){ const b=inp.dataset.brq; const m=(S.bq[b]||{})[id]||{}; let t=0; for(const z in m) t+=m[z]; const bt=card.querySelector(`[data-bt="${b}"]`); if(bt) bt.textContent=t||''; let ct=0; S.br.forEach(x=>{ ct+=(((S.bq[x.id]||{})[id]||{})[sz])||0; }); const c=card.querySelector(`[data-ct="${CSS.escape(sz)}"]`); if(c) c.textContent=ct||''; const ctt=card.querySelector('[data-ctt]'); if(ctt) ctt.textContent=tq||''; }
   saveDraft(); renderTally(); renderTabsDots(); renderBranchBar();
