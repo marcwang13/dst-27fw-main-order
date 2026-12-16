@@ -334,6 +334,15 @@ main{padding-block:12px}
 .sg-h>.t1,.sg-h>.meta,.sg-h>.code{padding-right:190px}
 .pbig{font-size:20px;font-weight:600}
 .subamt{margin-left:8px;font-family:var(--f-mono);color:var(--fg);font-weight:600;font-size:13px}
+.szmixA{display:grid;grid-template-columns:160px minmax(0,1fr) auto;align-items:center;gap:12px;padding:8px 12px;border-top:1px dashed var(--line);background:color-mix(in srgb,var(--acc) 7%,transparent);font-size:12px}
+.szmixA:empty{display:none}
+.szmixA .l2 b{color:var(--fg);font-size:12.5px}.szmixA .l2 small{color:var(--muted);font-size:11px}
+.szmixA .sz{width:48px;display:flex;flex-direction:column;align-items:center;gap:1px}
+.szmixA .sz b{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.szmixA .sz.on b{color:var(--acc)}
+.szmixA .sz small{font-size:10px;color:var(--muted);min-height:12px}
+.szmixA .mixtxt{display:none}
+@media (max-width:760px){.szmixA{grid-template-columns:1fr}.szmixA .l1,.szmixA .sizes{display:none}.szmixA .mixtxt{display:block;color:var(--fg);font-size:12.5px}}
 .sg-tot{display:flex;justify-content:flex-end;gap:14px;padding:8px 14px;font-size:12px;color:var(--muted)}
 .sg-tot:empty{display:none}
 .sg-tot b{color:var(--fg)}
@@ -1166,6 +1175,17 @@ function kpiA(it){
 }
 function colorBarA(it){ const p=refColor(it); if(p==null){ const d=refD(it); return d&&d.c?'<span class="newA" title="對照的舊款沒有這個顏色">此系列新色</span>':''; }
   return `<div class="barA" title="過往對照款賣出件數中，這個顏色的佔比（${refRegName()}）"><small>過往此色銷售佔比</small><b>${p}%</b><span><i style="width:${Math.min(100,p)}%"></i></span></div>`; }
+function mixHTML(it){
+  if(S.chain) return '';
+  const st=it.style, its=ITEMS.filter(x=>x.style===st), m={}; let t=0;
+  its.forEach(x=>{ const q=S.qty[x.id]||{}; for(const z in q){ m[z]=(m[z]||0)+(q[z]||0); t+=q[z]||0; } });
+  if(!t) return '';
+  const pc=z=>m[z]?Math.round(m[z]*1000/t)/10:0;
+  const run=it.run==='U'?(()=>{ const fs=fullSizes(it); const i=fs.indexOf('M'); return i; })():-1;
+  let html=fullSizes(it).map((z,k)=>(k===run?'<span class="szbr"></span>':'')+`<label class="sz${m[z]?' on':''}"><b>${m[z]?pc(z)+'%':'–'}</b><small>${m[z]?m[z]+'件':''}</small></label>`).join('');
+  const txt=fullSizes(it).filter(z=>m[z]).map(z=>`${SZL(z,it).replace(/<[^>]+>.*$/,'')} ${pc(z)}%`).join('・');
+  return `<div class="l1"></div><div class="l2"><b>即時下單尺寸佔比</b><br><small>本款各色合計 ${t} 件</small></div><div class="order"><div class="sizes">${html}</div><div class="mixtxt">${esc(txt)}</div></div>`;
+}
 function szHeadA(it){
   if(S.chain) return '';
   const sh=shareFor(it);
@@ -1191,6 +1211,7 @@ function groupHTML(its){
     </div>
     ${szHeadA(it)}
     ${its.map(rowHTML).join('')}
+    <div class="szmixA" data-mix="${esc(it.style)}">${mixHTML(it)}</div>
     <div class="sg-tot" data-gtot="${esc(it.style)}">${grpTotHTML(it.style)}</div>
   </div>`;
 }
@@ -1327,7 +1348,7 @@ $('#list').addEventListener('input',e=>{
   const tq=itemQty(id), it=BY[id];
   card.classList.toggle('has',!!tq);
   card.querySelector('[data-sub]').innerHTML = subHTML(it);
-  { const g=card.closest('.sgrp'); const gt=g&&g.querySelector('[data-gtot]'); if(gt) gt.innerHTML=grpTotHTML(it.style); }
+  { const g=card.closest('.sgrp'); const gt=g&&g.querySelector('[data-gtot]'); if(gt) gt.innerHTML=grpTotHTML(it.style); const mx=g&&g.querySelector('[data-mix]'); if(mx) mx.innerHTML=mixHTML(it); }
   if(inp.dataset.brq){ const b=inp.dataset.brq; const m=(S.bq[b]||{})[id]||{}; let t=0; for(const z in m) t+=m[z]; const bt=card.querySelector(`[data-bt="${b}"]`); if(bt) bt.textContent=t||''; let ct=0; S.br.forEach(x=>{ ct+=(((S.bq[x.id]||{})[id]||{})[sz])||0; }); const c=card.querySelector(`[data-ct="${CSS.escape(sz)}"]`); if(c) c.textContent=ct||''; const ctt=card.querySelector('[data-ctt]'); if(ctt) ctt.textContent=tq||''; }
   saveDraft(); renderTally(); renderTabsDots(); renderBranchBar();
 });
