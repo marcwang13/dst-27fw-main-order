@@ -252,12 +252,15 @@ function findOid_(sh, oid) {
 }
 
 function removeOid_(sh, oid) {
+  // 2026-12-18：整批重寫。原本一列一列 deleteRow，動力這種 1,000 多列的大單會撞 Apps Script 6 分鐘上限，刪到一半訂單就不見
   const n = sh.getLastRow();
   if (n < 2) return;
-  const ids = sh.getRange(2, 2, n - 1, 1).getValues();
-  for (let i = ids.length - 1; i >= 0; i--) {
-    if (String(ids[i][0]) === String(oid)) sh.deleteRow(i + 2);
-  }
+  const w = sh.getLastColumn();
+  const vals = sh.getRange(2, 1, n - 1, w).getValues();
+  const keep = vals.filter(r => String(r[1]) !== String(oid));
+  if (keep.length === vals.length) return;
+  sh.getRange(2, 1, n - 1, w).clearContent();
+  if (keep.length) sh.getRange(2, 1, keep.length, w).setValues(keep);
 }
 
 // ── 每張訂單一個分頁（分頁名＝經銷商／店名）──────────────────────────
