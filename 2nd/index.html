@@ -1648,7 +1648,7 @@ $('#overlay').addEventListener('click',e=>{
 function storyHTML(){
   const D=(window.DST_STORY&&window.DST_STORY.season)||null; if(!D) return '<p>季節商品資訊整理中。</p>';
   const tbl=t=>`<div class="tbl"><table><thead><tr>${t.head.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-  return `<div class="story"><p class="lead">${esc(D.lead)}</p>${D.sections.map(sec=>`<h3>${esc(sec.h)}</h3>${sec.note?`<p class="snote">${esc(sec.note)}</p>`:''}${sec.table?tbl(sec.table):''}${sec.cards?`<div class="scards">${sec.cards.map(c=>`<div class="scard"><h4>${esc(c.t)}</h4>${storyGal(c)}<ul>${c.b.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>`).join('')}</div>`:''}`).join('')}<p class="sfoot">${esc(D.foot||'')}</p></div>`;
+  return `<div class="story"><p class="lead">${esc(D.lead)}</p>${D.sections.filter(sec=>window.DSTC_BATCH!=='FTW'||/鞋/.test(sec.h)).map(sec=>`<h3>${esc(sec.h)}</h3>${sec.note?`<p class="snote">${esc(sec.note)}</p>`:''}${sec.table?tbl(sec.table):''}${sec.cards?`<div class="scards">${sec.cards.map(c=>`<div class="scard"><h4>${esc(c.t)}</h4>${storyGal(c)}<ul>${c.b.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>`).join('')}</div>`:''}`).join('')}<p class="sfoot">${esc(D.foot||'')}</p></div>`;
 }
 function openStory(){ $('#overlay').innerHTML=`<div class="scrim"><div class="panel" role="dialog" aria-label="季節商品資訊"><div class="phead"><h2>${esc((window.DST_STORY&&window.DST_STORY.season.title)||'季節商品資訊')}</h2><button class="btn sm x" data-close>關閉</button></div>${storyHTML()}</div></div>`; }
 $('#v-story').addEventListener('click',openStory);
@@ -2583,7 +2583,7 @@ $('#overlay').addEventListener('click',e=>{ const r=e.target.closest('[data-brre
   if(r){ const b=S.br.find(x=>x.id===r.dataset.brren); brDialog('店點改名',b.name,v=>{ b.name=v; }); }
   if(d&&!d.disabled){ const id=d.dataset.brdel; const b=S.br.find(x=>x.id===id); if(d.dataset.sure!=='1'){ d.dataset.sure='1'; d.textContent='確定刪除'; msg('#mgr-msg','err',`再按一次「確定刪除」會刪除「${b.name}」和它的 ${brStats(b).qty} 件數量。`); return; }
     S.br=S.br.filter(x=>x.id!==id); delete S.bq[id]; if(S.cur===id) S.cur=S.br[0].id; recalcAgg(); saveDraft(); renderAll(); openBranchMgr(); } });
-function renderAll(){ renderBranchBar(); renderTabs(); renderList(); renderTally(); renderDsum(); renderRgs(); }
+function renderAll(){ if(!ITEMS.some(i=>i.sheet===S.sheet)) fixSel(); /* 預設分頁本批沒有商品時（FTW 鞋類站）跳到第一個有的分頁 2026-12-19 */ renderBranchBar(); renderTabs(); renderList(); renderTally(); renderDsum(); renderRgs(); }
 let dealerFold=null;
 function renderDsum(){
   const d=S.dealer, ok=!!(d.store.trim()&&d.contact.trim());

@@ -6,6 +6,10 @@ APP 衣 316 款／ACC 配件 86 款／FTW 鞋 54 款，共 456 款、1,114 個�
 - `config.js`：收單網址設定（`SUBMIT_URL`）。留空時為「傳單模式」，經銷商下載 Excel 後用 LINE / Email 傳給業務。
 - `apps-script/Code.gs`：貼到 Google 試算表的 Apps Script，部署成網頁應用程式後即可收單。
 
+## 三個收單站（同一份程式與 data.js）
+- 1st：根目錄；2nd：`2nd/`；**FTW 鞋類：`ftw/`**（2026-12-19 原廠 FTW Main Order 獨立成一張單，2nd 裡重複的鞋款已移到 FTW）。
+- `2nd/index.html`、`ftw/index.html` 由 `tools/batch/build_2nd.py`、`build_ftw.py` 從根目錄 index.html 產生，不要直接改。
+
 ## 價格
 台灣定價待定。網頁不顯示任何價格或韓幣，卡片顯示「台灣定價待定」。`data.js` 的 `price`（＝`krw`）是韓國 MSRP（韓幣，取自 Monthly Map 總覽頁），只出現在下載的 Excel／CSV「韓幣 MSRP(₩)」「韓幣金額(₩)」欄。
 台灣定價出來後：把每筆 `price` 換成台幣，卡片 `.price` 改回顯示價格、打開金額格，Excel／CSV 欄名改回「台灣建議售價／零售金額」，`dataNotes()` 拿掉第一條；`apps-script/Code.gs` 的「參考金額 ₩」也要改。
