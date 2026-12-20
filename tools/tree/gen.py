@@ -64,6 +64,8 @@ for b in C.BOOKS:
         if not names: continue
         L.append(dict(name=ln['name'], t=ln.get('t', ''), k=ln.get('k', ''), series=[sdata(n) for n in names], sales=(SALES['lines'].get(ln.get('sl', ln['name'])) if SALES else None), snote=ln.get('snote', '')))
     books.append(dict(k=b['k'], t=b['t'], sub=b['sub'], season=b.get('season', ''), col=b['col'], span=b.get('span', 0), lines=L, sales=(dict(SALES['by'].get(b['mc']) or {}, period=SALES['period'], lines=sorted([[k, v['share']] for k, v in SALES['lines'].items() if v['mc'] == b['mc'] and len([1 for x in SALES['lines'].values() if x['mc'] == b['mc']]) > 1], key=lambda z: -z[1])) if SALES and b.get('mc') else None)))
+for _b in books:  # 2026-12-20 網頁原始碼不放銷售金額，模板只用來判斷有沒有資料
+    if _b.get('sales') and _b['sales'].get('amt'): _b['sales']['amt'] = 1
 used = {n for b in books for l in b['lines'] for n in [s['name'] for s in l['series']]}
 if set(by) - used: sys.exit(f'沒放進樹的系列：{set(by)-used}')
 M = getattr(C, 'MAP', None)

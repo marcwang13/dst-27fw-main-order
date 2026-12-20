@@ -26,6 +26,19 @@ for b in B:
             sty=[dict(no=y['no'], zh=y['zh'], c=y['c'], img=('../tree/' + y['img']) if y['img'] else fallback(y['no']), star=y.get('star')) for y in ser[n]['sty']])
             for n in ORDER[l['name']] if n in ser]))
 D = json.dumps(lines, ensure_ascii=False)
-html = open(os.path.join(ROOT, 'tools/batch/guide_tpl.html'), encoding='utf-8').read().replace('/*LINES*/', D).replace('/*SALES*/', open(os.path.join(ROOT, 'tools/batch/guide_sales.json'), encoding='utf-8').read())
+def public_sales():
+    # 2026-12-20 Marc：不要讓經銷看到我們賣出幾雙，網頁裡只放佔比、正價比例、賣出率、名次（連原始碼也不放雙數、金額）
+    g = json.load(open(os.path.join(ROOT, 'tools/batch/guide_sales.json'), encoding='utf-8'))
+    T = sum(v for _, v in g['month']) or 1
+    ser = sorted(g['series'].items(), key=lambda x: -x[1]['q'])
+    szT = sum(v for _, v in g['size']['U']) or 1
+    return dict(total=dict(fp=g['total']['fp'], st=g['total']['st']),
+                series={k: dict(rk=i + 1, share=v['share'], fp=v['fp'], st=v['st']) for i, (k, v) in enumerate(ser)},
+                fams=[dict(name=f['name'], series=f['series'], share=f['share'], fp=f['fp'], st=f['st']) for f in g['fams']],
+                month=[[k, round(v / T * 100, 1)] for k, v in g['month']],
+                size=[[k, round(v / szT * 100, 1)] for k, v in g['size']['U'] if v / szT >= 0.004],
+                band=[[k, p] for k, p, _ in g['band']],
+                color=[[k, round(v / g['total']['q'] * 100)] for k, v in g['color']])
+html = open(os.path.join(ROOT, 'tools/batch/guide_tpl.html'), encoding='utf-8').read().replace('/*LINES*/', D).replace('/*SALES*/', json.dumps(public_sales(), ensure_ascii=False))
 open(os.path.join(ROOT, 'ftw/guide/index.html'), 'w', encoding='utf-8').write(html)
 print('ftw/guide/index.html 已產生')
