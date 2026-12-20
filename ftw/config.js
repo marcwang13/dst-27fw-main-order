@@ -13,6 +13,11 @@ window.SDR_CONFIG = {
     SS313RRN76: { k: 'brand', t: 'AW27 主力款，建議每間專賣店都要有（Early Buy 款，這次是新顏色）' },
     SS313RRN71: { k: 'brand', t: '本季零售重點放在 Delta Pro 系列' },
     SS313RRN72: { k: 'brand', t: '本季零售重點放在 Delta Pro 系列' },
-    SS313LCR71: { k: 'brand', t: '休閒鞋本季主打款' }
+    SS313LCR71: { k: 'brand', t: '休閒鞋本季主打款' },
+    // 2026-12-20 Marc 確認上前 4 款銷售推薦（EDGE COURT VINTAGE 不掛：多為折扣賣出）
+    SS323LSD73: { k: 'sales', t: '同類舊款去年賣出六成以上，九成是正價賣出' },
+    SS323LSD71: { k: 'sales', t: '同款延續，去年平均每家店每月賣 2.4 雙' },
+    SS323LSD72: { k: 'sales', t: 'Early Buy 下單量最多的一款' },
+    SS313RRN85: { k: 'sales', t: '同類舊款八成以上是正價賣出' }
   }
 };
