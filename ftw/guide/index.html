@@ -83,6 +83,16 @@ h2{margin:8px 0 6px;font-size:24px;line-height:1.3}
  .gs{grid-template-columns:1fr;gap:10px}.strip{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}.check{grid-template-columns:1fr}.check ul{columns:1}
 }
 @media (max-width:600px){.wrap{padding:0 16px}h1{font-size:25px}.pts{grid-template-columns:1fr}.pc{flex-basis:170px}.pc.g0{flex-basis:130px}}
+.bigcta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px;max-width:660px}
+.bc{display:flex;align-items:center;gap:14px;border-radius:14px;padding:16px 18px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.bc:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.14)}
+.bc .ic{flex:0 0 42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 20px/1 Arial,sans-serif}
+.bc b{display:block;font-size:18px;line-height:1.25}
+.bc small{display:block;font-size:12.5px;margin-top:3px;line-height:1.4}
+.bc.go{background:#1f4d3a;color:#fff;box-shadow:0 4px 14px rgba(31,77,58,.28)}.bc.go .ic{background:#fff;color:#1f4d3a}.bc.go small{color:#d6e6dc}
+.bc.tr{background:#fff;color:var(--ink);border:2px solid #1f4d3a}.bc.tr .ic{background:#e3eee7;color:#1f4d3a}.bc.tr small{color:var(--ink2)}
+.check .bc.go{background:#2e6b52}
+@media (max-width:600px){.bigcta{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -91,7 +101,10 @@ h2{margin:8px 0 6px;font-size:24px;line-height:1.3}
   <div class="wm">DESCENTE</div>
   <h1>27FW 鞋類下單指南</h1>
   <div class="sub">27Q3Q4 FTW Main Order・交單截止 2027/1/13（三）・EMERS WHL 整理</div>
-  <div class="cta"><a class="btn pri" href="../">開始下單 ›</a><a class="btn" href="../tree/">看完整系列樹狀圖</a></div>
+  <div class="bigcta">
+  <a class="bc go" href="../"><span class="ic">→</span><span><b>開始下單</b><small>交單截止 2027/1/13（三）</small></span></a>
+  <a class="bc tr" href="../tree/"><span class="ic">≡</span><span><b>看完整系列樹狀圖</b><small>10 個系列、49 款一次看</small></span></a>
+ </div>
  </div>
  <div class="steps">
   <a href="#why"><i>01</i><b>為什麼值得下</b>跑鞋市場還在長</a>
@@ -176,7 +189,7 @@ h2{margin:8px 0 6px;font-size:24px;line-height:1.3}
    <li>顏色：每款先確定有白或黑，再加流行色。</li>
    <li>交單截止 2027/1/13（三）。</li>
   </ul></div>
-  <a class="btn" style="background:#f4f2ee;color:var(--ink);border-color:#f4f2ee" href="../">開始下單 ›</a>
+  <a class="bc go" href="../" style="min-width:260px"><span class="ic">→</span><span><b>開始下單</b><small>交單截止 2027/1/13（三）</small></span></a>
  </div>
 </section>
 </main>
