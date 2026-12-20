@@ -218,7 +218,8 @@ drawF();
 (function(){const st=document.getElementById('stars');const all=B.flatMap(b=>b.lines.flatMap(l=>l.series.flatMap(s=>(s.sty||[]).filter(x=>x.star))));
  if(all.length){const g=k=>all.filter(x=>(x.star.k==='sales')===(k==='sales'));const row=(k,lab)=>{const L=g(k);return L.length?`<div class="${k==='sales'?'sl':''}"><b>${lab}</b>　${L.map(x=>esc(x.zh)).join('、')}</div>`:'';};
   st.innerHTML=row('brand','★ 品牌主打')+row('sales','☆ 銷售推薦')+(CFG.stars?`<small>${esc(CFG.stars)}</small>`:'');st.hidden=false;}
- if(CFG.start){const a=document.createElement('div');a.className='startbar';a.innerHTML=`<span>${esc(CFG.start.t)}</span><a href="${CFG.start.href}">${esc(CFG.start.btn)} ›</a>`;
+ if(CFG.start){try{localStorage.setItem(CFG.start.key,'1');}catch(e){} /* 看過一次就算，右上角「訂單系統」連結也不會被導回來 */
+  const a=document.createElement('div');a.className='startbar';a.innerHTML=`<span>${esc(CFG.start.t)}</span><a href="${CFG.start.href}">${esc(CFG.start.btn)} ›</a>`;
   a.querySelector('a').onclick=()=>{try{localStorage.setItem(CFG.start.key,'1');}catch(e){}};document.body.appendChild(a);document.body.classList.add('hasstart');}})();
 </script>
 </body>
