@@ -20,7 +20,7 @@ def rep(pat, new, n=1, regex=False):
     s = re.sub(pat, new, s) if regex else s.replace(pat, new)
 
 rep('<head>\n', '<head>\n<base href="../">\n<!-- 由 tools/batch/build_ftw.py 從根目錄 index.html 產生，請勿直接修改 -->\n')
-rep(r'<script src="config\.js\?v=([^"]+)"></script>', r'<script src="ftw/config.js?v=\1-f20261220"></script>', regex=True)
+rep(r'<script src="config\.js\?v=([^"]+)"></script>', r'<script src="ftw/config.js?v=\1-f20261220b"></script>', regex=True)
 k = len(re.findall(r"'dstc-", s))
 if k < 8:
     sys.exit(f"'dstc- 鍵只找到 {k} 個，程式可能改過，請檢查")
