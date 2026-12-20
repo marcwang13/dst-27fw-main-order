@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>DESCENTE 27FW 鞋類下單指南</title>
+<!-- 由 tools/batch/build_guide.py 產生，請改 tools/batch/guide_tpl.html -->
+<style>
+:root{--ink:#1d1d1b;--ink2:#55534e;--ink3:#8a877f;--bg:#f4f2ee;--card:#fff;--line:#ddd8ce;--brown:#8a5a2b;--red:#b3261e;--blue:#1652c4;--green:#4f6f52}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:2px solid var(--ink);padding:28px 0 18px}
+.wm{font:800 30px/1 "Arial Black",Arial,sans-serif;letter-spacing:.06em}
+h1{margin:10px 0 4px;font-size:30px;line-height:1.25;letter-spacing:.01em}
+.sub{color:var(--ink2);font-size:14px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:9px 18px;font-weight:700;font-size:14px;text-decoration:none;border:1.5px solid var(--ink)}
+.btn.pri{background:var(--ink);color:#fff}
+nav.toc{position:sticky;top:0;z-index:5;background:rgba(244,242,238,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
+nav.toc a{white-space:nowrap;text-decoration:none;font-size:13.5px;font-weight:600;padding:5px 12px;border-radius:999px;color:var(--ink2)}
+nav.toc a:hover{background:#e8e4dc;color:var(--ink)}
+section{padding:44px 0 8px}
+.kicker{font:700 12px/1 Arial,sans-serif;letter-spacing:.14em;color:var(--brown)}
+h2{margin:8px 0 6px;font-size:24px;line-height:1.3}
+.lead{color:var(--ink2);margin:0 0 18px;max-width:46em}
+.sum{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--ink);border-radius:10px;padding:16px 20px;margin-top:26px}
+.sum h3{margin:0 0 8px;font-size:16px}
+.sum ol{margin:0;padding-left:1.3em}
+.sum li{margin:4px 0}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--ink2);margin-bottom:14px}
+.sb{display:inline-block;font-style:normal;font-size:11px;font-weight:700;color:#fff;border-radius:3px;padding:1px 6px;line-height:1.5}
+.sb.br{background:var(--red)}.sb.sl{background:var(--blue)}
+.line{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:18px;overflow:hidden}
+.lh{background:var(--brown);color:#fff;padding:12px 18px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.lh b{font-size:18px}.lh span{font-size:13px;opacity:.9}
+.ser{display:grid;grid-template-columns:200px 1fr;gap:14px;padding:14px 18px;border-top:1px solid #eee9df}
+.ser:first-of-type{border-top:0}
+.sn{font-weight:800;color:var(--brown);font-size:15px}
+.role{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--ink3);border-radius:4px;padding:0 6px;margin:2px 0}
+.sm{font-size:12.5px;color:var(--ink2)}
+.sp{font-size:12.5px;color:var(--ink2);margin-top:4px}
+.stys{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.st{flex:0 0 112px;border:1px solid #ece8df;border-radius:8px;padding:5px;font-size:11.5px;line-height:1.35;position:relative;background:#fff}
+.st.br{border-color:var(--red);box-shadow:0 0 0 1px var(--red) inset}.st.sl{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue) inset}
+.st img{width:100%;height:64px;object-fit:contain;display:block}
+.st .sb{position:absolute;top:4px;left:4px}
+.st b{display:block;font-weight:600;margin-top:2px}
+.st span{color:var(--ink3)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.mk{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column}
+.mk .n{font:800 30px/1.1 Arial,sans-serif;letter-spacing:-.01em}
+.mk .n small{font-size:15px;font-weight:700;margin-left:3px}
+.mk .l{font-weight:700;margin:4px 0 6px}
+.mk p{margin:0 0 8px;color:var(--ink2);font-size:14px}
+.mk .for{margin-top:auto;background:#f1ece2;border-radius:8px;padding:8px 10px;font-size:13.5px}
+.mk .for b{color:var(--brown)}
+.src{font-size:12px;color:var(--ink3);margin-top:8px}
+.src a{color:var(--ink3)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat .n{font:800 26px/1.1 Arial,sans-serif}
+.stat .l{font-size:13px;color:var(--ink2);margin-top:4px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:16px}
+.panel h3{margin:0 0 4px;font-size:16px}
+.panel .hint{font-size:13px;color:var(--ink3);margin:0 0 12px}
+.bars .r{display:grid;grid-template-columns:170px 1fr 56px;gap:10px;align-items:center;padding:6px 0;border-top:1px solid #f0ece4}
+.bars .r:first-child{border-top:0}
+.bars .k{font-weight:700;font-size:13.5px}
+.bars .k small{display:block;font-weight:400;color:var(--ink3);font-size:12px}
+.bars .t{height:12px;background:#efebe3;border-radius:6px;overflow:hidden}
+.bars .t i{display:block;height:100%;background:var(--brown);border-radius:6px}
+.bars .v{font:700 14px Arial,sans-serif;text-align:right}
+.bars .note{grid-column:2/4;font-size:12.5px;color:var(--ink2);margin-top:-2px}
+.cols{display:flex;align-items:flex-end;gap:6px;height:150px;padding-top:10px}
+.cols .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:11px;color:var(--ink3)}
+.cols .c i{display:block;width:100%;max-width:34px;background:#cdbfa9;border-radius:4px 4px 0 0}
+.cols .c.hi i{background:var(--brown)}
+.cols .c em{font-style:normal;font-size:10.5px;color:var(--ink2);margin-bottom:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:start}
+.pc.br{border-left:5px solid var(--red)}.pc.sl{border-left:5px solid var(--blue)}
+.pc img{width:96px;height:72px;object-fit:contain}
+.pc h4{margin:2px 0;font-size:15px;line-height:1.35}
+.pc p{margin:4px 0 0;font-size:13.5px;color:var(--ink2)}
+.pc .why{font-size:13.5px;margin-top:6px}
+.pcs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:22px}
+.store{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.store h3{margin:0;font-size:17px}
+.store .who{font-size:13px;color:var(--ink3);margin-bottom:8px}
+.store ul{margin:0;padding-left:1.15em}
+.store li{margin:5px 0;font-size:14px}
+.stores{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
+.check{background:var(--ink);color:#f4f2ee;border-radius:12px;padding:18px 22px}
+.check h3{margin:0 0 8px}
+.check ul{margin:0;padding-left:1.2em}
+.check li{margin:6px 0}
+footer{margin:40px 0 0;padding:22px 0 40px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3)}
+footer ol{padding-left:1.3em}
+@media (max-width:760px){
+ h1{font-size:24px}.wm{font-size:24px}
+ .ser{grid-template-columns:1fr;gap:8px}
+ .grid,.two,.pcs,.stores{grid-template-columns:1fr}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .bars .r{grid-template-columns:118px 1fr 46px}
+ .cols{gap:3px}.cols .c{font-size:10px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <div class="wm">DESCENTE</div>
+ <h1>27FW 鞋類下單指南</h1>
+ <div class="sub">27Q3Q4 FTW Main Order・交單截止 2027/1/13（三）・EMERS WHL 整理</div>
+ <div class="cta"><a class="btn pri" href="../">開始下單 ›</a><a class="btn" href="../tree/">看完整系列樹狀圖</a></div>
+ <div class="sum">
+  <h3>先講結論</h3>
+  <ol>
+   <li>跑鞋主力下在 <b>PERFORMER（ENERZITE）</b>。去年我們鞋類賣最多的就是 ENERZITE，佔全部雙數 26%，本季接班的是 ENERZITE SUPER V6 和 AXIS。</li>
+   <li><b>CHRON RACER</b> 是去年單一款賣最好的鞋（564 雙），本季延續，也是休閒鞋裡品牌端唯一不減量的款。</li>
+   <li><b>拖鞋</b>賣得快、又幾乎照原價賣。ICINGNAS+、TEMPERPRO SLIDE、DUOREST SLIDE 建議至少挑兩款。</li>
+   <li>尺寸男 27、28 最多，女 24 最多；顏色先下白、黑、黑白。</li>
+  </ol>
+ </div>
+</div></header>
+<nav class="toc"><div class="wrap">
+ <a href="#map">01 系列地圖</a><a href="#market">02 市場在賣什麼</a><a href="#ours">03 我們賣得怎麼樣</a><a href="#pick">04 推薦怎麼下</a>
+</div></nav>
+<main class="wrap">
+
+<section id="map">
+ <div class="kicker">01 SERIES MAP</div>
+ <h2>這季有什麼：2 條產品線、10 個系列、49 款</h2>
+ <p class="lead">跟系列樹狀圖同一套分法。跑鞋看 FTW RUNNING，生活鞋看 FTW MOVEWEAR。紅色是品牌主打，藍色是我們依銷售數據推薦的款。</p>
+ <div class="legend"><span><i class="sb br">★ 品牌主打</i> DESCENTE 品牌端指定的本季重點款</span><span><i class="sb sl">☆ 銷售推薦</i> 過往銷售與 Early Buy 數據挑出的好賣款</span></div>
+ <div id="lines"></div>
+</section>
+
+<section id="market">
+ <div class="kicker">02 MARKET</div>
+ <h2>市場在賣什麼</h2>
+ <p class="lead">跑步人口還在增加，跑鞋也從專業裝備變成日常穿搭。下面每個數字都附來源，點進去可以看原文。</p>
+ <div class="grid">
+  <div class="mk"><div class="n">536.2<small>億美元</small></div><div class="l">2025 年全球跑鞋市場</div><p>2024 年是 509.8 億美元，一年成長約 5.2%。</p><div class="for"><b>對這季：</b>跑鞋還在長，PERFORMER、EASY 是走量的兩個系列。</div><div class="src">來源：<a href="https://running.biji.co/index.php?q=news&act=info&id=113462" target="_blank" rel="noopener">運動筆記・AREA 02 年度數據（2026/1/14）</a></div></div>
+  <div class="mk"><div class="n">675.2<small>億美元</small></div><div class="l">2026 年亞太運動鞋市場（預估）</div><p>2025 年是 614.5 億美元，一年預估成長約 10%。</p><div class="for"><b>對這季：</b>亞洲運動鞋還在擴大，跑鞋和生活鞋都有加量的空間。</div><div class="src">來源：<a href="https://www.mordorintelligence.com/industry-reports/asia-pacific-athletic-footwear-market" target="_blank" rel="noopener">Mordor Intelligence 亞太運動鞋市場報告</a></div></div>
+  <div class="mk"><div class="n">64,110<small>人</small></div><div class="l">2025 臺北馬全馬＋半馬報名人數</div><p>名額只有 2.8 萬，平均中籤率約 27%，國際跑者 4,665 人創新高。</p><div class="for"><b>對這季：</b>想跑的人比名額多，日常練跑、比賽用的鞋需求很穩。</div><div class="src">來源：<a href="https://nhlv-news.net/archives/853/" target="_blank" rel="noopener">臺北市體育局公布數字（墨新聞 2025/9/15）</a></div></div>
+  <div class="mk"><div class="n">35.6<small>%</small></div><div class="l">2025 台灣規律運動人口比例</div><p>2014 年有調查以來最高，連續 5 年成長；有運動習慣的人達 83.3%。</p><div class="for"><b>對這季：</b>運動的客人變多，好穿、好搭的入門跑鞋最好推。</div><div class="src">來源：<a href="https://www.fountmedia.io/article/336379" target="_blank" rel="noopener">運動部〈114 年運動現況調查〉（中央社 2025/12/22）</a></div></div>
+  <div class="mk"><div class="n">52<small>%</small></div><div class="l">2025 臺北馬女性跑者穿白鞋的比例</div><p>男性是 42%。2.5 萬名完賽者裡，白鞋 11,321 雙，是最多的顏色。</p><div class="for"><b>對這季：</b>白色、米白色要下深，尤其女性尺寸。</div><div class="src">來源：<a href="https://running.biji.co/index.php?q=news&act=info&id=113462" target="_blank" rel="noopener">運動筆記〈2025 年臺北馬拉松跑鞋榜之爭〉，7DON AI 辨識數據（2026/1/14）</a></div></div>
+  <div class="mk"><div class="n">+180<small>%</small></div><div class="l">MIZUNO 2025 年在台灣球鞋交易平台的成長</div><p>同期 HOKA +79.2%、SALOMON +189%。ASICS GEL-KAYANO 14、NB 1906A 這類機能跑鞋，已經變成穿搭用鞋。</p><div class="for"><b>對這季：</b>CLASSIC RUNNING、UTILITY 正好是「機能外型、日常穿」這一路。</div><div class="src">來源：<a href="https://running.biji.co/index.php?q=news&act=info&id=113462" target="_blank" rel="noopener">運動筆記・AREA 02 年度數據（2026/1/14）</a></div></div>
+  <div class="mk"><div class="n">50<small>%</small></div><div class="l">HOKA 消費者買鞋是為了「舒適」</div><p>只有 26% 是為了跑步。另一份數據指出 10K 賽道男女比例接近 1:1，女性與久站族群看重全天好穿。</p><div class="for"><b>對這季：</b>EASY 的 ZEROMOTION 免手穿、好穿脫，就是賣給這群人。</div><div class="src">來源：<a href="https://www.7don.com.tw/topics/1055" target="_blank" rel="noopener">7DON〈上萬筆數據結合全球商業報告〉，引用 CivicScience 調查</a></div></div>
+  <div class="mk"><div class="n">5.58<small>%</small></div><div class="l">拖鞋 2026–2031 年預估年成長率</div><p>恢復型拖鞋（運動後穿、緩震鞋墊）是帶動成長的主因，單價也往上走。</p><div class="for"><b>對這季：</b>SEASONAL 的三款拖鞋單價低、好加購，也最好賣。</div><div class="src">來源：<a href="https://www.mordorintelligence.com/industry-reports/sandals-market" target="_blank" rel="noopener">Mordor Intelligence 拖鞋涼鞋市場報告</a></div></div>
+ </div>
+</section>
+
+<section id="ours">
+ <div class="kicker">03 OUR SELL-THROUGH</div>
+ <h2>我們賣得怎麼樣</h2>
+ <p class="lead">EMERS WHL 系統 DESCENTE 鞋類銷售，2025/12–2026/11，直營加經銷共 27 家店。舊款依系列對到本季同一條線，方便直接比。</p>
+ <div class="stats">
+  <div class="stat"><div class="n">4,715</div><div class="l">一年賣出雙數</div></div>
+  <div class="stat"><div class="n">66%</div><div class="l">賣在 6–11 月，正好是這張單的上市季</div></div>
+  <div class="stat"><div class="n">63%</div><div class="l">營收落在原價 NT$4,500–5,999</div></div>
+  <div class="stat"><div class="n">45%</div><div class="l">賣出的鞋至少有這麼多是白、黑或黑白配色</div></div>
+ </div>
+ <div class="panel">
+  <h3>各系列佔賣出雙數</h3>
+  <p class="hint">舊款依系列名對到本季系列。「其他」是對不到本季系列的舊款。</p>
+  <div class="bars" id="serbars"></div>
+ </div>
+ <div class="two">
+  <div class="panel"><h3>每月賣出雙數</h3><p class="hint">10 月最高，6 月起明顯變多。</p><div class="cols" id="mon"></div></div>
+  <div class="panel"><h3>尺寸分布</h3><p class="hint">男 27、28 各約 14–15%，女 24 最多。26 號以上佔 62%。</p><div class="cols" id="size"></div></div>
+ </div>
+ <div class="panel">
+  <h3>本季價位剛好落在最好賣的區間</h3>
+  <p class="hint">去年 63% 的營收來自原價 NT$4,500–5,999 的鞋。本季 EASY（4,780–5,280）、CHRON（3,980–5,280）、SNEAKERS（4,280–4,980）大部分都在這一段，CLASSIC RUNNING（4,980–6,580）多數也在。ELITE、TRAIL、COLLABO 在 7,000 以上，量要放小。</p>
+ </div>
+</section>
+
+<section id="pick">
+ <div class="kicker">04 WHAT TO ORDER</div>
+ <h2>推薦怎麼下</h2>
+ <p class="lead">先把下面 9 款排進單裡，再依店型補其他系列。</p>
+ <h3 style="margin:6px 0 10px;color:var(--red)">★ 品牌主打（5 款）</h3>
+ <div class="pcs" id="pbr"></div>
+ <h3 style="margin:6px 0 10px;color:var(--blue)">☆ 銷售推薦（4 款）</h3>
+ <div class="pcs" id="psl"></div>
+ <h3 style="margin:16px 0 10px">依店型建議的組合</h3>
+ <div class="stores">
+  <div class="store"><h3>品牌專賣店</h3><div class="who">DESCENTE 單品牌店、坪數夠的旗艦</div><ul>
+   <li>10 個系列都要上架，客人進店要看得到整季。</li>
+   <li>★ 5 款全下。ELITE 每款 1–2 色，做形象牆就好。</li>
+   <li>SUPER V6 下最深，AXIS 補穩定型需求。</li>
+   <li>EASY 挑 2–3 款，CHRON RACER 4 色都下。</li>
+   <li>拖鞋 3 款都下，放結帳區附近好加購。</li>
+  </ul></div>
+  <div class="store"><h3>運動多品牌店、百貨櫃</h3><div class="who">跟其他跑鞋品牌放在同一面牆</div><ul>
+   <li>主力放 SUPER V6、AXIS，再加 EASY 2 款（含 RUN STEP V3）。</li>
+   <li>ELITE 只下 DELTAPRO RACER 一款當門面。</li>
+   <li>生活鞋以 CHRON RACER、EDGE COURT 為主。</li>
+   <li>拖鞋挑 2–3 款。</li>
+   <li>TRAIL、COLLABO 有固定客群再下。</li>
+  </ul></div>
+  <div class="store"><h3>社區店、小坪數店</h3><div class="who">款少、要好賣、好解釋</div><ul>
+   <li>RUN STEP V3、EZ-SUPER ZEROMOTION 這類好穿好脫的先下。</li>
+   <li>CHRON RACER 挑 2 色。</li>
+   <li>拖鞋 2 款。</li>
+   <li>款少色精，白、黑先下，尺寸下在主力碼。</li>
+  </ul></div>
+ </div>
+ <div class="check">
+  <h3>送單前檢查</h3>
+  <ul>
+   <li>★ 品牌主打 5 款有沒有排進去？DELTAPRO RACER、SUPER V6 品牌端建議每間專賣店都要有。</li>
+   <li>Early Buy 已經下過的款（SUPER V6、拖鞋等）這次是新顏色，下單頁會標示，不用重複下舊色。</li>
+   <li>尺寸：男款主力 26.5–28，女款主力 23.5–25；下單頁每款都有過往尺寸佔比可以參考。</li>
+   <li>顏色：每款先確定有白或黑，再加流行色。</li>
+   <li>交單截止 2027/1/13（三）。</li>
+  </ul>
+  <div class="cta"><a class="btn" style="background:#f4f2ee;color:var(--ink);border-color:#f4f2ee" href="../">開始下單 ›</a></div>
+ </div>
+</section>
+
+<footer>
+ <b>資料說明</b>
+ <ol>
+  <li>銷售數字：EMERS WHL 系統，DESCENTE 鞋類 2025/12/1–2026/11/30，直營 9 店＋經銷 18 店，以實際賣出雙數與成交金額計算；價位以原價分段。</li>
+  <li>系列對應：舊款依品名系列（如 ENERZITE、CHRON RACER、EDGE COURT、ICING NAS）對到本季系列，對不到的列為其他。</li>
+  <li>品牌主打：DESCENTE 品牌端對 AW27 鞋款的重點說明。銷售推薦：EMERS WHL 依過往銷售與 Early Buy 下單量挑選。</li>
+  <li>市場數字以各來源原文為準，部分為研究機構預估值。</li>
+ </ol>
+</footer>
+</main>
+<script>
+const L=/*LINES*/;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nt=n=>Number(n).toLocaleString('en-US');
+const RC={'主力':'#a63a17','長銷基本':'#1d1d1b','入門走量':'#6b7f5a','補充款':'#8a877f','高單形象':'#3b5b7a','聯名':'#7a3b6a','專業機能':'#4f6f72'};
+const SB=s=>s?`<i class="sb ${s.k==='sales'?'sl':'br'}">${s.k==='sales'?'☆ 銷售推薦':'★ 品牌主打'}</i>`:'';
+document.getElementById('lines').innerHTML=L.map(l=>`<div class="line"><div class="lh"><b>${esc(l.name)}</b><span>${esc(l.t)}</span></div>${l.series.map(s=>`<div class="ser"><div><div class="sn">${esc(s.name)}</div><span class="role" style="background:${RC[s.role]||'#8a877f'}">${esc(s.role)}</span><div class="sm">${s.styles} 款・${s.colors} 色・NT$${nt(s.pmin)}${s.pmax!==s.pmin?'–'+nt(s.pmax):''}</div><div class="sp">${esc(s.pos)}</div></div><div class="stys">${s.sty.map(x=>`<div class="st ${x.star?(x.star.k==='sales'?'sl':'br'):''}">${SB(x.star)}${x.img?`<img src="${x.img}" loading="lazy" alt="">`:''}<b>${esc(x.zh)}</b><span>${x.c} 色</span></div>`).join('')}</div></div>`).join('')}</div>`).join('');
+// 過往銷售（2025/12–2026/11）：系列佔雙數、說明
+const SER=[['PERFORMER','ENERZITE',25.8,'ENERZITE RIDE、SUPER 合計 1,161 雙，鞋類第一。'],['SNEAKERS','EDGE COURT',15.2,'EDGE COURT 系列 581 雙，球場鞋需求穩。'],['SEASONAL','拖鞋',14.7,'ICING NAS 286 雙、TEMPER SLIDE 221 雙，成交平均九成以上原價。'],['CHRON','CHRON RACER',14.1,'CHRON RACER 564 雙，單一款賣最好。'],['CLASSIC RUNNING','復古跑鞋',10.8,'DMARATHON、RITMO、URBAN MONSTER 等。'],['UTILITY','機能休閒',3.5,''],['EASY','好穿脫跑鞋',3.1,'舊款少，本季 4 款都是新的 ZEROMOTION 系列。'],['ELITE','競速',1.6,'76 雙，量小，以形象陳列為主。'],['TRAIL','越野',0.1,'去年幾乎沒賣，有越野客群的店再下。'],['其他','對不到本季系列',11.2,'']];
+const mx=Math.max(...SER.map(x=>x[2]));
+document.getElementById('serbars').innerHTML=SER.map(([k,s,p,n])=>`<div class="r"><div class="k">${esc(k)}<small>${esc(s)}</small></div><div class="t"><i style="width:${p/mx*100}%;${k==='其他'?'background:#c9c3b8':''}"></i></div><div class="v">${p}%</div>${n?`<div class="note">${esc(n)}</div>`:''}</div>`).join('');
+function cols(id,data,hi){const m=Math.max(...data.map(x=>x[1]));document.getElementById(id).innerHTML=data.map(([k,v])=>`<div class="c${hi(k,v)?' hi':''}"><em>${id==='mon'?v:''}</em><i style="height:${v/m*100}%"></i>${esc(k)}</div>`).join('');}
+cols('mon',[['12月',227],['1月',257],['2月',359],['3月',201],['4月',263],['5月',312],['6月',460],['7月',443],['8月',494],['9月',547],['10月',650],['11月',502]],k=>['6月','7月','8月','9月','10月','11月'].includes(k));
+cols('size',[['23',2.7],['23.5',5.5],['24',9.3],['24.5',7.7],['25',8.6],['25.5',4.6],['26',6.3],['26.5',6.2],['27',14.4],['27.5',9.6],['28',14.7],['28.5',5.5],['29',4.6]],(k,v)=>v>=9);
+const all=L.flatMap(l=>l.series.flatMap(s=>s.sty.map(x=>({...x,ser:s.name}))));
+const WHY={SS313RRN73:'品牌端指定 AW27 主力款，建議每間專賣店都要有。延續 SS27 重點款，量輕、推進力強。',SS313RRN76:'品牌端指定 AW27 主力款。前代 ENERZITE 去年賣 1,161 雙，是我們鞋類第一的系列；Early Buy 已有 6 家下單，這次是新顏色。',SS313RRN71:'本季零售重點放在 Delta Pro。原廠建議少量下，適合專賣店做形象。',SS313RRN72:'本季零售重點放在 Delta Pro，長距離訓練用的競速鞋，給認真練跑的客人。',SS313LCR71:'休閒鞋本季主打。去年 CHRON RACER 賣 564 雙，是單一款第一。',SS323LSD73:'同類舊款賣出率 62%、九成是正價賣出，是鞋類唯一「去年熱賣」。',SS323LSD71:'同款延續，去年平均每家店每月賣 2.4 雙，大多照原價賣。',SS323LSD72:'Early Buy 7 家都有下、共 582 雙，下單量最多的一款。',SS313RRN85:'同類舊款八成以上正價賣出，好穿好脫、價格好入手，社區店首選。'};
+function pc(x){const k=x.star.k==='sales'?'sl':'br';return `<div class="pc ${k}">${x.img?`<img src="${x.img}" alt="" loading="lazy">`:'<div></div>'}<div>${SB(x.star)}<h4>${esc(x.zh)}</h4><div class="sm">${esc(x.ser)}・${x.c} 色・${esc(x.no)}</div><div class="why">${esc(WHY[x.no]||x.star.t||'')}</div></div></div>`;}
+const ORD_BR=['SS313RRN73','SS313RRN76','SS313LCR71','SS313RRN72','SS313RRN71'],ORD_SL=['SS323LSD73','SS323LSD72','SS323LSD71','SS313RRN85'];
+const by=Object.fromEntries(all.map(x=>[x.no,x]));
+document.getElementById('pbr').innerHTML=ORD_BR.filter(n=>by[n]&&by[n].star).map(n=>pc(by[n])).join('');
+document.getElementById('psl').innerHTML=ORD_SL.filter(n=>by[n]&&by[n].star).map(n=>pc(by[n])).join('');
+</script>
+</body>
+</html>
