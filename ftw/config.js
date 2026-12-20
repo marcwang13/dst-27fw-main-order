@@ -3,5 +3,5 @@
 window.SDR_CONFIG = {
   BATCH: 'FTW',
   DEADLINE: '2027/1/18（一）',
-  SUBMIT_URL: ''
+  SUBMIT_URL: 'https://script.google.com/macros/s/AKfycbw-p3ZDfWPsqH9B4SrQxzH7qO1fyD_aFMwbGrV0H9LFZw5aeHWdLOaZ8gYOWAEFRtDm_A/exec'
 };
