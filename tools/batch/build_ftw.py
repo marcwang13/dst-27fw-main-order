@@ -6,6 +6,7 @@
   - 讀 ftw/config.js（BATCH='FTW'、DEADLINE、自己的 SUBMIT_URL）
   - localStorage／sessionStorage 鍵 dstc- → dstcf-（登入、草稿、已送出各自獨立）
   - 系列樹狀圖開 ftw/tree/
+  - 過往銷售參考讀 ftw/ref.js（先跑 build_ftw_ref.py）
 **根目錄 index.html 改了任何東西，都要重跑：python3 tools/batch/build_2nd.py 和 build_ftw.py**
 """
 import os, re, sys
@@ -26,6 +27,8 @@ if k < 8:
     sys.exit(f"'dstc- 鍵只找到 {k} 個，程式可能改過，請檢查")
 s = s.replace("'dstc-", "'dstcf-")
 rep(r"window\.open\('tree/\?v=", "window.open('ftw/tree/?v=", regex=True)
+# 2026-12-20 鞋類站讀 ftw/ref.js（只有名次與佔比，不含件數、店數；tools/batch/build_ftw_ref.py 產生）
+rep(r'<script src="ref\.js\?v=([^"]+)"></script>', r'<script src="ftw/ref.js?v=\1-f20261220"></script>', regex=True)
 
 os.makedirs(os.path.join(ROOT, 'ftw'), exist_ok=True)
 open(os.path.join(ROOT, 'ftw', 'index.html'), 'w', encoding='utf-8').write(s)
