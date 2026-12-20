@@ -55,6 +55,15 @@ h1{margin:8px 0 0;font-size:22px}
 .st img{width:100%;height:80px;object-fit:contain;display:block;margin-bottom:3px}
 .st b{display:block;font-weight:600;height:2.7em;overflow:hidden}
 .st span{color:#55534e;display:block}
+.st{position:relative}.st.star{border-color:#b3261e;box-shadow:0 0 0 1px #b3261e inset}.st.star.sl{border-color:#1652c4;box-shadow:0 0 0 1px #1652c4 inset}
+.st em.sb{position:absolute;top:3px;left:3px;font-style:normal;font-size:10.5px;font-weight:700;color:#fff;background:#b3261e;border-radius:3px;padding:0 5px}.st.sl em.sb{background:#1652c4}
+.st i.sr{display:block;font-style:normal;font-size:10.5px;color:#b3261e;font-weight:600;margin-top:2px}.st.sl i.sr{color:#1652c4}
+.stars{margin:14px 0 0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:13px;line-height:1.6}
+.stars b{color:#b3261e}.stars .sl b{color:#1652c4}.stars small{color:var(--ink3)}
+.startbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#1d1d1b;color:#fff;display:flex;align-items:center;justify-content:center;gap:14px;padding:12px 16px;font-size:14px;box-shadow:0 -4px 14px rgba(0,0,0,.18)}
+.startbar a{background:#fff;color:#1d1d1b;font-weight:700;text-decoration:none;border-radius:999px;padding:8px 20px;white-space:nowrap}
+body.hasstart{padding-bottom:70px}
+@media print{.startbar{display:none}}
 .books.solo{grid-template-columns:1fr!important}
 .books.solo .hbar,.books.solo .book:before{display:none}
 .books.solo .lines{grid-template-columns:repeat(auto-fit,minmax(560px,1fr))!important;align-items:start}
@@ -125,6 +134,7 @@ footer{margin-top:22px;font-size:12px;color:var(--ink3)}
 </div>
 <div class="root"><div class="rnode"><b>__ROOT__</b><div>__ROOTSUB__</div></div></div>
 <div class="trunk"></div>
+<div class="stars" id="stars" hidden></div>
 <div class="tops" id="tops"></div>
 <div class="books" id="books"></div>
 <section class="map" __MAPHIDE__>
@@ -158,7 +168,7 @@ function leaf(s,col){
    <div class="lb"><div class="lf1"><span class="nm" style="color:${col}">${esc(s.name)}</span><span class="role" style="background:${ROLE_C[s.role]}">${esc(s.role)}</span>${s.tag2?`<span class="t2" style="color:${col}">${esc(s.tag2)}</span>`:''}${s.bag&&CFG.scope?`<span class="bagtag">${CFG.scope}</span>`:''}<span class="meta">${s.styles} 款・${s.colors} 色</span></div>
    <div class="srp">建議售價 ${srp(s)}</div><div class="pos">${esc(s.pos)}</div>
    
-   <div class="sty">${(s.sty||[]).map(x=>`<div class="st">${x.img?`<img src="${x.img}" loading="lazy">`:''}<b>${esc(x.zh)}</b><span>${x.c} 色${x.p?`・NT$${nt(x.p[0])}${x.p[1]!==x.p[0]?'–'+nt(x.p[1]):''}`:''}</span></div>`).join('')}</div><div class="more">${esc(s.intro)}${s.key?`<br><b>主打：</b>${esc(s.key)}`:''}${s.fa?`<br>F28 秋冬色 ${s.fa} 款色`:''}</div></div></div>`;
+   <div class="sty">${(s.sty||[]).map(x=>{const r=x.star;const sl=r&&r.k==='sales';return `<div class="st${r?' star'+(sl?' sl':''):''}">${r?`<em class="sb">${sl?'☆ 銷售推薦':'★ 品牌主打'}</em>`:''}${x.img?`<img src="${x.img}" loading="lazy">`:''}<b>${esc(x.zh)}</b><span>${x.c} 色${x.p?`・NT$${nt(x.p[0])}${x.p[1]!==x.p[0]?'–'+nt(x.p[1]):''}`:''}</span>${r&&r.t?`<i class="sr">${esc(r.t)}</i>`:''}</div>`;}).join('')}</div><div class="more">${esc(s.intro)}${s.key?`<br><b>主打：</b>${esc(s.key)}`:''}${s.fa?`<br>F28 秋冬色 ${s.fa} 款色`:''}</div></div></div>`;
 }
 document.getElementById('books').innerHTML=B.map(b=>{
   const all=b.lines.flatMap(l=>l.series);
@@ -205,6 +215,11 @@ drawF();
   pts.forEach(p=>{g+=`<circle cx="${p.cx}" cy="${p.cy}" r="${p.r}" fill="${ROLE_C[p.role]}" fill-opacity=".85" stroke="#fff" stroke-width="1.5"><title>${esc(p.name)}｜${srp(p)}｜${p.colors} 款色</title></circle><text x="${p.lx}" y="${p.ly}" font-size="12" fill="#1d1d1b" text-anchor="${p.anchor}" paint-order="stroke" stroke="#fff" stroke-width="3">${esc(p.t)}</text>`;});
   document.getElementById('map').innerHTML=g+'</svg>';
 })();
+(function(){const st=document.getElementById('stars');const all=B.flatMap(b=>b.lines.flatMap(l=>l.series.flatMap(s=>(s.sty||[]).filter(x=>x.star))));
+ if(all.length){const g=k=>all.filter(x=>(x.star.k==='sales')===(k==='sales'));const row=(k,lab)=>{const L=g(k);return L.length?`<div class="${k==='sales'?'sl':''}"><b>${lab}</b>　${L.map(x=>esc(x.zh)).join('、')}</div>`:'';};
+  st.innerHTML=row('brand','★ 品牌主打')+row('sales','☆ 銷售推薦')+(CFG.stars?`<small>${esc(CFG.stars)}</small>`:'');st.hidden=false;}
+ if(CFG.start){const a=document.createElement('div');a.className='startbar';a.innerHTML=`<span>${esc(CFG.start.t)}</span><a href="${CFG.start.href}">${esc(CFG.start.btn)} ›</a>`;
+  a.querySelector('a').onclick=()=>{try{localStorage.setItem(CFG.start.key,'1');}catch(e){}};document.body.appendChild(a);document.body.classList.add('hasstart');}})();
 </script>
 </body>
 </html>

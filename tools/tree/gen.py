@@ -47,7 +47,7 @@ def sdata(name):
             if not os.path.exists(OUT + f):
                 im = Image.open(R + 'big/' + h + '.jpg').convert('RGB'); im.thumbnail((200, 200)); im.save(OUT + f, quality=80)
         pp = sorted({x['price'] for x in xs if x.get('price') and not PEND(x['price'])})
-        sty.append(dict(no=k, zh=xs[0].get('zh') or xs[0].get('en', ''), c=len(xs), p=[pp[0], pp[-1]] if pp else None, img=f, cat=xs[0].get('cat', ''), gen=xs[0].get('gen', '')))
+        sty.append(dict(no=k, zh=xs[0].get('zh') or xs[0].get('en', ''), c=len(xs), p=[pp[0], pp[-1]] if pp else None, img=f, cat=xs[0].get('cat', ''), gen=xs[0].get('gen', ''), star=getattr(C, 'STARS', {}).get(k)))
     return dict(sty=sty, name=name, styles=len({x['style'] for x in v}), colors=len(v), fa=0,
                 pmin=min(ps) if ps else None, pmax=max(ps) if ps else None, pend=sum(1 for x in v if not x.get('price') or PEND(x['price'])),
                 bag=p.get('scope', 0), inmap=p.get('map', 0), role=p['role'], tag2=p.get('tag2', ''), ctx=p.get('ctx', 0), tier=p.get('tier', 0),
@@ -68,7 +68,7 @@ used = {n for b in books for l in b['lines'] for n in [s['name'] for s in l['ser
 if set(by) - used: sys.exit(f'沒放進樹的系列：{set(by)-used}')
 M = getattr(C, 'MAP', None)
 cfg = dict(tops=[dict(name=nm, col=col, period=SALES['period'], top=SALES['by'][mc]['top'], lines=[]) for mc, nm, col in getattr(C, 'TOP_SALES', []) if SALES and mc in SALES['by']], scope=getattr(C, 'SCOPE', None), cols=C.COLS, short=getattr(C, 'SHORT', {}),
-           xl=M['xl'] if M else [], yl=M['yl'] if M else [])
+           xl=M['xl'] if M else [], yl=M['yl'] if M else [], stars=getattr(C, 'STAR_NOTE', None), start=getattr(C, 'START', None))
 t = open(getattr(C,'TPL','tpl.html')).read()
 for k, v in {'__TITLE__': C.TITLE, '__WM__': C.WM, '__H1__': C.H1, '__LINK__': C.LINK, '__PDF__': C.PDF,
              '__SEGHIDE__': '' if cfg['scope'] else 'hidden', '__SCOPE__': cfg['scope'] or '', '__ROOT__': C.ROOT, '__ROOTSUB__': C.ROOTSUB,
@@ -79,7 +79,7 @@ open(OUT + 'index.html', 'w').write(t)
 from playwright.async_api import async_playwright
 async def pdf():
     async with async_playwright() as p:
-        br = await p.chromium.launch(); pg = await br.new_page(viewport={'width': 1840, 'height': 1200})
+        br = await p.chromium.launch(**({'executable_path': os.environ['PW_CHROME'], 'args': ['--no-sandbox', '--single-process', '--no-zygote']} if os.environ.get('PW_CHROME') else {})); pg = await br.new_page(viewport={'width': 1840, 'height': 1200})
         await pg.goto('file://' + os.path.abspath(OUT + 'index.html'))
         await pg.evaluate("document.querySelectorAll('img').forEach(i=>i.loading='eager')"); await pg.wait_for_timeout(1500)
         await pg.emulate_media(media='print'); h = await pg.evaluate('document.documentElement.scrollHeight')

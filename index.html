@@ -287,6 +287,8 @@ main{padding-block:12px}
 .tag.c{font-family:var(--f-disp);font-weight:700;letter-spacing:.06em;font-size:13px}
 .tag.m{background:var(--acc-soft);color:var(--acc);font-weight:600}
 .tag.eb{background:#fff1d6;color:#8a5300;font-weight:600}
+.tag.star{font-weight:700}.tag.star.br{background:#b3261e;color:#fff}.tag.star.sl{background:#e8f1ff;color:#1652c4;border:1px solid #9fbdf0}
+.starN{font-size:12.5px;font-weight:600;margin:4px 0 2px;color:#ff7a6b}.starN.sl{color:#1652c4}
 .tag.hot{background:var(--acc);color:var(--acc-ink);font-weight:600}
 .tag.rc{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc);font-weight:600}
 .tag.nref{background:transparent;color:var(--muted);border:1px dashed var(--line)}
@@ -903,6 +905,8 @@ tfoot td{font-weight:700;background:var(--sunk)}
 /* 1st／2nd 兩次收單：只留本批款色（config.js 的 BATCH）。2026-12-10 */
 (function(){ var C=window.SDR_CONFIG||{}, B=C.BATCH||'1st'; window.DSTC_BATCH=B; window.DSTC_DEADLINE=C.DEADLINE||'';
   window.SDR_ITEMS=(window.SDR_ITEMS||[]).filter(function(x){ return (x.batch||'1st')===B; });
+  /* 2026-12-20 鞋類站：第一次進站先看系列樹狀圖（config.js TREE_FIRST），看過才直接進下單頁；1st／2nd 沒設不受影響 */
+  if(C.TREE_FIRST && !location.hash){ try{ if(!localStorage.getItem('dstc-treeSeen') && !sessionStorage.getItem('pre-sso')) location.replace(C.TREE_FIRST+'?first=1'); }catch(e){} }
   document.title='DESCENTE 27FW 正式訂貨 '+B+' Order（27Q3Q4）';
   var em=document.querySelector('.brand em'); if(em) em.innerHTML='<b class="bt-due">'+B+' Order・交單截止 '+window.DSTC_DEADLINE+'</b>';
 })();
@@ -1106,6 +1110,11 @@ function ebText(it){ const e=it.ebf; if(!e||!e.cols||!e.cols.length) return ''; 
 function ebHTML(it){ const t=ebText(it); return t?`<div class="ebn"><b>Early Buy 已下</b> ${esc(t.replace(/^Early Buy 已下過這款：/,''))}</div>`:''; }
 function chgHTML(it){ const c=it.chg||[]; if(!c.length&&!it.pre) return ''; const L=[...(it.pre?[`原款號 ${it.pre} 改為 ${it.style}`]:[]),...c.filter(x=>!/^款號變更/.test(x)||!it.pre)]; return `<div class="chg"><b>原廠變更</b><ul>${L.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`; }
 function webNote(it){ const n=it.note||''; return /已下單$/.test(n)?'':n; }
+/* 2026-12-20 主打星號（config.js STARS：{款號:{k:'brand'|'sales',t:'理由'}}）；brand＝品牌主打、sales＝銷售推薦 */
+const STARS=(window.SDR_CONFIG||{}).STARS||{};
+function starOf(it){ return STARS[it.style]||null; }
+function starTag(it){ const s=starOf(it); if(!s) return ''; return `<span class="tag star ${s.k==='sales'?'sl':'br'}" title="${esc(s.t||'')}">${s.k==='sales'?'☆ 銷售推薦':'★ 品牌主打'}</span>`; }
+function starNote(it){ const s=starOf(it); return s&&s.t?`<div class="starN ${s.k==='sales'?'sl':'br'}">${s.k==='sales'?'☆ 銷售推薦':'★ 品牌主打'}：${esc(s.t)}</div>`:''; }
 function ebLabel(v){ if(v===1||v==='Early Buy 已開訂') return 'Early Buy 已訂購款'; return String(v); }
 // 12/11 Zero：尺寸格下方 % 直接標註「尺寸銷售佔比」
 function szCap(sh){ return sh?`<div class="szcap">▲ 尺寸銷售佔比（${esc(sh.ref?sh.k:'上季 '+sh.k)}）</div>`:''; }
@@ -1140,8 +1149,8 @@ function itemHTML(it){
     <div class="pic">${picHTML(it)}</div>
     <div class="info">
       <div class="t1">${monBadge(it)}${fitOf(it)?`<span class="fitB">${esc(fitOf(it))}</span>`:''}${it.theme&&it.theme!=='CORE'?`<span class="thmB">${esc(it.theme)}</span>`:''}<h3>${esc(it.zh||it.en)}</h3><span class="en">${esc(it.en)}</span></div>
-      <div class="meta"><span class="tag c">${esc(it.color)}${it.cc?' · '+esc(it.cc):''}</span>${it.cat?`<span class="tag">${esc(it.cat)}</span>`:''}${it.gen?`<span class="tag">${esc(it.gen)}</span>`:''}${it.icon?`<span class="tag">${esc(it.icon)}</span>`:''}${it.eb?`<span class="tag eb">${esc(ebLabel(it.eb))}</span>`:''}${refBadge(it)}${refColorHTML(it)}${refStHTML(it)}</div>
-      <div class="code">${esc(it.style||'')}${it.sku?' ／ '+esc(it.sku):''}${it.theme&&it.theme!=='CORE'?' ／ '+esc(it.theme)+(it.drop?' '+esc(it.drop):''):''}</div>
+      <div class="meta"><span class="tag c">${esc(it.color)}${it.cc?' · '+esc(it.cc):''}</span>${it.cat?`<span class="tag">${esc(it.cat)}</span>`:''}${it.gen?`<span class="tag">${esc(it.gen)}</span>`:''}${starTag(it)}${it.icon?`<span class="tag">${esc(it.icon)}</span>`:''}${it.eb?`<span class="tag eb">${esc(ebLabel(it.eb))}</span>`:''}${refBadge(it)}${refColorHTML(it)}${refStHTML(it)}</div>
+      ${starNote(it)}<div class="code">${esc(it.style||'')}${it.sku?' ／ '+esc(it.sku):''}${it.theme&&it.theme!=='CORE'?' ／ '+esc(it.theme)+(it.drop?' '+esc(it.drop):''):''}</div>
       ${it.ov?`<p class="ov">${esc(it.ov)}</p>`:''}
       ${chgHTML(it)}${ebHTML(it)}
       ${webNote(it)?`<div class="note">${esc(webNote(it))}</div>`:''}
@@ -1226,7 +1235,7 @@ function groupHTML(its){
       <div class="t1">${monBadge(it)}<h3>${esc(it.zh||it.en)}</h3></div>
       <div class="enA">${esc(it.en)}${it.zh?'':''}・${esc(it.style||'')}${it.drop?' ／ '+esc(it.drop):''}${its.length<total?`・顯示 ${its.length}／${total} 色`:''}</div>
       ${specA(it,total)}
-      ${(it.icon||refBadge(it))?`<div class="meta">${it.icon?`<span class="tag">${esc(it.icon)}</span>`:''}${refBadge(it)}</div>`:''}
+      ${(it.icon||refBadge(it)||starOf(it))?`<div class="meta">${starTag(it)}${it.icon?`<span class="tag">${esc(it.icon)}</span>`:''}${refBadge(it)}</div>`:''}${starNote(it)}
       ${it.ov?`<p class="ov">${esc(it.ov)}</p>`:''}
       ${chgHTML(it)}${ebHTML(it)}
       ${kpiA(it)}
@@ -1657,7 +1666,7 @@ function openStory(){ $('#overlay').innerHTML=`<div class="scrim"><div class="pa
 $('#v-story').addEventListener('click',openStory);
 // 信裡的「季節商品資訊」按鈕用 #story 直接打開
 if(location.hash==='#story') setTimeout(openStory,300);
-$('#v-tree').addEventListener('click',()=>window.open('tree/?v=20261210c','_blank'));
+$('#v-tree').addEventListener('click',()=>window.open('tree/?v=20261220a','_blank'));
 $('#v-guide').addEventListener('click',()=>{ $('#overlay').innerHTML=`<div class="scrim"><div class="panel" role="dialog" aria-label="下單教學" style="max-width:1100px;width:96vw"><div class="phead"><h2>下單教學影片</h2><button class="btn sm x" data-close>關閉</button></div><video src="guide/order_tutorial.mp4?v=20261211" controls autoplay playsinline preload="metadata" style="width:100%;border-radius:10px;background:#000;display:block"></video><p style="margin:10px 0 0;font-size:13px;opacity:.75">約 3 分 46 秒，有旁白，建議開聲音。</p></div></div>`; });
 document.addEventListener('click',e=>{ if(e.target.closest('#overlay [data-close]')||e.target.classList.contains('scrim')){ const v=document.querySelector('#overlay video'); if(v) v.pause(); } },true);
 

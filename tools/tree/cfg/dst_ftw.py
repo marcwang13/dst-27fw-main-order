@@ -9,3 +9,13 @@ PDF='DESCENTE_27FW_FTW_系列樹狀圖.pdf'; ROOTSUB='27Q3Q4 正式訂貨 FTW �
 # 鞋類站只有鞋款：只留鞋款大類（服裝、配件不顯示空卡）
 BOOKS=[b for b in BOOKS if b['k']=='ftw']
 for _b in BOOKS: _b['span']=1
+# 2026-12-20 主打星號（跟 ftw/config.js 的 STARS 同步）；START＝下方「開始下單」列，按了記 localStorage dstcf-treeSeen，下單站就不再先導來這裡
+STARS={
+ 'SS313RRN73':dict(k='brand',t='AW27 主力款，建議每間專賣店都要有'),
+ 'SS313RRN76':dict(k='brand',t='AW27 主力款，建議每間專賣店都要有'),
+ 'SS313RRN71':dict(k='brand',t='本季零售重點 Delta Pro 系列'),
+ 'SS313RRN72':dict(k='brand',t='本季零售重點 Delta Pro 系列'),
+ 'SS313LCR71':dict(k='brand',t='休閒鞋本季主打款'),
+}
+STAR_NOTE='★ 品牌主打：DESCENTE 品牌端建議的本季重點款。'
+START=dict(t='先看完本季鞋款輪廓，再開始下單',btn='開始下單',href='../',key='dstcf-treeSeen')
