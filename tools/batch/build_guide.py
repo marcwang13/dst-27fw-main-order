@@ -1,7 +1,9 @@
 # -*- coding: utf-8 -*-
 """FTW 鞋類下單指南 ftw/guide/index.html（2026-12-20，給 Marc 確認用，確認前不從收單站連過來）。
 系列地圖讀 ftw/tree/index.html 的資料（系列、款式圖、星號），所以樹狀圖重跑後要再跑這支。
-銷售數字：WHL 系統 DESCENTE 鞋類 2025/12–2026/11，直營＋雷根＋動力（tools/tree/sales.py 同一批資料），這裡寫死，更新時重算。
+銷售重點寫死在 guide_tpl.html（專賣店 2025/12–2026/11，只寫佔比與名次）。12/20 Marc：給經銷看，不寫雙數、打折、正價、賣出率，不放資料說明；店點一律寫「專賣店」。
+分級寫在 guide_tpl.html 的 GR：1＝★ 必下（品牌主打，config.js STARS brand）、2＝☆ 建議（銷售推薦）、其他＝可選；新增的建議款 Marc 確認後再同步到收單站與樹狀圖星號。
+網頁原始碼經銷商看得到，模板裡不要寫內部註解。
 市場數字：每一筆都附來源連結。"""
 import json, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -39,6 +41,7 @@ def public_sales():
                 size=[[k, round(v / szT * 100, 1)] for k, v in g['size']['U'] if v / szT >= 0.004],
                 band=[[k, p] for k, p, _ in g['band']],
                 color=[[k, round(v / g['total']['q'] * 100)] for k, v in g['color']])
-html = open(os.path.join(ROOT, 'tools/batch/guide_tpl.html'), encoding='utf-8').read().replace('/*LINES*/', D).replace('/*SALES*/', json.dumps(public_sales(), ensure_ascii=False))
+html = open(os.path.join(ROOT, 'tools/batch/guide_tpl.html'), encoding='utf-8').read().replace('/*LINES*/', D)
+assert '/*SALES*/' not in html
 open(os.path.join(ROOT, 'ftw/guide/index.html'), 'w', encoding='utf-8').write(html)
 print('ftw/guide/index.html 已產生')

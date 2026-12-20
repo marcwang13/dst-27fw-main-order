@@ -7,206 +7,139 @@
 <title>DESCENTE 27FW 鞋類下單指南</title>
 <!-- 由 tools/batch/build_guide.py 產生，請改 tools/batch/guide_tpl.html -->
 <style>
-:root{--ink:#1d1d1b;--ink2:#55534e;--ink3:#8a877f;--bg:#f4f2ee;--card:#fff;--line:#ddd8ce;--brown:#8a5a2b;--red:#b3261e;--blue:#1652c4;--green:#4f6f52}
+:root{--ink:#1d1d1b;--ink2:#55534e;--ink3:#8a877f;--bg:#f4f2ee;--card:#fff;--line:#ddd8ce;--brown:#8a5a2b;--red:#b3261e;--blue:#1652c4}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
 a{color:inherit}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-header.top{border-bottom:2px solid var(--ink);padding:28px 0 18px}
-.wm{font:800 30px/1 "Arial Black",Arial,sans-serif;letter-spacing:.06em}
-h1{margin:10px 0 4px;font-size:30px;line-height:1.25;letter-spacing:.01em}
+.wrap{max-width:1360px;margin:0 auto;padding:0 28px}
+header.top{border-bottom:2px solid var(--ink);padding:26px 0 20px}
+.hd{display:grid;grid-template-columns:minmax(300px,1fr) 1.4fr;gap:28px;align-items:center}
+.wm{font:800 28px/1 "Arial Black",Arial,sans-serif;letter-spacing:.06em}
+h1{margin:10px 0 4px;font-size:32px;line-height:1.2}
 .sub{color:var(--ink2);font-size:14px}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.btn{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:9px 18px;font-weight:700;font-size:14px;text-decoration:none;border:1.5px solid var(--ink)}
+.btn{display:inline-flex;align-items:center;border-radius:999px;padding:9px 18px;font-weight:700;font-size:14px;text-decoration:none;border:1.5px solid var(--ink)}
 .btn.pri{background:var(--ink);color:#fff}
-nav.toc{position:sticky;top:0;z-index:5;background:rgba(244,242,238,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;counter-reset:s}
+.steps a{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-decoration:none;font-size:13px;color:var(--ink2);line-height:1.45}
+.steps a b{display:block;color:var(--ink);font-size:14.5px;margin-bottom:2px}
+.steps a i{font:700 11px Arial,sans-serif;font-style:normal;color:var(--brown);letter-spacing:.1em}
+.steps a:hover{border-color:var(--brown)}
+nav.toc{position:sticky;top:0;z-index:5;background:rgba(244,242,238,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
 nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
 nav.toc a{white-space:nowrap;text-decoration:none;font-size:13.5px;font-weight:600;padding:5px 12px;border-radius:999px;color:var(--ink2)}
 nav.toc a:hover{background:#e8e4dc;color:var(--ink)}
-section{padding:44px 0 8px}
+section{padding:40px 0 6px}
 .kicker{font:700 12px/1 Arial,sans-serif;letter-spacing:.14em;color:var(--brown)}
 h2{margin:8px 0 6px;font-size:24px;line-height:1.3}
-.lead{color:var(--ink2);margin:0 0 18px;max-width:46em}
-.sum{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--ink);border-radius:10px;padding:16px 20px;margin-top:26px}
-.sum h3{margin:0 0 8px;font-size:16px}
-.sum ol{margin:0;padding-left:1.3em}
-.sum li{margin:4px 0}
-.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--ink2);margin-bottom:14px}
-.sb{display:inline-block;font-style:normal;font-size:11px;font-weight:700;color:#fff;border-radius:3px;padding:1px 6px;line-height:1.5}
-.sb.br{background:var(--red)}.sb.sl{background:var(--blue)}
-.line{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:18px;overflow:hidden}
-.lh{background:var(--brown);color:#fff;padding:12px 18px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
-.lh b{font-size:18px}.lh span{font-size:13px;opacity:.9}
-.ser{display:grid;grid-template-columns:200px 1fr;gap:14px;padding:14px 18px;border-top:1px solid #eee9df}
-.ser:first-of-type{border-top:0}
-.sn{font-weight:800;color:var(--brown);font-size:15px}
-.role{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--ink3);border-radius:4px;padding:0 6px;margin:2px 0}
-.sm{font-size:12.5px;color:var(--ink2)}
-.sp{font-size:12.5px;color:var(--ink2);margin-top:4px}
-.stys{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
-.st{flex:0 0 112px;border:1px solid #ece8df;border-radius:8px;padding:5px;font-size:11.5px;line-height:1.35;position:relative;background:#fff}
-.st.br{border-color:var(--red);box-shadow:0 0 0 1px var(--red) inset}.st.sl{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue) inset}
-.st img{width:100%;height:64px;object-fit:contain;display:block}
-.st .sb{position:absolute;top:4px;left:4px}
-.st b{display:block;font-weight:600;margin-top:2px}
-.st span{color:var(--ink3)}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.mk{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column}
-.mk .n{font:800 30px/1.1 Arial,sans-serif;letter-spacing:-.01em}
-.mk .n small{font-size:15px;font-weight:700;margin-left:3px}
-.mk .l{font-weight:700;margin:4px 0 6px}
-.mk p{margin:0 0 8px;color:var(--ink2);font-size:14px}
-.mk .for{margin-top:auto;background:#f1ece2;border-radius:8px;padding:8px 10px;font-size:13.5px}
-.mk .for b{color:var(--brown)}
-.src{font-size:12px;color:var(--ink3);margin-top:8px}
-.src a{color:var(--ink3)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.stat .n{font:800 26px/1.1 Arial,sans-serif}
-.stat .l{font-size:13px;color:var(--ink2);margin-top:4px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:16px}
-.panel h3{margin:0 0 4px;font-size:16px}
-.panel .hint{font-size:13px;color:var(--ink3);margin:0 0 12px}
-.bars .r{display:grid;grid-template-columns:170px 1fr 56px;gap:10px;align-items:center;padding:6px 0;border-top:1px solid #f0ece4}
-.bars .r:first-child{border-top:0}
-.bars .k{font-weight:700;font-size:13.5px}
-.bars .k small{display:block;font-weight:400;color:var(--ink3);font-size:12px}
-.bars .t{height:12px;background:#efebe3;border-radius:6px;overflow:hidden}
-.bars .t i{display:block;height:100%;background:var(--brown);border-radius:6px}
-.bars .v{font:700 14px Arial,sans-serif;text-align:right}
-.bars .note{grid-column:2/4;font-size:12.5px;color:var(--ink2);margin-top:-2px}
- .tbl .tr{display:grid;grid-template-columns:150px 1fr 74px 64px;gap:10px;align-items:center;padding:7px 0;border-top:1px solid #f0ece4}
-.tbl .tr.f{grid-template-columns:170px 76px 74px 64px 1fr}
-.tbl .th{font-size:12px;color:var(--ink3);border-top:0;padding-top:0}
-.tbl .k{font-weight:700;font-size:13.5px}.tbl .k small{display:block;font-weight:400;color:var(--ink3);font-size:12px}
-.tbl .bw{display:flex;align-items:center;gap:8px}.tbl .bw i{display:block;height:11px;background:var(--brown);border-radius:6px;min-width:3px}.tbl .bw b{font:700 13px Arial,sans-serif}
-.tbl .nm{font:700 13.5px Arial,sans-serif;text-align:right}
-.tbl .nx{font-size:13px;font-weight:600}
-.tbl .nt{grid-column:1/-1;font-size:12.5px;color:var(--ink2);margin-top:-4px}
-.cols{display:flex;align-items:flex-end;gap:6px;height:150px;padding-top:10px}
-.cols .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:11px;color:var(--ink3)}
-.cols .c i{display:block;width:100%;max-width:34px;background:#cdbfa9;border-radius:4px 4px 0 0}
-.cols .c.hi i{background:var(--brown)}
-.cols .c em{font-style:normal;font-size:10.5px;color:var(--ink2);margin-bottom:2px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.pc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:start}
-.pc.br{border-left:5px solid var(--red)}.pc.sl{border-left:5px solid var(--blue)}
-.pc img{width:96px;height:72px;object-fit:contain}
-.pc h4{margin:2px 0;font-size:15px;line-height:1.35}
-.pc p{margin:4px 0 0;font-size:13.5px;color:var(--ink2)}
-.pc .why{font-size:13.5px;margin-top:6px}
-.pcs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:22px}
-.store{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
-.store h3{margin:0;font-size:17px}
-.store .who{font-size:13px;color:var(--ink3);margin-bottom:8px}
-.store ul{margin:0;padding-left:1.15em}
-.store li{margin:5px 0;font-size:14px}
-.stores{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
-.check{background:var(--ink);color:#f4f2ee;border-radius:12px;padding:18px 22px}
-.check h3{margin:0 0 8px}
-.check ul{margin:0;padding-left:1.2em}
-.check li{margin:6px 0}
-footer{margin:40px 0 0;padding:22px 0 40px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3)}
-footer ol{padding-left:1.3em}
-@media (max-width:760px){
- h1{font-size:24px}.wm{font-size:24px}
- .ser{grid-template-columns:1fr;gap:8px}
- .grid,.two,.pcs,.stores{grid-template-columns:1fr}
- .stats{grid-template-columns:repeat(2,1fr)}
- .bars .r{grid-template-columns:118px 1fr 46px}
- .tbl .tr{grid-template-columns:96px 1fr 56px 50px;gap:6px}
- .tbl .tr.f{grid-template-columns:1fr 64px 52px 48px}.tbl .tr.f .nx{grid-column:1/-1;margin-top:-4px;color:var(--brown)}.tbl .th.f span:last-child{display:none}
- .cols{gap:3px}.cols .c{font-size:10px}
-}
+.lead{color:var(--ink2);margin:0 0 16px}
 .gb{display:inline-block;font-style:normal;font-size:11.5px;font-weight:700;border-radius:4px;padding:1px 7px;line-height:1.5;white-space:nowrap}
 .gb.g1{background:var(--red);color:#fff}.gb.g2{background:var(--blue);color:#fff}.gb.g3{background:#e6e1d7;color:var(--ink2)}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.grid3 .mk .l{font-weight:600;font-size:14px;color:var(--ink)}
-.concl{margin:16px 0 0;background:var(--card);border-left:5px solid var(--brown);border-radius:8px;padding:12px 16px;font-weight:600}
-.map{display:grid;gap:14px}
+.role{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--ink3);border-radius:4px;padding:0 6px}
+.row3{display:grid;grid-template-columns:repeat(3,1fr) 1.2fr;gap:14px;align-items:stretch}
+.mk{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column}
+.mk .n{font:800 32px/1.1 Arial,sans-serif}.mk .n small{font-size:15px;font-weight:700;margin-left:3px}
+.mk .l{font-weight:600;margin:6px 0 8px}
+.src{font-size:12px;color:var(--ink3);margin-top:auto}.src a{color:var(--ink3)}
+.concl{background:var(--ink);color:#f4f2ee;border-radius:12px;padding:16px 18px;font-weight:600;display:flex;align-items:center}
+.map{display:grid;grid-template-columns:1fr 1.4fr;gap:14px}
 .ml{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.mlh{background:var(--brown);color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}.mlh b{font-size:17px}.mlh span{font-size:13px;opacity:.9}
-.mss{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;padding:14px 16px}
+.mlh{background:var(--brown);color:#fff;padding:10px 16px}.mlh b{font-size:17px;margin-right:10px}.mlh span{font-size:13px;opacity:.9}
+.mss{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:14px 16px}
 .ms{display:block;text-decoration:none;border:1px solid #ece8df;border-radius:10px;padding:10px 12px}.ms:hover{border-color:var(--brown)}
-.msn{font-weight:800;color:var(--brown);font-size:14.5px}.msm{font-size:12.5px;color:var(--ink2);margin:2px 0 6px}.msg{display:flex;gap:6px}
-.pts{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.pt{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
-.pt .n{font:800 30px/1.1 Arial,sans-serif;color:var(--brown)}.pt .t{margin:6px 0 8px}.pt .go{background:#f1ece2;border-radius:8px;padding:8px 10px;font-size:14px;font-weight:600}
-details.more{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 18px}
-details.more summary{cursor:pointer;font-weight:700;font-size:14px}
-.gs{padding:14px 18px;border-top:1px solid #eee9df}.gs:first-of-type{border-top:0}
-.gsh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin-bottom:8px}.gsh .how{flex-basis:100%;font-size:13.5px;color:var(--ink2)}
-.gi{display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:center;padding:8px 0;border-top:1px dashed #eee9df}
-.gi img{width:84px;height:60px;object-fit:contain}
-.gi b{font-size:14.5px}.gi .why{font-size:13.5px;color:var(--ink2);margin-top:2px}
-.opt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding-top:10px;border-top:1px dashed #eee9df;font-size:13px}
-.oi{display:inline-flex;align-items:center;gap:5px;background:#f6f3ee;border-radius:999px;padding:2px 10px 2px 3px}.oi img{width:30px;height:22px;object-fit:contain}.oi em{font-style:normal;color:var(--ink3);font-size:12px}
-.oi:not(:has(img)){padding-left:10px}
+.msn{font-weight:800;color:var(--brown);font-size:14px;line-height:1.3}.msm{font-size:12.5px;color:var(--ink2);margin:4px 0 6px}.msg{display:flex;gap:6px;flex-wrap:wrap}
+.pts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.pt{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column}
+.pt .n{font:800 32px/1.1 Arial,sans-serif;color:var(--brown)}.pt .t{margin:6px 0 10px}.pt .go{margin-top:auto;background:#f1ece2;border-radius:8px;padding:8px 10px;font-size:14px;font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--ink2);margin-bottom:14px}
+.lineh{background:var(--brown);color:#fff;border-radius:12px 12px 0 0;padding:11px 18px;margin-top:18px}.lineh b{font-size:17px;margin-right:10px}.lineh span{font-size:13px;opacity:.9}
+.gs{display:grid;grid-template-columns:230px 1fr;gap:16px;background:var(--card);border:1px solid var(--line);border-top:0;padding:16px 18px}
+.gs:last-child{border-radius:0 0 12px 12px}
+.gsi .sn{font-weight:800;color:var(--brown);font-size:16px;display:block;margin-bottom:4px}
+.gsi .cnt{font-size:12.5px;color:var(--ink3);margin:6px 0}
+.gsi .how{font-size:13.5px;color:var(--ink2)}
+.strip{display:flex;flex-wrap:wrap;gap:10px}
+.pc .gb{align-self:flex-start}
+.pc{flex:0 0 188px;scroll-snap-align:start;border:1px solid #ece8df;border-radius:10px;padding:8px 10px 10px;background:#fff;display:flex;flex-direction:column}
+.pc.g1{border:2px solid var(--red)}.pc.g2{border:2px solid var(--blue)}
+.pc.g0{flex-basis:146px;background:#faf8f4}
+.pc img{width:100%;height:96px;object-fit:contain;display:block;margin:2px 0 6px}
+.pc.g0 img{height:70px}
+.pc h4{margin:6px 0 2px;font-size:13.5px;line-height:1.35}
+.pc.g0 h4{font-size:12.5px;font-weight:600}
+.pc .c{font-size:11.5px;color:var(--ink3)}
+.pc .why{font-size:12.5px;color:var(--ink2);margin-top:6px;line-height:1.5}
 .h3{margin:26px 0 10px;font-size:18px}
-@media (max-width:760px){.grid3,.pts{grid-template-columns:1fr}.gi{grid-template-columns:64px 1fr}.gi img{width:64px;height:48px}}
+.stores{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.store{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.store h3{margin:0;font-size:17px}.store .who{font-size:13px;color:var(--ink3);margin-bottom:8px}
+.store ul{margin:0;padding-left:1.15em}.store li{margin:5px 0;font-size:14px}
+.check{background:var(--ink);color:#f4f2ee;border-radius:12px;padding:18px 22px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;margin-bottom:48px}
+.check h3{margin:0 0 8px}.check ul{margin:0;padding-left:1.2em;columns:2;column-gap:32px}.check li{margin:0 0 8px;break-inside:avoid}
+@media (max-width:1000px){
+ .hd{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr)}
+ .row3,.map,.stores{grid-template-columns:1fr}.pts{grid-template-columns:repeat(2,1fr)}
+ .gs{grid-template-columns:1fr;gap:10px}.strip{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}.check{grid-template-columns:1fr}.check ul{columns:1}
+}
+@media (max-width:600px){.wrap{padding:0 16px}h1{font-size:25px}.pts{grid-template-columns:1fr}.pc{flex-basis:170px}.pc.g0{flex-basis:130px}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap">
- <div class="wm">DESCENTE</div>
- <h1>27FW 鞋類下單指南</h1>
- <div class="sub">27Q3Q4 FTW Main Order・交單截止 2027/1/13（三）・EMERS WHL 整理</div>
- <div class="cta"><a class="btn pri" href="../">開始下單 ›</a><a class="btn" href="../tree/">看完整系列樹狀圖</a></div>
- <div class="sum">
-  <h3>這份指南照下單的順序走</h3>
-  <ol>
-   <li><b>為什麼值得下</b>：跑步和日常穿的鞋市場都還在長。</li>
-   <li><b>這季有什麼</b>：2 條產品線、10 個系列、49 款。</li>
-   <li><b>我們賣得好的是什麼</b>：直營和經銷專賣店去年的 4 個重點。</li>
-   <li><b>怎麼下</b>：每款都分好級。<i class="gb g1">★ 必下</i> <span id="n1"></span> 款、<i class="gb g2">☆ 建議</i> <span id="n2"></span> 款，其他是 <i class="gb g3">可選</i>，最後依店型給組合。</li>
-   <li><b>送單前檢查</b>。</li>
-  </ol>
+<header class="top"><div class="wrap hd">
+ <div>
+  <div class="wm">DESCENTE</div>
+  <h1>27FW 鞋類下單指南</h1>
+  <div class="sub">27Q3Q4 FTW Main Order・交單截止 2027/1/13（三）・EMERS WHL 整理</div>
+  <div class="cta"><a class="btn pri" href="../">開始下單 ›</a><a class="btn" href="../tree/">看完整系列樹狀圖</a></div>
+ </div>
+ <div class="steps">
+  <a href="#why"><i>01</i><b>為什麼值得下</b>跑鞋市場還在長</a>
+  <a href="#map"><i>02</i><b>這季有什麼</b>2 條產品線、10 個系列</a>
+  <a href="#ours"><i>03</i><b>專賣店賣得好的</b>去年 4 個重點</a>
+  <a href="#pick"><i>04</i><b>怎麼下</b><i class="gb g1">★ 必下</i> <span id="n1"></span> 款・<i class="gb g2">☆ 建議</i> <span id="n2"></span> 款</a>
+  <a href="#check"><i>05</i><b>送單前檢查</b>交單前看一遍</a>
  </div>
 </div></header>
 <nav class="toc"><div class="wrap">
- <a href="#why">01 為什麼值得下</a><a href="#map">02 這季有什麼</a><a href="#ours">03 我們賣得好的</a><a href="#pick">04 怎麼下</a><a href="#check">05 送單前檢查</a>
+ <a href="#why">01 為什麼值得下</a><a href="#map">02 這季有什麼</a><a href="#ours">03 專賣店賣得好的</a><a href="#pick">04 怎麼下</a><a href="#check">05 送單前檢查</a>
 </div></nav>
 <main class="wrap">
 
 <section id="why">
  <div class="kicker">01 WHY</div>
- <h2>為什麼值得下：跑的人變多，好穿的鞋最好賣</h2>
- <div class="grid3">
+ <h2>為什麼值得下：跑步的人越來越多，跑鞋還在長</h2>
+ <div class="row3">
   <div class="mk"><div class="n">536.2<small>億美元</small></div><div class="l">2025 年全球跑鞋市場，一年成長約 5%</div><div class="src">來源：<a href="https://running.biji.co/index.php?q=news&act=info&id=113462" target="_blank" rel="noopener">運動筆記・AREA 02 年度數據（2026/1/14）</a></div></div>
   <div class="mk"><div class="n">35.6<small>%</small></div><div class="l">2025 年台灣規律運動人口比例，2014 年有調查以來最高</div><div class="src">來源：<a href="https://www.fountmedia.io/article/336379" target="_blank" rel="noopener">運動部〈114 年運動現況調查〉（中央社 2025/12/22）</a></div></div>
-  <div class="mk"><div class="n">50<small>%</small></div><div class="l">HOKA 消費者買鞋是為了「舒適」，為了跑步的只有 26%</div><div class="src">來源：<a href="https://www.7don.com.tw/topics/1055" target="_blank" rel="noopener">7DON，引用 CivicScience 調查</a></div></div>
+  <div class="mk"><div class="n">64,110<small>人</small></div><div class="l">2025 臺北馬報名人數，名額只有 2.8 萬，想跑的人比名額多一倍以上</div><div class="src">來源：<a href="https://nhlv-news.net/archives/853/" target="_blank" rel="noopener">臺北市體育局公布數字（墨新聞 2025/9/15）</a></div></div>
+  <div class="concl">跑鞋還在長，運動的人也一年比一年多。這季 DESCENTE 的 ENERZITE 緩震跑鞋、ZEROMOTION 免手穿和緩震拖鞋，都是現在客人最常找的。</div>
  </div>
- <p class="concl">結論：跑鞋還在長，而且客人越來越多是買「好穿」。這季 DESCENTE 的 ENERZITE 緩震跑鞋、ZEROMOTION 免手穿和緩震拖鞋，剛好都在這條路上。</p>
 </section>
 
 <section id="map">
  <div class="kicker">02 SERIES MAP</div>
- <h2>這季有什麼：2 條產品線、10 個系列</h2>
- <p class="lead">跟系列樹狀圖同一套分法。數字是每個系列有幾款，和裡面幾款是必下、建議。</p>
+ <h2>這季有什麼：2 條產品線、10 個系列、49 款</h2>
+ <p class="lead">跟系列樹狀圖同一套分法。點系列可以直接跳到下面看款式。</p>
  <div class="map" id="map2"></div>
 </section>
 
 <section id="ours">
- <div class="kicker">03 OUR SELL-THROUGH</div>
- <h2>我們賣得好的是什麼</h2>
- <p class="lead">DESCENTE 鞋類在直營 9 店＋經銷專賣店 18 店的銷售與庫存，2025/12–2026/11。只挑會影響這次下單的 4 點。</p>
+ <div class="kicker">03 BEST SELLERS</div>
+ <h2>專賣店賣得好的是什麼</h2>
+ <p class="lead">DESCENTE 鞋類在專賣店的銷售，2025/12–2026/11。挑出會影響這次下單的 4 點。</p>
  <div class="pts">
-  <div class="pt"><div class="n">26%</div><div class="t">ENERZITE 跑鞋是我們鞋類第一大系列，佔銷量約四分之一。</div><div class="go">→ 跑鞋主力下在 PERFORMER：SUPER V6、AXIS。</div></div>
-  <div class="pt"><div class="n">84%</div><div class="t">拖鞋八成以上照原價賣出，是最不用打折的品類。</div><div class="go">→ 3 款拖鞋都列建議，單價低、好加購。</div></div>
-  <div class="pt"><div class="n">12%</div><div class="t">CHRON RACER 一款就佔鞋類銷量約 12%，是去年賣最好的單一款。</div><div class="go">→ 生活鞋先下 CHRON RACER，再補同系列。</div></div>
-  <div class="pt"><div class="n">66%</div><div class="t">一年的鞋有 66% 賣在 6–11 月，正好是這張單的上市季。</div><div class="go">→ 尺寸 27、28 下最深（各約 14–15%）；顏色先下白、黑、黑白，三種佔銷量近一半。</div></div>
+  <div class="pt"><div class="n">26%</div><div class="t">ENERZITE 跑鞋是我們鞋類第一大系列，佔銷量約四分之一。</div><div class="go">→ 跑鞋主力下 PERFORMER：SUPER V6、AXIS。</div></div>
+  <div class="pt"><div class="n">12%</div><div class="t">CHRON RACER 一款就佔鞋類銷量約 12%，是去年賣最好的鞋。</div><div class="go">→ 生活鞋先下 CHRON RACER，再補同系列。</div></div>
+  <div class="pt"><div class="n">15%</div><div class="t">拖鞋佔鞋類銷量約 15%，ICING NAS、TEMPER SLIDE 都是去年賣前 5 名的鞋款。</div><div class="go">→ 3 款拖鞋都列建議，價格好入手、好加購。</div></div>
+  <div class="pt"><div class="n">66%</div><div class="t">一年的鞋有 66% 賣在 6–11 月，正好是這張單的上市季。</div><div class="go">→ 尺寸 27、28 下最深；顏色先下白、黑、黑白，三種佔銷量近一半。</div></div>
  </div>
- <details class="more"><summary>看各系列完整數字</summary>
-  <p class="hint">長條是佔鞋類銷量；正價售出＝成交價不低於原價 9 折的比例；賣出率＝一年賣出 ÷（賣出＋目前庫存）。</p>
-  <div class="tbl" id="sertbl"></div>
- </details>
 </section>
 
 <section id="pick">
  <div class="kicker">04 WHAT TO ORDER</div>
  <h2>怎麼下：先下必下，再加建議，最後依店型挑可選</h2>
- <div class="legend"><span><i class="gb g1">★ 必下</i> 品牌主打，DESCENTE 品牌端指定的本季重點款</span><span><i class="gb g2">☆ 建議</i> 依直營與經銷專賣店過往銷售挑出的款</span><span><i class="gb g3">可選</i> 依店型和客群自己挑</span></div>
+ <div class="legend"><span><i class="gb g1">★ 必下</i> 品牌主打，DESCENTE 品牌指定的本季重點款</span><span><i class="gb g2">☆ 建議</i> 依專賣店過往銷售挑出的好賣款</span><span><i class="gb g3">可選</i> 依店型和客群挑</span></div>
  <div id="grades"></div>
  <h3 class="h3">依店型建議的組合</h3>
  <div class="stores">
@@ -220,11 +153,11 @@ details.more summary{cursor:pointer;font-weight:700;font-size:14px}
    <li>跑鞋：DELTAPRO RACER、SUPER V6、AXIS、RUN STEP V3、EZ-SUPER ZEROMOTION。</li>
    <li>生活鞋：CHRON RACER、FLOWEL、EDGE COURT。</li>
    <li>拖鞋挑 2–3 款。</li>
-   <li>TRAIL、聯名款有固定客群再下。</li>
+   <li>TRAIL、聯名款依店內客群加。</li>
   </ul></div>
   <div class="store"><h3>社區店、小坪數店</h3><div class="who">款少、要好賣、好解釋</div><ul>
    <li>RUN STEP V3、EZ-SUPER ZEROMOTION 這類好穿好脫的先下。</li>
-   <li>CHRON RACER 挑 2 色，CHRON TEMPO SLIP-ON 補低單價。</li>
+   <li>CHRON RACER 挑 2 色，CHRON TEMPO SLIP-ON 補好入手的價位。</li>
    <li>拖鞋 2 款。</li>
    <li>款少色精，白、黑先下，尺寸下在主力碼。</li>
   </ul></div>
@@ -234,71 +167,51 @@ details.more summary{cursor:pointer;font-weight:700;font-size:14px}
 <section id="check">
  <div class="kicker">05 CHECKLIST</div>
  <div class="check">
-  <h3>送單前檢查</h3>
+  <div><h3>送單前檢查</h3>
   <ul>
-   <li>★ 必下 5 款有沒有排進去？DELTAPRO RACER、SUPER V6 品牌端建議每間專賣店都要有。</li>
-   <li>☆ 建議款至少挑一半，拖鞋、RUN STEP V3、CHRON 系列優先。</li>
-   <li>Early Buy 已經下過的款（SUPER V6、CHRON RACER、RUN STEP V3、EZ-SUPER ZEROMOTION、拖鞋），這次是新顏色，下單頁會標示，不用重複下舊色。</li>
+   <li>★ 必下 5 款有沒有排進去？DELTAPRO RACER、SUPER V6 品牌建議每間專賣店都要有。</li>
+   <li>☆ 建議款優先：拖鞋、RUN STEP V3、CHRON 系列。</li>
+   <li>Early Buy 已經下過的款（SUPER V6、CHRON RACER、RUN STEP V3、EZ-SUPER ZEROMOTION、拖鞋），這次是新顏色，下單頁會標示。</li>
    <li>尺寸：主力 26.5–28，女款 23.5–25；下單頁每款都有過往尺寸佔比可以參考。</li>
    <li>顏色：每款先確定有白或黑，再加流行色。</li>
    <li>交單截止 2027/1/13（三）。</li>
-  </ul>
-  <div class="cta"><a class="btn" style="background:#f4f2ee;color:var(--ink);border-color:#f4f2ee" href="../">開始下單 ›</a></div>
+  </ul></div>
+  <a class="btn" style="background:#f4f2ee;color:var(--ink);border-color:#f4f2ee" href="../">開始下單 ›</a>
  </div>
 </section>
-
-<footer>
- <b>資料說明</b>
- <ol>
-  <li>銷售數字：EMERS WHL 系統，DESCENTE 鞋類 2025/12/1–2026/11/30，直營 9 店＋經銷專賣店 18 店 POS，只列佔比、正價比例與賣出率；庫存為各店目前庫存。</li>
-  <li>系列對應：舊款依品名系列（如 ENERZITE、CHRON RACER、EDGE COURT、ICING NAS）對到本季系列；對不到的再依貨號品類分。</li>
-  <li>必下：DESCENTE 品牌端對 AW27 鞋款的重點說明。建議：EMERS WHL 依直營與經銷專賣店過往銷售挑選。</li>
-  <li>市場數字以各來源原文為準。</li>
- </ol>
-</footer>
 </main>
 <script>
-const L=[{"name": "FTW RUNNING", "t": "跑鞋：競速 DELTA、日常 ENERZITE、好穿脫 EASY、越野 TRAIL。", "series": [{"name": "ELITE（DELTA）", "role": "高單形象", "styles": 3, "colors": 10, "pmin": 7980, "pmax": 9800, "pos": "競速跑鞋，給追求成績的跑者，跑鞋線形象款。", "sty": [{"no": "SS313RRN71", "zh": "DELTAPRO DOKUSO 競速跑鞋（暫定名）", "c": 3, "img": "../tree/img/s_c1363278fd21.jpg", "star": {"k": "brand", "t": "本季零售重點 Delta Pro 系列"}}, {"no": "SS313RRN72", "zh": "DELTAPRO ADVANCE V3 超級訓練競速鞋", "c": 3, "img": "../tree/img/s_79ec2d7579df.jpg", "star": {"k": "brand", "t": "本季零售重點 Delta Pro 系列"}}, {"no": "SS313RRN73", "zh": "DELTAPRO RACER 輕量競速跑鞋", "c": 4, "img": "../tree/img/s_7058b610aaad.jpg", "star": {"k": "brand", "t": "AW27 主力款，建議每間專賣店都要有"}}]}, {"name": "PERFORMER（ENERZITE）", "role": "主力", "styles": 2, "colors": 6, "pmin": 5980, "pmax": 6980, "pos": "把競速中底帶進日常跑鞋，跑鞋線主力。", "sty": [{"no": "SS313RRN76", "zh": "ENERZITE SUPER V6 緩震跑鞋", "c": 2, "img": "../tree/img/s_30e5de73a095.jpg", "star": {"k": "brand", "t": "AW27 主力款，建議每間專賣店都要有"}}, {"no": "SS313RRN77", "zh": "ENERZITE AXIS 穩定支撐跑鞋", "c": 4, "img": "../tree/img/s_b252f1d0347e.jpg", "star": null}]}, {"name": "EASY", "role": "入門走量", "styles": 4, "colors": 14, "pmin": 4780, "pmax": 5280, "pos": "好穿脫、緩震舒適的日常跑鞋，選擇多。", "sty": [{"no": "SS313RRN82", "zh": "EZ-SUPER ZEROMOTION 免手穿跑鞋", "c": 3, "img": "../tree/img/s_5d22a3893c16.jpg", "star": null}, {"no": "SS323RRN81", "zh": "EZ-SUPER ENDURO 入門機能跑鞋", "c": 2, "img": "../tree/img/s_f1cd91fd8b51.jpg", "star": null}, {"no": "SS313RRN81", "zh": "GLIDE MOTION SLIP-ON 懶人機能鞋", "c": 4, "img": "../tree/img/s_26c3101b88f2.jpg", "star": null}, {"no": "SS313RRN85", "zh": "RUN STEP V3 日常慢跑鞋", "c": 5, "img": "../tree/img/s_067775c9bb0a.jpg", "star": {"k": "sales", "t": "前代 RUN STEP 去年在店裡賣完，六成以上照原價賣出"}}]}, {"name": "TRAIL", "role": "專業機能", "styles": 4, "colors": 6, "pmin": 7280, "pmax": 9680, "pos": "越野跑鞋，從短距離到超馬。", "sty": [{"no": "SS313RRN91", "zh": "SOREVO V2 超馬越野競速鞋", "c": 2, "img": "../tree/img/s_1912a82d98e4.jpg", "star": null}, {"no": "SS313RRN92", "zh": "SOREVO V2 GTX 防水超馬越野鞋", "c": 1, "img": "../tree/img/s_28dc12bb3e68.jpg", "star": null}, {"no": "SS313RRN93", "zh": "ULTRARIDGE V2 BOA® 頂級越野跑鞋", "c": 1, "img": "../tree/img/s_4e0b65d9ab47.jpg", "star": null}, {"no": "SS313RRN94", "zh": "GEKSEN 輕量越野跑鞋（暫定名）", "c": 2, "img": "../tree/img/s_d9f27958767f.jpg", "star": null}]}]}, {"name": "FTW MOVEWEAR", "t": "生活鞋：CHRON 復刻、復古跑鞋、球場鞋、機能休閒鞋與聯名。", "series": [{"name": "CHRON", "role": "主力", "styles": 4, "colors": 16, "pmin": 3980, "pmax": 5280, "pos": "經典檔案復刻跑鞋，生活鞋主力，這季加寬楦與真皮版。", "sty": [{"no": "SS313LCR71", "zh": "CHRON RACER 復古跑鞋", "c": 4, "img": "../tree/img/s_1adc5d987bf2.jpg", "star": {"k": "brand", "t": "休閒鞋本季主打款"}}, {"no": "SS323LSN71", "zh": "CHRON TEMPO SLIP-ON 帆布懶人鞋", "c": 5, "img": "../tree/img/s_54f0badf4c62.jpg", "star": null}, {"no": "SS313LSN71", "zh": "CHRON WIDE 寬楦帆布鞋", "c": 4, "img": "../tree/img/s_78fb2d8e6151.jpg", "star": null}, {"no": "SS313LSN72", "zh": "CHRON WIDE LTR 寬楦皮革鞋", "c": 3, "img": "../tree/img/s_ba5126dea1fe.jpg", "star": null}]}, {"name": "CLASSIC RUNNING", "role": "主力", "styles": 10, "colors": 28, "pmin": 4980, "pmax": 6580, "pos": "復古跑鞋款色最多，生活鞋走量主力。", "sty": [{"no": "SS313LCR73", "zh": "URBANE TR SUEDE 麂皮越野風休閒鞋", "c": 4, "img": "../tree/img/s_7200eb91b413.jpg", "star": null}, {"no": "SS313LCR72", "zh": "URBANE TR 都會越野風休閒鞋", "c": 2, "img": "../tree/img/s_2fc29fc26bb2.jpg", "star": null}, {"no": "SS323LCR88", "zh": "MONOSTEP 都會免手穿休閒鞋", "c": 4, "img": "../tree/img/s_7fb945d5742e.jpg", "star": null}, {"no": "SS323LCR73", "zh": "DMARATHON V3 復古跑鞋", "c": 2, "img": "../tree/img/s_82c02772c214.jpg", "star": null}, {"no": "SS323LCR94", "zh": "DMARATHON V3 SPLT 麂皮復古跑鞋", "c": 3, "img": "../tree/img/s_2832444a47b5.jpg", "star": null}, {"no": "SS323LCR74", "zh": "DMARATHON V3 SHELL 防潑水復古跑鞋", "c": 3, "img": "../tree/img/s_31fcdc92f104.jpg", "star": null}, {"no": "SS323LCR75", "zh": "FLOWEL 厚底老爹鞋", "c": 3, "img": "../tree/img/s_d29861d73732.jpg", "star": null}, {"no": "SS323LCR76", "zh": "RETRO-RIDE 厚底緩震休閒鞋", "c": 3, "img": "../tree/img/s_f24be480917e.jpg", "star": null}, {"no": "SS323LCR93", "zh": "HYBRID CR MESH 網布緩震休閒鞋（暫定名）", "c": 2, "img": "../tree/img/s_515ab6aa5408.jpg", "star": null}, {"no": "SS313LCR94", "zh": "HYBRID CR LTR 皮革緩震休閒鞋（暫定名）", "c": 2, "img": "../tree/img/s_caba187f032f.jpg", "star": null}]}, {"name": "SNEAKERS", "role": "長銷基本", "styles": 5, "colors": 12, "pmin": 4280, "pmax": 4980, "pos": "日常球場鞋與寬楦免手穿款。", "sty": [{"no": "SS323LSN73", "zh": "EDGE COURT 復古球場鞋", "c": 3, "img": "../tree/img/s_45377e105622.jpg", "star": null}, {"no": "SS323LSN74", "zh": "EDGE COURT CLASSY 寬楦球場鞋", "c": 1, "img": "../tree/img/s_881bc2ded716.jpg", "star": null}, {"no": "SS323LSN75", "zh": "EDGE COURT VINTAGE 復古配色球場鞋", "c": 1, "img": "../tree/img/s_ff7fd4d28db8.jpg", "star": null}, {"no": "SS323LSN76", "zh": "D.WIDE ZEROMOTION 寬楦免手穿休閒鞋", "c": 3, "img": "../tree/img/s_eccaf60365f0.jpg", "star": null}, {"no": "SS323LSN77", "zh": "D.WIDE ZEROMOTION SLIP-ON 寬楦懶人鞋", "c": 4, "img": "../tree/img/s_5fbc37b8f0c2.jpg", "star": null}]}, {"name": "UTILITY", "role": "補充款", "styles": 7, "colors": 17, "pmin": 5280, "pmax": 7980, "pos": "免手穿、BOA 旋鈕的機能休閒鞋。", "sty": [{"no": "SS323LCR91", "zh": "CREPE 3.0 休閒健行鞋", "c": 5, "img": "../tree/img/s_1ea761b388a0.jpg", "star": null}, {"no": "SS323LCR78", "zh": "FUTECT V3 ZEROMOTION 免手穿機能鞋", "c": 2, "img": "../tree/img/s_c4ab8891e808.jpg", "star": null}, {"no": "SS323LCR79", "zh": "FUTECT V3 ZEROMOTION BOA® 機能鞋", "c": 3, "img": "../tree/img/s_57dfc4934412.jpg", "star": null}, {"no": "SS323LCR81", "zh": "FUTECT V3 ZEROMOTION BOA® GTX 防水機能鞋（暫定名）", "c": 1, "img": "../tree/img/s_6452bdd31b98.jpg", "star": null}, {"no": "SS323LCR82", "zh": "PRIME-TRACK 越野風休閒鞋", "c": 2, "img": "../tree/img/s_57514b539366.jpg", "star": null}, {"no": "SS323LCR83", "zh": "PRIME-TRACK BOA® 越野風休閒鞋", "c": 2, "img": "../tree/img/s_c7c536569168.jpg", "star": null}, {"no": "SS323LCR85", "zh": "TERRAIN-D BOA® 機能休閒鞋", "c": 2, "img": "../tree/img/s_f96eabd236b5.jpg", "star": null}]}, {"name": "SEASONAL", "role": "補充款", "styles": 8, "colors": 22, "pmin": 2580, "pmax": 8580, "pos": "瑪莉珍、拖鞋與冬季鋪棉靴，季節性商品。", "sty": [{"no": "SS322LND71", "zh": "DMARATHON MJ 瑪莉珍休閒鞋", "c": 2, "img": "../tree/img/s_3263efbba923.jpg", "star": null}, {"no": "SS323LSD71", "zh": "DUOREST SLIDE 緩震拖鞋", "c": 2, "img": "../tree/img/s_092f38b635ea.jpg", "star": {"k": "sales", "t": "同款延續，去年近八成照原價賣出"}}, {"no": "SS323LSD72", "zh": "ICINGNAS+ 基本款拖鞋", "c": 3, "img": "../tree/img/s_5058ce81f2bf.jpg", "star": {"k": "sales", "t": "前代 ICING NAS 是賣最多的拖鞋，近九成照原價賣出"}}, {"no": "SS323LSD73", "zh": "TEMPERPRO SLIDE 魔鬼氈緩震拖鞋", "c": 1, "img": "../../big/ff8ac6261d9d.jpg", "star": {"k": "sales", "t": "前代 TEMPER SLIDE 八成以上照原價賣出，店裡已賣完"}}, {"no": "SS423LBTO1", "zh": "ARCTIC SHIELD BOOTS 中筒鋪棉保暖靴", "c": 3, "img": "../tree/img/s_c03eaf1f8176.jpg", "star": null}, {"no": "SS423LCRO1", "zh": "ARCTIC SHIELD 鋪棉保暖休閒鞋", "c": 3, "img": "../tree/img/s_6a6136a5e35c.jpg", "star": null}, {"no": "SS423LSDO1", "zh": "AERO-PUFF MULE 鋪棉穆勒鞋", "c": 4, "img": "../tree/img/s_e576a5c9ff30.jpg", "star": null}, {"no": "SS423LBTO2", "zh": "AERO-PUFF BOOTS 鋪棉雪靴", "c": 4, "img": "../tree/img/s_2735e0530966.jpg", "star": null}]}, {"name": "COLLABO", "role": "聯名", "styles": 2, "colors": 8, "pmin": 8280, "pmax": 10800, "pos": "HATCHINGROOM 聯名限量鞋，話題款。", "sty": [{"no": "SS323HCR71", "zh": "HATCHINGROOM × DMARATHON V3 聯名鞋（暫定名）", "c": 4, "img": "../tree/img/s_a3e89755f71f.jpg", "star": null}, {"no": "SS313HRN71", "zh": "HATCHINGROOM × Z02 MUD 聯名越野鞋（暫定名）", "c": 4, "img": "../tree/img/s_91dfd0d7622b.jpg", "star": null}]}]}];
-const G={"total": {"fp": 36, "st": 42}, "series": {"PERFORMER": {"rk": 1, "share": 25.8, "fp": 32, "st": 55}, "SNEAKERS": {"rk": 2, "share": 18.0, "fp": 20, "st": 40}, "SEASONAL": {"rk": 3, "share": 14.7, "fp": 84, "st": 59}, "CHRON": {"rk": 4, "share": 14.1, "fp": 28, "st": 64}, "CLASSIC RUNNING": {"rk": 5, "share": 13.8, "fp": 23, "st": 25}, "跑鞋（其他）": {"rk": 6, "share": 4.5, "fp": 40, "st": 17}, "UTILITY": {"rk": 7, "share": 3.5, "fp": 12, "st": 45}, "EASY": {"rk": 8, "share": 3.1, "fp": 72, "st": 48}, "ELITE": {"rk": 9, "share": 1.6, "fp": 1, "st": 49}, "休閒鞋（其他）": {"rk": 10, "share": 0.7, "fp": 0, "st": 40}, "TRAIL": {"rk": 11, "share": 0.1, "fp": 33, "st": 18}}, "fams": [{"name": "CHRON RACER", "series": "CHRON", "share": 11.8, "fp": 31, "st": 63}, {"name": "", "series": "跑鞋（其他）", "share": 9.4, "fp": 42, "st": 13}, {"name": "ENERZITE RIDE V2", "series": "PERFORMER", "share": 8.5, "fp": 49, "st": 100}, {"name": "EDGE COURT", "series": "SNEAKERS", "share": 8.1, "fp": 15, "st": 82}, {"name": "ICING NAS", "series": "SEASONAL", "share": 5.9, "fp": 89, "st": 59}, {"name": "TEMPER SLIDE", "series": "SEASONAL", "share": 4.4, "fp": 82, "st": 100}, {"name": "ENERZITE SUPER V5", "series": "PERFORMER", "share": 4.3, "fp": 52, "st": 43}, {"name": "RITMO 70", "series": "CLASSIC RUNNING", "share": 2.7, "fp": 40, "st": 100}, {"name": "ENERZITE RIDE V3", "series": "PERFORMER", "share": 2.4, "fp": 74, "st": 20}, {"name": "EDGE COURT VINTAGE", "series": "SNEAKERS", "share": 2.3, "fp": 42, "st": 48}, {"name": "ENERZITE SUPER V4", "series": "PERFORMER", "share": 2.2, "fp": 0, "st": 57}, {"name": "ENERZITE RIDE KN", "series": "PERFORMER", "share": 2.2, "fp": 1, "st": 72}, {"name": "ENERZITE SUPER V2", "series": "PERFORMER", "share": 1.6, "fp": 1, "st": 60}, {"name": "URBAN MONSTER", "series": "CLASSIC RUNNING", "share": 1.6, "fp": 77, "st": 36}, {"name": "URBAN T450 ND V2", "series": "CLASSIC RUNNING", "share": 1.4, "fp": 0, "st": 46}, {"name": "CHRON TEMPO CLASSIC", "series": "CHRON", "share": 1.4, "fp": 9, "st": 67}, {"name": "ENERZITE SUPER", "series": "PERFORMER", "share": 1.3, "fp": 0, "st": 68}, {"name": "FUTECT V2", "series": "UTILITY", "share": 1.3, "fp": 0, "st": 86}, {"name": "DMARATHON V2", "series": "CLASSIC RUNNING", "share": 1.2, "fp": 2, "st": 39}, {"name": "URBAN COURT", "series": "CLASSIC RUNNING", "share": 1.2, "fp": 0, "st": 78}, {"name": "MOVESTEP V2", "series": "跑鞋（其他）", "share": 1.2, "fp": 62, "st": 25}, {"name": "ENERZITE RIDE", "series": "PERFORMER", "share": 1.1, "fp": 0, "st": 85}, {"name": "DRIBBLE V2", "series": "SNEAKERS", "share": 1.0, "fp": 0, "st": 84}, {"name": "RUN STEP", "series": "EASY", "share": 1.0, "fp": 64, "st": 100}, {"name": "DMARATHON", "series": "CLASSIC RUNNING", "share": 0.9, "fp": 11, "st": 71}, {"name": "EDGE COURT PRM", "series": "SNEAKERS", "share": 0.9, "fp": 0, "st": 80}], "month": [["2025-12", 4.8], ["2026-01", 5.5], ["2026-02", 7.6], ["2026-03", 4.3], ["2026-04", 5.6], ["2026-05", 6.6], ["2026-06", 9.8], ["2026-07", 9.4], ["2026-08", 10.5], ["2026-09", 11.6], ["2026-10", 13.8], ["2026-11", 10.6]], "size": [[23.0, 2.7], [23.5, 5.5], [24.0, 9.3], [24.5, 7.7], [25.0, 8.6], [25.5, 4.6], [26.0, 6.3], [26.5, 6.2], [27.0, 14.4], [27.5, 9.6], [28.0, 14.7], [28.5, 5.5], [29.0, 4.6]], "band": [["~2,999", 9], ["3,000–4,499", 22], ["4,500–5,999", 63], ["6,000–7,999", 6], ["8,000+", 0]], "color": [["WHT0", 19], ["BLK0", 17], ["", 13], ["BKWH", 9], ["BEG0", 4], ["GRY0", 4], ["CRM0", 3], ["GNWH", 2], ["BUOG", 2], ["PLGY", 2]]};
+const L=[{"name": "FTW RUNNING", "t": "跑鞋：競速 DELTA、日常 ENERZITE、好穿脫 EASY、越野 TRAIL。", "series": [{"name": "ELITE（DELTA）", "role": "高單形象", "styles": 3, "colors": 10, "pmin": 7980, "pmax": 9800, "pos": "競速跑鞋，給追求成績的跑者，跑鞋線形象款。", "sty": [{"no": "SS313RRN71", "zh": "DELTAPRO DOKUSO 競速跑鞋（暫定名）", "c": 3, "img": "../tree/img/s_c1363278fd21.jpg", "star": {"k": "brand", "t": "品牌本季重點 Delta Pro 系列"}}, {"no": "SS313RRN72", "zh": "DELTAPRO ADVANCE V3 超級訓練競速鞋", "c": 3, "img": "../tree/img/s_79ec2d7579df.jpg", "star": {"k": "brand", "t": "品牌本季重點 Delta Pro 系列"}}, {"no": "SS313RRN73", "zh": "DELTAPRO RACER 輕量競速跑鞋", "c": 4, "img": "../tree/img/s_7058b610aaad.jpg", "star": {"k": "brand", "t": "AW27 主力款，建議每間專賣店都要有"}}]}, {"name": "PERFORMER（ENERZITE）", "role": "主力", "styles": 2, "colors": 6, "pmin": 5980, "pmax": 6980, "pos": "把競速中底帶進日常跑鞋，跑鞋線主力。", "sty": [{"no": "SS313RRN76", "zh": "ENERZITE SUPER V6 緩震跑鞋", "c": 2, "img": "../tree/img/s_30e5de73a095.jpg", "star": {"k": "brand", "t": "AW27 主力款，建議每間專賣店都要有"}}, {"no": "SS313RRN77", "zh": "ENERZITE AXIS 穩定支撐跑鞋", "c": 4, "img": "../tree/img/s_b252f1d0347e.jpg", "star": null}]}, {"name": "EASY", "role": "入門走量", "styles": 4, "colors": 14, "pmin": 4780, "pmax": 5280, "pos": "好穿脫、緩震舒適的日常跑鞋，選擇多。", "sty": [{"no": "SS313RRN82", "zh": "EZ-SUPER ZEROMOTION 免手穿跑鞋", "c": 3, "img": "../tree/img/s_5d22a3893c16.jpg", "star": null}, {"no": "SS323RRN81", "zh": "EZ-SUPER ENDURO 入門機能跑鞋", "c": 2, "img": "../tree/img/s_f1cd91fd8b51.jpg", "star": null}, {"no": "SS313RRN81", "zh": "GLIDE MOTION SLIP-ON 懶人機能鞋", "c": 4, "img": "../tree/img/s_26c3101b88f2.jpg", "star": null}, {"no": "SS313RRN85", "zh": "RUN STEP V3 日常慢跑鞋", "c": 5, "img": "../tree/img/s_067775c9bb0a.jpg", "star": {"k": "sales", "t": "前代 RUN STEP 去年在店裡賣完"}}]}, {"name": "TRAIL", "role": "專業機能", "styles": 4, "colors": 6, "pmin": 7280, "pmax": 9680, "pos": "越野跑鞋，從短距離到超馬。", "sty": [{"no": "SS313RRN91", "zh": "SOREVO V2 超馬越野競速鞋", "c": 2, "img": "../tree/img/s_1912a82d98e4.jpg", "star": null}, {"no": "SS313RRN92", "zh": "SOREVO V2 GTX 防水超馬越野鞋", "c": 1, "img": "../tree/img/s_28dc12bb3e68.jpg", "star": null}, {"no": "SS313RRN93", "zh": "ULTRARIDGE V2 BOA® 頂級越野跑鞋", "c": 1, "img": "../tree/img/s_4e0b65d9ab47.jpg", "star": null}, {"no": "SS313RRN94", "zh": "GEKSEN 輕量越野跑鞋（暫定名）", "c": 2, "img": "../tree/img/s_d9f27958767f.jpg", "star": null}]}]}, {"name": "FTW MOVEWEAR", "t": "生活鞋：CHRON 復刻、復古跑鞋、球場鞋、機能休閒鞋與聯名。", "series": [{"name": "CHRON", "role": "主力", "styles": 4, "colors": 16, "pmin": 3980, "pmax": 5280, "pos": "經典檔案復刻跑鞋，生活鞋主力，這季加寬楦與真皮版。", "sty": [{"no": "SS313LCR71", "zh": "CHRON RACER 復古跑鞋", "c": 4, "img": "../tree/img/s_1adc5d987bf2.jpg", "star": {"k": "brand", "t": "休閒鞋本季主打款"}}, {"no": "SS323LSN71", "zh": "CHRON TEMPO SLIP-ON 帆布懶人鞋", "c": 5, "img": "../tree/img/s_54f0badf4c62.jpg", "star": null}, {"no": "SS313LSN71", "zh": "CHRON WIDE 寬楦帆布鞋", "c": 4, "img": "../tree/img/s_78fb2d8e6151.jpg", "star": null}, {"no": "SS313LSN72", "zh": "CHRON WIDE LTR 寬楦皮革鞋", "c": 3, "img": "../tree/img/s_ba5126dea1fe.jpg", "star": null}]}, {"name": "CLASSIC RUNNING", "role": "主力", "styles": 10, "colors": 28, "pmin": 4980, "pmax": 6580, "pos": "復古跑鞋款色最多，生活鞋走量主力。", "sty": [{"no": "SS313LCR73", "zh": "URBANE TR SUEDE 麂皮越野風休閒鞋", "c": 4, "img": "../tree/img/s_7200eb91b413.jpg", "star": null}, {"no": "SS313LCR72", "zh": "URBANE TR 都會越野風休閒鞋", "c": 2, "img": "../tree/img/s_2fc29fc26bb2.jpg", "star": null}, {"no": "SS323LCR88", "zh": "MONOSTEP 都會免手穿休閒鞋", "c": 4, "img": "../tree/img/s_7fb945d5742e.jpg", "star": null}, {"no": "SS323LCR73", "zh": "DMARATHON V3 復古跑鞋", "c": 2, "img": "../tree/img/s_82c02772c214.jpg", "star": null}, {"no": "SS323LCR94", "zh": "DMARATHON V3 SPLT 麂皮復古跑鞋", "c": 3, "img": "../tree/img/s_2832444a47b5.jpg", "star": null}, {"no": "SS323LCR74", "zh": "DMARATHON V3 SHELL 防潑水復古跑鞋", "c": 3, "img": "../tree/img/s_31fcdc92f104.jpg", "star": null}, {"no": "SS323LCR75", "zh": "FLOWEL 厚底老爹鞋", "c": 3, "img": "../tree/img/s_d29861d73732.jpg", "star": null}, {"no": "SS323LCR76", "zh": "RETRO-RIDE 厚底緩震休閒鞋", "c": 3, "img": "../tree/img/s_f24be480917e.jpg", "star": null}, {"no": "SS323LCR93", "zh": "HYBRID CR MESH 網布緩震休閒鞋（暫定名）", "c": 2, "img": "../tree/img/s_515ab6aa5408.jpg", "star": null}, {"no": "SS313LCR94", "zh": "HYBRID CR LTR 皮革緩震休閒鞋（暫定名）", "c": 2, "img": "../tree/img/s_caba187f032f.jpg", "star": null}]}, {"name": "SNEAKERS", "role": "長銷基本", "styles": 5, "colors": 12, "pmin": 4280, "pmax": 4980, "pos": "日常球場鞋與寬楦免手穿款。", "sty": [{"no": "SS323LSN73", "zh": "EDGE COURT 復古球場鞋", "c": 3, "img": "../tree/img/s_45377e105622.jpg", "star": null}, {"no": "SS323LSN74", "zh": "EDGE COURT CLASSY 寬楦球場鞋", "c": 1, "img": "../tree/img/s_881bc2ded716.jpg", "star": null}, {"no": "SS323LSN75", "zh": "EDGE COURT VINTAGE 復古配色球場鞋", "c": 1, "img": "../tree/img/s_ff7fd4d28db8.jpg", "star": null}, {"no": "SS323LSN76", "zh": "D.WIDE ZEROMOTION 寬楦免手穿休閒鞋", "c": 3, "img": "../tree/img/s_eccaf60365f0.jpg", "star": null}, {"no": "SS323LSN77", "zh": "D.WIDE ZEROMOTION SLIP-ON 寬楦懶人鞋", "c": 4, "img": "../tree/img/s_5fbc37b8f0c2.jpg", "star": null}]}, {"name": "UTILITY", "role": "補充款", "styles": 7, "colors": 17, "pmin": 5280, "pmax": 7980, "pos": "免手穿、BOA 旋鈕的機能休閒鞋。", "sty": [{"no": "SS323LCR91", "zh": "CREPE 3.0 休閒健行鞋", "c": 5, "img": "../tree/img/s_1ea761b388a0.jpg", "star": null}, {"no": "SS323LCR78", "zh": "FUTECT V3 ZEROMOTION 免手穿機能鞋", "c": 2, "img": "../tree/img/s_c4ab8891e808.jpg", "star": null}, {"no": "SS323LCR79", "zh": "FUTECT V3 ZEROMOTION BOA® 機能鞋", "c": 3, "img": "../tree/img/s_57dfc4934412.jpg", "star": null}, {"no": "SS323LCR81", "zh": "FUTECT V3 ZEROMOTION BOA® GTX 防水機能鞋（暫定名）", "c": 1, "img": "../tree/img/s_6452bdd31b98.jpg", "star": null}, {"no": "SS323LCR82", "zh": "PRIME-TRACK 越野風休閒鞋", "c": 2, "img": "../tree/img/s_57514b539366.jpg", "star": null}, {"no": "SS323LCR83", "zh": "PRIME-TRACK BOA® 越野風休閒鞋", "c": 2, "img": "../tree/img/s_c7c536569168.jpg", "star": null}, {"no": "SS323LCR85", "zh": "TERRAIN-D BOA® 機能休閒鞋", "c": 2, "img": "../tree/img/s_f96eabd236b5.jpg", "star": null}]}, {"name": "SEASONAL", "role": "補充款", "styles": 8, "colors": 22, "pmin": 2580, "pmax": 8580, "pos": "瑪莉珍、拖鞋與冬季鋪棉靴，季節性商品。", "sty": [{"no": "SS322LND71", "zh": "DMARATHON MJ 瑪莉珍休閒鞋", "c": 2, "img": "../tree/img/s_3263efbba923.jpg", "star": null}, {"no": "SS323LSD71", "zh": "DUOREST SLIDE 緩震拖鞋", "c": 2, "img": "../tree/img/s_092f38b635ea.jpg", "star": {"k": "sales", "t": "同款延續，拖鞋好入手、好加購"}}, {"no": "SS323LSD72", "zh": "ICINGNAS+ 基本款拖鞋", "c": 3, "img": "../tree/img/s_5058ce81f2bf.jpg", "star": {"k": "sales", "t": "前代 ICING NAS 是去年賣最多的拖鞋"}}, {"no": "SS323LSD73", "zh": "TEMPERPRO SLIDE 魔鬼氈緩震拖鞋", "c": 1, "img": "../../big/ff8ac6261d9d.jpg", "star": {"k": "sales", "t": "前代 TEMPER SLIDE 是去年賣第 5 名的鞋款，店裡已賣完"}}, {"no": "SS423LBTO1", "zh": "ARCTIC SHIELD BOOTS 中筒鋪棉保暖靴", "c": 3, "img": "../tree/img/s_c03eaf1f8176.jpg", "star": null}, {"no": "SS423LCRO1", "zh": "ARCTIC SHIELD 鋪棉保暖休閒鞋", "c": 3, "img": "../tree/img/s_6a6136a5e35c.jpg", "star": null}, {"no": "SS423LSDO1", "zh": "AERO-PUFF MULE 鋪棉穆勒鞋", "c": 4, "img": "../tree/img/s_e576a5c9ff30.jpg", "star": null}, {"no": "SS423LBTO2", "zh": "AERO-PUFF BOOTS 鋪棉雪靴", "c": 4, "img": "../tree/img/s_2735e0530966.jpg", "star": null}]}, {"name": "COLLABO", "role": "聯名", "styles": 2, "colors": 8, "pmin": 8280, "pmax": 10800, "pos": "HATCHINGROOM 聯名限量鞋，話題款。", "sty": [{"no": "SS323HCR71", "zh": "HATCHINGROOM × DMARATHON V3 聯名鞋（暫定名）", "c": 4, "img": "../tree/img/s_a3e89755f71f.jpg", "star": null}, {"no": "SS313HRN71", "zh": "HATCHINGROOM × Z02 MUD 聯名越野鞋（暫定名）", "c": 4, "img": "../tree/img/s_91dfd0d7622b.jpg", "star": null}]}]}];
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const nt=n=>Number(n).toLocaleString('en-US');
-const pc0=v=>v==null?'–':v+'%';
 const RC={'主力':'#a63a17','長銷基本':'#1d1d1b','入門走量':'#6b7f5a','補充款':'#8a877f','高單形象':'#3b5b7a','聯名':'#7a3b6a','專業機能':'#4f6f72'};
-// 分級：1＝★ 必下（品牌主打，config.js STARS k:'brand'）、2＝☆ 建議（銷售推薦）、其他＝可選。2026-12-20 建議款擴大，Marc 確認後再同步到收單站與樹狀圖星號
 const GR={
- SS313RRN73:[1,'品牌端指定 AW27 主力款，建議每間專賣店都要有。'],
- SS313RRN72:[1,'本季零售重點放在 Delta Pro，長距離訓練用，給認真練跑的客人。'],
- SS313RRN71:[1,'本季零售重點放在 Delta Pro。原廠建議少量下，做形象陳列。'],
- SS313RRN76:[1,'品牌端指定 AW27 主力款。ENERZITE 是我們鞋類第一大系列。Early Buy 下過，這次是新顏色。'],
- SS313LCR71:[1,'休閒鞋本季主打。去年賣最好的單一款，賣出率 63%。'],
+ SS313RRN73:[1,'品牌指定 AW27 主力款，建議每間專賣店都要有。'],
+ SS313RRN72:[1,'品牌本季重點 Delta Pro 系列，長距離訓練用，給認真練跑的客人。'],
+ SS313RRN71:[1,'品牌本季重點 Delta Pro 系列，全球專案款，做形象陳列最吸睛。'],
+ SS313RRN76:[1,'品牌指定 AW27 主力款。ENERZITE 是我們鞋類第一大系列，佔銷量約四分之一。Early Buy 下過，這次是新顏色。'],
+ SS313LCR71:[1,'品牌休閒鞋本季主打。去年賣最好的鞋，一款就佔鞋類銷量約 12%。'],
  SS313RRN77:[2,'這系列唯一的穩定支撐款，跟 SUPER V6 一起下，緩震、穩定兩種客人都顧到。'],
- SS313RRN85:[2,'前代 RUN STEP 去年在店裡賣完，六成以上照原價賣出。'],
- SS313RRN82:[2,'EASY 系列去年七成以上照原價賣出，是跑鞋裡最不用打折的；免手穿，通勤、久站的客人好推。'],
- SS323LSD73:[2,'前代 TEMPER SLIDE 八成以上照原價賣出，店裡已賣完。'],
- SS323LSD72:[2,'前代 ICING NAS 是賣最多的拖鞋，近九成照原價賣出。'],
- SS323LSD71:[2,'同款延續，去年近八成照原價賣出。'],
- SS323LSN71:[2,'前代 CHRON TEMPO CLASSIC 去年賣出近七成，但多為折扣賣出；本季 CHRON 單價最低、5 色，搭 CHRON RACER 陳列。'],
- SS323LCR75:[2,'厚底復古跑鞋是這系列去年最好賣的路線：RITMO 70 店裡賣完、URBAN MONSTER 近八成照原價賣出。'],
- SS323LSN73:[2,'同款延續，去年賣出率 82%，佔鞋類銷量約 8%；但多為折扣賣出，基本色為主、量放保守。'],
- SS323LCR78:[2,'同款延續，前代 FUTECT V2 去年賣出 86%；多為折扣賣出，這系列挑這 1 款就好。']
+ SS313RRN85:[2,'前代 RUN STEP 去年在店裡賣完。'],
+ SS313RRN82:[2,'好穿好脫的免手穿設計，通勤、久站的客人最好推。'],
+ SS323LSD73:[2,'前代 TEMPER SLIDE 是去年賣第 5 名的鞋款，店裡已賣完。'],
+ SS323LSD72:[2,'前代 ICING NAS 是去年賣最多的拖鞋。'],
+ SS323LSD71:[2,'同款延續，拖鞋好入手、好加購。'],
+ SS323LSN71:[2,'CHRON 系列最好入手的一款，5 色，搭 CHRON RACER 一起陳列。'],
+ SS323LCR75:[2,'厚底復古跑鞋是這系列去年最好賣的路線，前代 RITMO 70 店裡已賣完。'],
+ SS323LSN73:[2,'同款延續，去年賣第 3 名的鞋款，佔鞋類銷量約 8%。'],
+ SS323LCR78:[2,'同款延續，前代 FUTECT V2 店裡幾乎賣完。']
 };
-// 每個系列一句話：怎麼下
-const HOW={'ELITE（DELTA）':'3 款都是品牌主打，但單價高、去年多靠折扣賣出，專賣店每款 1–2 色做形象，其他店下 RACER 一款。','PERFORMER（ENERZITE）':'跑鞋主力，下最深。SUPER V6 必下，AXIS 補穩定型。','EASY':'好穿好脫、價格好入手，社區店和百貨櫃都好賣。','TRAIL':'去年越野鞋幾乎沒賣，有越野客群的店再下，GEKSEN 單價最低。','CHRON':'生活鞋主力，賣出率在大系列裡最高。先下 CHRON RACER，再用 TEMPO SLIP-ON 補低單價。','CLASSIC RUNNING':'款色最多，但去年多靠折扣賣出。挑厚底路線的 FLOWEL，其他依店型挑。','SNEAKERS':'去年佔銷量第二，但多數是折扣賣出。EDGE COURT 下基本色就好。','UTILITY':'去年多數折扣賣出，挑 FUTECT V3 ZEROMOTION 一款就好。','SEASONAL':'3 款拖鞋都建議；冬季鋪棉靴、瑪莉珍依客群加。','COLLABO':'HATCHINGROOM 聯名，單價高、話題款，有固定客群的店少量下。'};
-const SER2={'ELITE（DELTA）':'ELITE','PERFORMER（ENERZITE）':'PERFORMER'};
+const HOW={'ELITE（DELTA）':'3 款都是品牌主打的 Delta Pro 競速鞋。專賣店每款 1–2 色做形象牆，其他店先下 RACER。','PERFORMER（ENERZITE）':'跑鞋主力，下最深。SUPER V6 必下，AXIS 補穩定型。','EASY':'好穿好脫、價格好入手，社區店和百貨櫃都好賣。','TRAIL':'專業越野鞋，從短距離到超馬。有越野客群的店挑 1–2 款，GEKSEN 最好入手。','CHRON':'生活鞋主力。先下 CHRON RACER，再用 TEMPO SLIP-ON 補好入手的價位。','CLASSIC RUNNING':'款色最多的生活鞋系列。先下厚底路線的 FLOWEL，其他依店型挑。','SNEAKERS':'去年鞋類銷量第二大的系列。EDGE COURT 先下基本色。','UTILITY':'免手穿、BOA 旋鈕的機能休閒鞋，先下 FUTECT V3 ZEROMOTION。','SEASONAL':'3 款拖鞋都建議；冬季鋪棉靴、瑪莉珍依客群加。','COLLABO':'HATCHINGROOM 聯名話題款，有固定客群的店少量下。'};
 const gOf=no=>(GR[no]||[0])[0];
 const GB=g=>g===1?'<i class="gb g1">★ 必下</i>':g===2?'<i class="gb g2">☆ 建議</i>':'<i class="gb g3">可選</i>';
 document.getElementById('n1').textContent=Object.values(GR).filter(x=>x[0]===1).length;
 document.getElementById('n2').textContent=Object.values(GR).filter(x=>x[0]===2).length;
-// 02 精簡地圖
-document.getElementById('map2').innerHTML=L.map(l=>`<div class="ml"><div class="mlh"><b>${esc(l.name)}</b><span>${esc(l.t)}</span></div><div class="mss">${l.series.map(s=>{const c1=s.sty.filter(x=>gOf(x.no)===1).length,c2=s.sty.filter(x=>gOf(x.no)===2).length;return `<a class="ms" href="#g-${esc(s.name)}"><div class="msn">${esc(s.name)}</div><span class="role" style="background:${RC[s.role]||'#8a877f'}">${esc(s.role)}</span><div class="msm">${s.styles} 款・NT$${nt(s.pmin)}${s.pmax!==s.pmin?'–'+nt(s.pmax):''}</div><div class="msg">${c1?`<i class="gb g1">★ ${c1}</i>`:''}${c2?`<i class="gb g2">☆ ${c2}</i>`:''}${!c1&&!c2?'<i class="gb g3">可選</i>':''}</div></a>`;}).join('')}</div></div>`).join('');
-// 03 系列數字（收在展開裡）
-const SR=Object.entries(G.series).sort((a,b)=>a[1].rk-b[1].rk);const mxq=Math.max(...SR.map(x=>x[1].share));
-document.getElementById('sertbl').innerHTML=`<div class="tr th"><span>系列</span><span>佔銷量</span><span>正價售出</span><span>賣出率</span></div>`+SR.map(([k,v])=>`<div class="tr"><span class="k">${esc(k)}<small>第 ${v.rk} 名</small></span><span class="bw"><i style="width:${v.share/mxq*100}%;${k.includes('其他')?'background:#c9c3b8':''}"></i><b>${v.share}%</b></span><span class="nm">${pc0(v.fp)}</span><span class="nm">${pc0(v.st)}</span></div>`).join('');
-// 04 分級：依系列，必下 → 建議 → 可選
-document.getElementById('grades').innerHTML=L.map(l=>`<div class="line"><div class="lh"><b>${esc(l.name)}</b><span>${esc(l.t)}</span></div>${l.series.map(s=>{const st=[...s.sty].sort((a,b)=>((gOf(a.no)||9)-(gOf(b.no)||9)));const top=st.filter(x=>gOf(x.no)),rest=st.filter(x=>!gOf(x.no));
- return `<div class="gs" id="g-${esc(s.name)}"><div class="gsh"><span class="sn">${esc(s.name)}</span><span class="role" style="background:${RC[s.role]||'#8a877f'}">${esc(s.role)}</span><span class="how">${esc(HOW[s.name]||'')}</span></div>
- ${top.map(x=>`<div class="gi g${gOf(x.no)}">${x.img?`<img src="${x.img}" alt="" loading="lazy">`:'<div></div>'}<div><div>${GB(gOf(x.no))} <b>${esc(x.zh)}</b> <span class="sm">${x.c} 色・${esc(x.no)}</span></div><div class="why">${esc(GR[x.no][1])}</div></div></div>`).join('')}
- ${rest.length?`<div class="opt">${GB(0)} ${rest.map(x=>`<span class="oi">${x.img?`<img src="${x.img}" alt="" loading="lazy">`:''}${esc(x.zh)}<em>${x.c} 色</em></span>`).join('')}</div>`:''}</div>`;}).join('')}</div>`).join('');
+const price=s=>'NT$'+nt(s.pmin)+(s.pmax!==s.pmin?'–'+nt(s.pmax):'');
+document.getElementById('map2').innerHTML=L.map(l=>`<div class="ml"><div class="mlh"><b>${esc(l.name)}</b><span>${esc(l.t)}</span></div><div class="mss">${l.series.map(s=>{const c1=s.sty.filter(x=>gOf(x.no)===1).length,c2=s.sty.filter(x=>gOf(x.no)===2).length;return `<a class="ms" href="#g-${esc(s.name)}"><div class="msn">${esc(s.name)}</div><span class="role" style="background:${RC[s.role]||'#8a877f'}">${esc(s.role)}</span><div class="msm">${s.styles} 款・${price(s)}</div><div class="msg">${c1?`<i class="gb g1">★ ${c1}</i>`:''}${c2?`<i class="gb g2">☆ ${c2}</i>`:''}${!c1&&!c2?'<i class="gb g3">可選</i>':''}</div></a>`;}).join('')}</div></div>`).join('');
+document.getElementById('grades').innerHTML=L.map(l=>`<div class="lineh"><b>${esc(l.name)}</b><span>${esc(l.t)}</span></div>${l.series.map(s=>{const st=[...s.sty].sort((a,b)=>((gOf(a.no)||9)-(gOf(b.no)||9)));
+ return `<div class="gs" id="g-${esc(s.name)}"><div class="gsi"><span class="sn">${esc(s.name)}</span><span class="role" style="background:${RC[s.role]||'#8a877f'}">${esc(s.role)}</span><div class="cnt">${s.styles} 款・${s.colors} 色・${price(s)}</div><div class="how">${esc(HOW[s.name]||'')}</div></div>
+ <div class="strip">${st.map(x=>{const g=gOf(x.no);return `<div class="pc g${g}">${GB(g)}${x.img?`<img src="${x.img}" alt="" loading="lazy">`:''}<h4>${esc(x.zh)}</h4><div class="c">${x.c} 色・${esc(x.no)}</div>${g?`<div class="why">${esc(GR[x.no][1])}</div>`:''}</div>`;}).join('')}</div></div>`;}).join('')}`).join('');
 </script>
 </body>
 </html>

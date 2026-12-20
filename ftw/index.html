@@ -1199,8 +1199,8 @@ function kpiA(it){
   const tabs=REF_REG.map(([k,l])=>`<button type="button" data-refreg="${k}" aria-pressed="${k===refReg}">${l}</button>`).join('');
   const stK=v=>v==null?k('此款銷售率','–','','對照舊款 賣出 ÷（賣出＋目前庫存）'):`<div class="k stk ${v>=60?'hi':v>=40?'mid':'lo'}" title="對照舊款 賣出 ÷（賣出＋目前庫存）"><small>此款銷售率</small><b>${v}<i>%</i></b><span class="stbar"><em style="width:${Math.min(100,v)}%"></em></span></div>`;
   const k=(l,v,u,t)=>`<div class="k"${t?` title="${t}"`:''}><small>${l}</small><b>${v}<i>${u}</i></b></div>`;
-  /* 2026-12-20 鞋類站 ftw/ref.js 只有名次 rk（不含件數、店數），1st／2nd 照舊 */
-  const nums=d?(d.rk!=null?stK(d.st)+k('店均月銷名次','第 '+d.rk,' 名',`本次 ${d.n} 款裡，對照舊款平均一家店一個月賣得多寡的名次`):stK(d.st)+k('店均月銷',d.m,'件','平均一家店一個月賣幾件')+k('參考店數',d.k,'家','')):`<div class="k none">${esc(refRegName())}舊款銷量太少，沒有數字</div>`;
+  /* 2026-12-20 鞋類站 ftw/ref.js 只有名次 rk（前 10 名才有值，其他 null；不含件數、店數、銷售率），1st／2nd 照舊 */
+  const nums=d?('rk' in d?(d.st!=null?stK(d.st):'')+(d.rk?k('店均月銷名次','第 '+d.rk,' 名',`本次 ${d.n} 款裡，對照舊款平均一家店一個月賣得多寡的名次`):''):stK(d.st)+k('店均月銷',d.m,'件','平均一家店一個月賣幾件')+k('參考店數',d.k,'家','')):`<div class="k none">${esc(refRegName())}舊款銷量太少，沒有數字</div>`;
   return `<div class="kpiA">${nums}<div class="src">過往參考・${REF_T[r.t]||esc(r.t)}${src?`<br><b>${esc(src[0])} ${esc(src[1])}</b> <small>（${esc(src[2])}）</small>${r.r.length>1?` <small>等 ${r.r.length} 款</small>`:''}`:''}</div><div class="rgA" role="group" aria-label="區域">${tabs}</div></div>`;
 }
 function colorBarA(it){ const p=refColor(it); if(p==null){ const d=refD(it); return d&&d.c?'<span class="newA" title="對照的舊款沒有這個顏色">此系列新色</span>':''; }
@@ -1320,12 +1320,12 @@ function seriesIntro(){
 }
 function fitOf(it){ const m=String(it.fab||'').match(/版型[：:]\s*([^\n]+)/); return m?m[1].trim():''; }
 function refOf(it){ return REF.s[it.pre||it.style]; }
-function refScore(it){ const r=refOf(it); return r&&r.t!=='none'&&r.R.a?(r.R.a.rk!=null?1000-r.R.a.rk+(r.hot?100000:0):r.R.a.m+(r.hot?100:0)):-1; }
+function refScore(it){ const r=refOf(it); return r&&r.t!=='none'&&r.R.a?('rk' in r.R.a?(r.R.a.rk?1000-r.R.a.rk:0)+(r.hot?100000:0):r.R.a.m+(r.hot?100:0)):-1; }
 function refBadge(it){ const r=refOf(it); if(!r) return ''; if(r.hot) return '<span class="tag hot">去年熱賣</span>'; if(r.t==='none') return '<span class="tag nref">新款無對照</span>'; return ''; }
 function refBtnHTML(it){
   const r=refOf(it); if(!r||r.t==='none') return '';
   const open=refOpen.has(it.style), A=r.R.a;
-  const sum=A?(A.rk!=null?`綜合 店均月銷第 ${A.rk} 名（共 ${A.n} 款）`:`綜合 店均月銷 ${A.m} 件`):'舊款銷量太少';
+  const sum=A?('rk' in A?(A.rk?`綜合 店均月銷第 ${A.rk} 名`:'尺寸、顏色參考'):`綜合 店均月銷 ${A.m} 件`):'舊款銷量太少';
   return `<button type="button" class="more ref-btn${open?' on':''}" data-ref aria-expanded="${open}">${open?'收合過往參考':'看過往參考'}</button><span class="ref-sum"><span class="ref-tier t-${esc(r.t)}">${REF_T[r.t]||esc(r.t)}</span>${sum}</span>`;
 }
 function refHTML(it){
@@ -1335,7 +1335,7 @@ function refHTML(it){
   const refs=r.r.map(x=>`<li><span>${esc(x[0])}</span>${esc(x[1])} <small>${esc(x[2])}</small></li>`).join('');
   let main='<p class="ref-empty ref-none">這個區域的舊款銷售太少，沒有參考數字。</p>';
   if(d){
-    const m=(d.rk!=null?[['店均月銷名次','第 '+d.rk+' 名','']]:[['店均月銷',d.m+' 件',''],['參考店數',d.k+' 家','']]).map(([l,v,t])=>`<div${t?` title="${t}"`:''}><small>${l}</small><b>${v}</b></div>`).join('');
+    const m=('rk' in d?(d.rk?[['店均月銷名次','第 '+d.rk+' 名','']]:[]):[['店均月銷',d.m+' 件',''],['參考店數',d.k+' 家','']]).map(([l,v,t])=>`<div${t?` title="${t}"`:''}><small>${l}</small><b>${v}</b></div>`).join('');
     let sz='';
     if(d.sz){ const keys=fullSizes(it).filter(z=>d.sz[z]!=null).concat(Object.keys(d.sz).filter(z=>!fullSizes(it).includes(z))); const mx=Math.max(...keys.map(z=>d.sz[z]),1); const many=keys.length>10;
       sz=`<div><h5>尺寸分布${many?'<small>（滑鼠移到長條看比例）</small>':''}</h5><div class="ref-sz">${keys.map((z,i)=>`<div title="${esc(z)}：${d.sz[z]}%"><span>${many?'':d.sz[z]+'%'}</span><i style="height:${Math.max(2,Math.round(d.sz[z]/mx*46))}px"></i><span>${many&&i%2?'&nbsp;':esc(z)}</span></div>`).join('')}</div></div>`; }
