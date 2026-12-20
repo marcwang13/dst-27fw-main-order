@@ -1134,7 +1134,7 @@ function itemHTML(it){
   const q=curQ()[it.id]||{}; const tq=itemQty(it.id);
   const open=S.open.has(it.id);
   const sh=shareFor(it);
-  const sizes = fullSizes(it).map(sz=>{ if(!it.sizes.includes(sz)) return `<label class="sz na"><span>${SZL(sz,it)}</span><input disabled tabindex="-1" aria-label="${esc(sz)} 無此尺寸"></label>`; const v=q[sz]||''; const p=sh?sh.m[sz]:null; const pct=pctHTML(sh,sz); return `<label class="sz"><span>${SZL(sz,it)}</span><input class="${v?'on':''}" type="number" min="0" step="1" inputmode="numeric" id="q-${esc(it.id)}-${esc(sz)}" data-sz="${esc(sz)}" value="${v}" aria-label="${esc(it.en+' '+it.color+' '+sz)} 數量">${pct}</label>`; }).join('').replace((it.run==='U'?/(<label class="sz[^"]*"><span>M<small)/:/(?!)/),'<span class="szbr"></span>$1');
+  const sizes = szJoin(it,fullSizes(it).map(sz=>{ if(!it.sizes.includes(sz)) return `<label class="sz na"><span>${SZL(sz,it)}</span><input disabled tabindex="-1" aria-label="${esc(sz)} 無此尺寸"></label>`; const v=q[sz]||''; const p=sh?sh.m[sz]:null; const pct=pctHTML(sh,sz); return `<label class="sz"><span>${SZL(sz,it)}</span><input class="${v?'on':''}" type="number" min="0" step="1" inputmode="numeric" id="q-${esc(it.id)}-${esc(sz)}" data-sz="${esc(sz)}" value="${v}" aria-label="${esc(it.en+' '+it.color+' '+sz)} 數量">${pct}</label>`; }));
   const sizesBlock = (S.chain ? matrixHTML(it,sh) : `<div class="sizes">${sizes}</div>`)+szCap(sh);
   return `<article class="item ${tq?'has':''}" data-id="${esc(it.id)}" data-unit="${esc(it.style)}">
     <div class="pic">${picHTML(it)}</div>
@@ -1157,7 +1157,7 @@ function itemHTML(it){
 }
 function rowHTML(it){
   const tq=itemQty(it.id), sh=shareFor(it);
-  const sizes=fullSizes(it).map(sz=>{ if(!it.sizes.includes(sz)) return `<label class="sz na"><span>${SZL(sz,it)}</span><input disabled tabindex="-1" aria-label="${esc(sz)} 無此尺寸"></label>`; const v=(curQ()[it.id]||{})[sz]||''; const p=sh?sh.m[sz]:null; const pct=pctHTML(sh,sz); return `<label class="sz"><span>${SZL(sz,it)}</span><input class="${v?'on':''}" type="number" min="0" step="1" inputmode="numeric" id="q-${esc(it.id)}-${esc(sz)}" data-sz="${esc(sz)}" value="${v}" aria-label="${esc(it.en+' '+it.color+' '+sz)} 數量">${pct}</label>`; }).join('').replace((it.run==='U'?/(<label class="sz[^"]*"><span>M<small)/:/(?!)/),'<span class="szbr"></span>$1');
+  const sizes=szJoin(it,fullSizes(it).map(sz=>{ if(!it.sizes.includes(sz)) return `<label class="sz na"><span>${SZL(sz,it)}</span><input disabled tabindex="-1" aria-label="${esc(sz)} 無此尺寸"></label>`; const v=(curQ()[it.id]||{})[sz]||''; const p=sh?sh.m[sz]:null; const pct=pctHTML(sh,sz); return `<label class="sz"><span>${SZL(sz,it)}</span><input class="${v?'on':''}" type="number" min="0" step="1" inputmode="numeric" id="q-${esc(it.id)}-${esc(sz)}" data-sz="${esc(sz)}" value="${v}" aria-label="${esc(it.en+' '+it.color+' '+sz)} 數量">${pct}</label>`; }));
   const sizesBlock=(S.chain?matrixHTML(it,sh):`<div class="sizes">${sizes}</div><div class="sizes rowmix" data-rmix>${rowMixHTML(it)}</div>`)+szCap(sh);
   return `<article class="item row ${tq?'has':''}" data-id="${esc(it.id)}">
     <div class="pic">${picHTML(it)}</div>
@@ -1197,8 +1197,8 @@ function rowMixHTML(it){
   if(S.chain) return '';
   const q=S.qty[it.id]||{}; let t=0; for(const z in q) t+=q[z]||0;
   if(!t) return '';
-  const fs=fullSizes(it), br=it.run==='U'?fs.indexOf('M'):-1;
-  return '<span class="rmlab">即時下單尺寸佔比</span>'+fs.map((z,k)=>(k===br?'<span class="szbr"></span>':'')+`<label class="sz${q[z]?' on':''}"><b>${q[z]?Math.round(q[z]*100/t)+'%':''}</b></label>`).join('');
+  const fs=fullSizes(it), br=szBrk(it);
+  return '<span class="rmlab">即時下單尺寸佔比</span>'+fs.map((z,k)=>(br.includes(k)?'<span class="szbr"></span>':'')+`<label class="sz${q[z]?' on':''}"><b>${q[z]?Math.round(q[z]*100/t)+'%':''}</b></label>`).join('');
 }
 function mixHTML(it){
   if(S.chain) return '';
@@ -1206,15 +1206,15 @@ function mixHTML(it){
   its.forEach(x=>{ const q=S.qty[x.id]||{}; for(const z in q){ m[z]=(m[z]||0)+(q[z]||0); t+=q[z]||0; } });
   if(!t) return '';
   const pc=z=>m[z]?Math.round(m[z]*100/t):0;
-  const run=it.run==='U'?(()=>{ const fs=fullSizes(it); const i=fs.indexOf('M'); return i; })():-1;
-  let html=fullSizes(it).map((z,k)=>(k===run?'<span class="szbr"></span>':'')+`<label class="sz${m[z]?' on':''}"><b>${m[z]?pc(z)+'%':'–'}</b><small>${m[z]?m[z]+'件':''}</small></label>`).join('');
+  const run=szBrk(it);
+  let html=fullSizes(it).map((z,k)=>(run.includes(k)?'<span class="szbr"></span>':'')+`<label class="sz${m[z]?' on':''}"><b>${m[z]?pc(z)+'%':'–'}</b><small>${m[z]?m[z]+'件':''}</small></label>`).join('');
   const txt=fullSizes(it).filter(z=>m[z]).map(z=>`${SZL(z,it).replace(/<[^>]+>.*$/,'')} ${pc(z)}%`).join('・');
   return `<div class="l1"></div><div class="l2"><b>即時下單尺寸佔比</b><br><small>本款各色合計 ${t} 件</small></div><div class="order"><div class="sizes">${html}</div><div class="mixtxt">${esc(txt)}</div></div>`;
 }
 function szHeadA(it){
   if(S.chain) return '';
   const sh=shareFor(it);
-  const cells=fullSizes(it).map(sz=>`<label class="sz${it.sizes.includes(sz)?'':' na'}"><span>${SZL(sz,it)}</span>${pctHTML(sh,sz)}</label>`).join('').replace((it.run==='U'?/(<label class="sz[^"]*"><span>M<small)/:/(?!)/),'<span class="szbr"></span>$1');
+  const cells=szJoin(it,fullSizes(it).map(sz=>`<label class="sz${it.sizes.includes(sz)?'':' na'}"><span>${SZL(sz,it)}</span>${pctHTML(sh,sz)}</label>`));
   return `<div class="szhA"><div class="l1">款式圖</div><div class="l2">顏色<br><small>此色銷售佔比</small></div><div class="order"><div class="sizes">${cells}</div>${sh?`<div class="szcap">▲ 尺寸銷售佔比（${esc(sh.ref?sh.k:'上季 '+sh.k)}）</div>`:''}<div class="szleg"><i></i>斜線格＝原廠沒開的尺寸，不能下單</div></div></div>`;
 }
 function groupHTML(its){
@@ -1275,9 +1275,11 @@ const SERIES_IMG={
  'WOMENS SNOW|NEW CONTOUR':[55],
  'PREMIUM TECH ESSENTIAL|D-TECH':[34,43,44],'PREMIUM TECH ESSENTIAL|D-ESSENTIAL':[35,36,37],'PREMIUM TECH ESSENTIAL|TOUGH':[39],
  'WOMENS|GYM FIT':[48],'WOMENS|ALL DAY FIT':[49,50],'WOMENS|RUN FIT':[51],
+ 'FTW RUNNING|ELITE':[59],'FTW RUNNING|PERFORMER':[60,78],'FTW RUNNING|EASY':[61],'FTW RUNNING|TRAIL':[62,78],
+ 'FTW MOVEWEAR|CHRON':[64],'FTW MOVEWEAR|UTILITY':[65,66,78],'FTW MOVEWEAR|CLASSIC RUNNING':[67,68,69,70],'FTW MOVEWEAR|SNEAKERS':[71,72],'FTW MOVEWEAR|SEASONAL':[73,74,75,76],'FTW MOVEWEAR|COLLABO':[77],
  'ACC 配件|PREMIUM TECH ESSENTIAL':[40,41,42,45],'ACC 配件|WOMENS':[52],'ACC 配件|RUNNING':[20],'ACC 配件|TRAINING':[14],'ACC 配件|INSPIRED (WELSH)':[24],'ACC 配件|SNOW (SWISS SKI)':[31],"ACC 配件|W's SNOW":[56],'ACC 配件|SNOW (PERTEX)':[30]
 };
-const SXV='20261119a';
+const SXV='20261220a';
 const sxName=n=>'series/'+n+'.jpg?v='+SXV;
 function seriesIntro(){
   if(S.only) return '';
@@ -1300,7 +1302,7 @@ function seriesIntro(){
   if(!si && ents.length===1){ const e=ents[0]; si={t:e.body,k:e.key}; extra=e.imgs.map((n,i)=>tb(n,S.sheet+'・'+e.k+' 款式總覽',e.k+' 款式總覽')); cards=[]; }
   const media=(hero?[tb(hero,S.sheet+' 系列形象圖',S.sheet+' 系列形象圖')]:[]).concat(extra);
   const mediaH=media.length?`<div class="sthm top">${media.join('')}</div>`:'';
-  const head=`<h2>${esc(S.sheet)}<span>系列介紹（原廠 27Q3Q4 Convention Sheet）</span></h2>${si?`<p>${esc(si.t)}</p>${keyH(si.k)}`:''}${mediaH}`;
+  const head=`<h2>${esc(S.sheet)}<span>系列介紹（原廠 27Q3Q4 ${/^FTW /.test(S.sheet)?'商品 Visual Plan':'Convention Sheet'}）</span></h2>${si?`<p>${esc(si.t)}</p>${keyH(si.k)}`:''}${mediaH}`;
   const grid=cards.length?`<div class="sthemes">${cards.map(e=>`<div class="sth"><h3>${esc(e.k)}<span>${e.n} 款色</span></h3><p>${esc(e.body)}</p>${keyH(e.key)}${thumbs(e)}</div>`).join('')}</div>`:'';
   return `<section class="sintro">${head}${grid}</section>`;
 }
@@ -1883,9 +1885,12 @@ const SZ_NUM={W:{top:{'W-XS':80,'W-S':85,'W-M':90,'W-L':95,'W-XL':100,'W-2XL':10
   M:{top:{S:90,M:95,L:100,XL:105,'2XL':110,'3XL':115,'4XL':120},bottom:{S:80,M:85,L:90,XL:95,'2XL':100,'3XL':105,'4XL':110}},
   U:{top:{'W-XS':80,'W-S':85,'W-M':90,'W-L':92,M:95,L:100,XL:105,'2XL':110,'3XL':115,'4XL':120},bottom:{'W-XS':65,'W-S':70,'W-M':75,'W-L':80,M:85,L:90,XL:95,'2XL':100,'3XL':105,'4XL':110}}};
 const SIZE_COLS={};
+// 第二行（以後）從哪個尺寸開始：服裝 U 版型在 M 換行；鞋類超過 7 個尺寸時平均分行（每行最多 7 格，手機也排得下）
+function szBrk(it){ const fs=fullSizes(it); if(it.run==='U'){ const i=fs.indexOf('M'); return i>0?[i]:[]; } if((it.run==='SH'||it.run==='SW')&&fs.length>7){ const rows=Math.ceil(fs.length/7), per=Math.ceil(fs.length/rows), b=[]; for(let k=per;k<fs.length;k+=per) b.push(k); return b; } return []; }
+function szJoin(it,arr){ const b=szBrk(it); return arr.map((h,k)=>(b.includes(k)?'<span class="szbr"></span>':'')+h).join(''); }
 function SZL(z,it){ const t=(SZ_NUM[it&&it.run]||{})[(it&&it.part)||'top']||{}; const n=t[z]; return esc(z)+(n!=null?`<small class="szn">${n}</small>`:''); }
 const _FS={};
-function fullSizes(it){ const k=(it.grp||it.style)+'|'+it.run; if(_FS[k]) return _FS[k]; const all=RUNS[it.run]||SZ_ORDER; const u=new Set(all); ITEMS.filter(x=>(x.grp||x.style)===(it.grp||it.style)&&x.run===it.run).forEach(x=>x.sizes.forEach(z=>u.add(z))); return _FS[k]=SZ_ORDER.filter(z=>u.has(z)).concat([...u].filter(z=>!SZ_ORDER.includes(z))); }
+function fullSizes(it){ const k=(it.grp||it.style)+'|'+it.run; if(_FS[k]) return _FS[k]; const all=(it.run==='SH'||it.run==='SW')?[]:(RUNS[it.run]||SZ_ORDER); const u=new Set(all); ITEMS.filter(x=>(x.grp||x.style)===(it.grp||it.style)&&x.run===it.run).forEach(x=>x.sizes.forEach(z=>u.add(z))); return _FS[k]=SZ_ORDER.filter(z=>u.has(z)).concat([...u].filter(z=>!SZ_ORDER.includes(z))); }
 function sheetSizes(sh){ const u=new Set(); ITEMS.filter(i=>i.sheet===sh).forEach(i=>{ (RUNS[i.run]||i.sizes).forEach(z=>u.add(z)); i.sizes.forEach(z=>u.add(z)); }); if(u.size) return SZ_ORDER.filter(z=>u.has(z)).concat([...u].filter(z=>!SZ_ORDER.includes(z))); const used=new Set(); ITEMS.filter(i=>i.sheet===sh).forEach(i=>i.sizes.forEach(z=>used.add(z))); const base=(SIZE_COLS[sh]||[]).filter(z=>used.has(z)); used.forEach(z=>{ if(!base.includes(z)) base.push(z); }); return base; }
 let ejP=null;
 function loadExcelJS(){ if(window.ExcelJS) return Promise.resolve(window.ExcelJS); if(!ejP) ejP=new Promise((res,rej)=>{ const s=document.createElement('script'); s.src='https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js'; s.onload=()=>res(window.ExcelJS); s.onerror=()=>{ ejP=null; rej(new Error('Excel 元件載入失敗，請檢查網路後再試一次。')); }; document.head.appendChild(s); }); return ejP; }
