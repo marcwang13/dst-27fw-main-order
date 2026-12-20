@@ -76,6 +76,14 @@ h2{margin:8px 0 6px;font-size:24px;line-height:1.3}
 .bars .t i{display:block;height:100%;background:var(--brown);border-radius:6px}
 .bars .v{font:700 14px Arial,sans-serif;text-align:right}
 .bars .note{grid-column:2/4;font-size:12.5px;color:var(--ink2);margin-top:-2px}
+ .tbl .tr{display:grid;grid-template-columns:150px 1fr 74px 64px;gap:10px;align-items:center;padding:7px 0;border-top:1px solid #f0ece4}
+.tbl .tr.f{grid-template-columns:170px 76px 74px 64px 1fr}
+.tbl .th{font-size:12px;color:var(--ink3);border-top:0;padding-top:0}
+.tbl .k{font-weight:700;font-size:13.5px}.tbl .k small{display:block;font-weight:400;color:var(--ink3);font-size:12px}
+.tbl .bw{display:flex;align-items:center;gap:8px}.tbl .bw i{display:block;height:11px;background:var(--brown);border-radius:6px;min-width:3px}.tbl .bw b{font:700 13px Arial,sans-serif}
+.tbl .nm{font:700 13.5px Arial,sans-serif;text-align:right}
+.tbl .nx{font-size:13px;font-weight:600}
+.tbl .nt{grid-column:1/-1;font-size:12.5px;color:var(--ink2);margin-top:-4px}
 .cols{display:flex;align-items:flex-end;gap:6px;height:150px;padding-top:10px}
 .cols .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:11px;color:var(--ink3)}
 .cols .c i{display:block;width:100%;max-width:34px;background:#cdbfa9;border-radius:4px 4px 0 0}
@@ -107,6 +115,8 @@ footer ol{padding-left:1.3em}
  .grid,.two,.pcs,.stores{grid-template-columns:1fr}
  .stats{grid-template-columns:repeat(2,1fr)}
  .bars .r{grid-template-columns:118px 1fr 46px}
+ .tbl .tr{grid-template-columns:96px 1fr 56px 50px;gap:6px}
+ .tbl .tr.f{grid-template-columns:1fr 64px 52px 48px}.tbl .tr.f .nx{grid-column:1/-1;margin-top:-4px;color:var(--brown)}.tbl .th.f span:last-child{display:none}
  .cols{gap:3px}.cols .c{font-size:10px}
 }
 </style>
@@ -120,10 +130,10 @@ footer ol{padding-left:1.3em}
  <div class="sum">
   <h3>先講結論</h3>
   <ol>
-   <li>跑鞋主力下在 <b>PERFORMER（ENERZITE）</b>。去年我們鞋類賣最多的就是 ENERZITE，佔全部雙數 26%，本季接班的是 ENERZITE SUPER V6 和 AXIS。</li>
-   <li><b>CHRON RACER</b> 是去年單一款賣最好的鞋（564 雙），本季延續，也是休閒鞋裡品牌端唯一不減量的款。</li>
-   <li><b>拖鞋</b>賣得快、又幾乎照原價賣。ICINGNAS+、TEMPERPRO SLIDE、DUOREST SLIDE 建議至少挑兩款。</li>
-   <li>尺寸男 27、28 最多，女 24 最多；顏色先下白、黑、黑白。</li>
+   <li>跑鞋主力下在 <b>PERFORMER（ENERZITE）</b>。去年我們鞋類賣最多的就是 ENERZITE，1,216 雙、佔 26%，本季接班的是 ENERZITE SUPER V6 和 AXIS。</li>
+   <li><b>CHRON RACER</b> 是去年單一款賣最好的鞋（555 雙），本季延續，也是休閒鞋裡品牌端唯一不減量的款。</li>
+   <li><b>拖鞋</b>八成以上照原價賣，是最不用打折的品類。ICINGNAS+、TEMPERPRO SLIDE、DUOREST SLIDE 建議至少挑兩款。</li>
+   <li>尺寸 27、28 最多，女性尺寸 24 最多；顏色先下白、黑、黑白。復古跑鞋、球場鞋舊款多靠折扣賣，要挑款。</li>
   </ol>
  </div>
 </div></header>
@@ -136,7 +146,7 @@ footer ol{padding-left:1.3em}
  <div class="kicker">01 SERIES MAP</div>
  <h2>這季有什麼：2 條產品線、10 個系列、49 款</h2>
  <p class="lead">跟系列樹狀圖同一套分法。跑鞋看 FTW RUNNING，生活鞋看 FTW MOVEWEAR。紅色是品牌主打，藍色是我們依銷售數據推薦的款。</p>
- <div class="legend"><span><i class="sb br">★ 品牌主打</i> DESCENTE 品牌端指定的本季重點款</span><span><i class="sb sl">☆ 銷售推薦</i> 過往銷售與 Early Buy 數據挑出的好賣款</span></div>
+ <div class="legend"><span><i class="sb br">★ 品牌主打</i> DESCENTE 品牌端指定的本季重點款</span><span><i class="sb sl">☆ 銷售推薦</i> 依直營與經銷專賣店過往銷售挑出的好賣款</span></div>
  <div id="lines"></div>
 </section>
 
@@ -159,25 +169,30 @@ footer ol{padding-left:1.3em}
 <section id="ours">
  <div class="kicker">03 OUR SELL-THROUGH</div>
  <h2>我們賣得怎麼樣</h2>
- <p class="lead">EMERS WHL 系統 DESCENTE 鞋類銷售，2025/12–2026/11，直營加經銷共 27 家店。舊款依系列對到本季同一條線，方便直接比。</p>
+ <p class="lead">EMERS WHL 系統，DESCENTE 鞋類在直營 9 店＋經銷專賣店 18 店的 POS 銷售與庫存，2025/12–2026/11。舊款依系列對到本季同一條線，方便直接比。</p>
  <div class="stats">
   <div class="stat"><div class="n">4,715</div><div class="l">一年賣出雙數</div></div>
   <div class="stat"><div class="n">66%</div><div class="l">賣在 6–11 月，正好是這張單的上市季</div></div>
-  <div class="stat"><div class="n">63%</div><div class="l">營收落在原價 NT$4,500–5,999</div></div>
-  <div class="stat"><div class="n">45%</div><div class="l">賣出的鞋至少有這麼多是白、黑或黑白配色</div></div>
+  <div class="stat"><div class="n">63%</div><div class="l">營收來自原價 NT$4,500–5,999 的鞋</div></div>
+  <div class="stat"><div class="n" id="tst"></div><div class="l">整體賣出率：一年賣出 ÷（賣出＋目前庫存）</div></div>
  </div>
  <div class="panel">
-  <h3>各系列佔賣出雙數</h3>
-  <p class="hint">舊款依系列名對到本季系列。「其他」是對不到本季系列的舊款。</p>
-  <div class="bars" id="serbars"></div>
+  <h3>各系列賣況</h3>
+  <p class="hint">長條是佔賣出雙數；正價售出＝成交價不低於原價 9 折的雙數比例；賣出率＝一年賣出 ÷（賣出＋目前庫存）。</p>
+  <div class="tbl" id="sertbl"></div>
+ </div>
+ <div class="panel">
+  <h3>去年賣得好的舊款，本季由誰接班</h3>
+  <p class="hint">賣出 40 雙以上的舊款，對到本季同系列的款。</p>
+  <div class="tbl" id="famtbl"></div>
  </div>
  <div class="two">
   <div class="panel"><h3>每月賣出雙數</h3><p class="hint">10 月最高，6 月起明顯變多。</p><div class="cols" id="mon"></div></div>
-  <div class="panel"><h3>尺寸分布</h3><p class="hint">男 27、28 各約 14–15%，女 24 最多。26 號以上佔 62%。</p><div class="cols" id="size"></div></div>
+  <div class="panel"><h3>尺寸分布</h3><p class="hint">鞋款都是中性尺寸。27、28 各約 14–15%，24 最多的女性尺寸約 9%；26 號以上佔 62%。</p><div class="cols" id="size"></div></div>
  </div>
- <div class="panel">
-  <h3>本季價位剛好落在最好賣的區間</h3>
-  <p class="hint">去年 63% 的營收來自原價 NT$4,500–5,999 的鞋。本季 EASY（4,780–5,280）、CHRON（3,980–5,280）、SNEAKERS（4,280–4,980）大部分都在這一段，CLASSIC RUNNING（4,980–6,580）多數也在。ELITE、TRAIL、COLLABO 在 7,000 以上，量要放小。</p>
+ <div class="two">
+  <div class="panel"><h3>原價價位帶（佔營收）</h3><p class="hint">本季 EASY、CHRON、SNEAKERS 大部分都在 4,500–5,999 這段；ELITE、TRAIL、COLLABO 在 7,000 以上，量要放小。</p><div class="bars" id="band"></div></div>
+  <div class="panel"><h3>賣最多的顏色</h3><p class="hint">白、黑、黑白三種配色佔賣出雙數近一半。</p><div class="bars" id="color"></div></div>
  </div>
 </section>
 
@@ -228,9 +243,9 @@ footer ol{padding-left:1.3em}
 <footer>
  <b>資料說明</b>
  <ol>
-  <li>銷售數字：EMERS WHL 系統，DESCENTE 鞋類 2025/12/1–2026/11/30，直營 9 店＋經銷 18 店，以實際賣出雙數與成交金額計算；價位以原價分段。</li>
-  <li>系列對應：舊款依品名系列（如 ENERZITE、CHRON RACER、EDGE COURT、ICING NAS）對到本季系列，對不到的列為其他。</li>
-  <li>品牌主打：DESCENTE 品牌端對 AW27 鞋款的重點說明。銷售推薦：EMERS WHL 依過往銷售與 Early Buy 下單量挑選。</li>
+  <li>銷售數字：EMERS WHL 系統，DESCENTE 鞋類 2025/12/1–2026/11/30，直營 9 店＋經銷專賣店 18 店 POS，以實際賣出雙數與成交金額計算；價位以原價分段；庫存為各店目前庫存。</li>
+  <li>系列對應：舊款依品名系列（如 ENERZITE、CHRON RACER、EDGE COURT、ICING NAS）對到本季系列；品名對不到的再依貨號品類（跑鞋、復古跑鞋、球場鞋、拖鞋）分，仍對不到的列為其他。</li>
+  <li>品牌主打：DESCENTE 品牌端對 AW27 鞋款的重點說明。銷售推薦：EMERS WHL 依直營與經銷專賣店過往銷售挑選。</li>
   <li>市場數字以各來源原文為準，部分為研究機構預估值。</li>
  </ol>
 </footer>
@@ -242,15 +257,26 @@ const nt=n=>Number(n).toLocaleString('en-US');
 const RC={'主力':'#a63a17','長銷基本':'#1d1d1b','入門走量':'#6b7f5a','補充款':'#8a877f','高單形象':'#3b5b7a','聯名':'#7a3b6a','專業機能':'#4f6f72'};
 const SB=s=>s?`<i class="sb ${s.k==='sales'?'sl':'br'}">${s.k==='sales'?'☆ 銷售推薦':'★ 品牌主打'}</i>`:'';
 document.getElementById('lines').innerHTML=L.map(l=>`<div class="line"><div class="lh"><b>${esc(l.name)}</b><span>${esc(l.t)}</span></div>${l.series.map(s=>`<div class="ser"><div><div class="sn">${esc(s.name)}</div><span class="role" style="background:${RC[s.role]||'#8a877f'}">${esc(s.role)}</span><div class="sm">${s.styles} 款・${s.colors} 色・NT$${nt(s.pmin)}${s.pmax!==s.pmin?'–'+nt(s.pmax):''}</div><div class="sp">${esc(s.pos)}</div></div><div class="stys">${s.sty.map(x=>`<div class="st ${x.star?(x.star.k==='sales'?'sl':'br'):''}">${SB(x.star)}${x.img?`<img src="${x.img}" loading="lazy" alt="">`:''}<b>${esc(x.zh)}</b><span>${x.c} 色</span></div>`).join('')}</div></div>`).join('')}</div>`).join('');
-// 過往銷售（2025/12–2026/11）：系列佔雙數、說明
-const SER=[['PERFORMER','ENERZITE',25.8,'ENERZITE RIDE、SUPER 合計 1,161 雙，鞋類第一。'],['SNEAKERS','EDGE COURT',15.2,'EDGE COURT 系列 581 雙，球場鞋需求穩。'],['SEASONAL','拖鞋',14.7,'ICING NAS 286 雙、TEMPER SLIDE 221 雙，成交平均九成以上原價。'],['CHRON','CHRON RACER',14.1,'CHRON RACER 564 雙，單一款賣最好。'],['CLASSIC RUNNING','復古跑鞋',10.8,'DMARATHON、RITMO、URBAN MONSTER 等。'],['UTILITY','機能休閒',3.5,''],['EASY','好穿脫跑鞋',3.1,'舊款少，本季 4 款都是新的 ZEROMOTION 系列。'],['ELITE','競速',1.6,'76 雙，量小，以形象陳列為主。'],['TRAIL','越野',0.1,'去年幾乎沒賣，有越野客群的店再下。'],['其他','對不到本季系列',11.2,'']];
-const mx=Math.max(...SER.map(x=>x[2]));
-document.getElementById('serbars').innerHTML=SER.map(([k,s,p,n])=>`<div class="r"><div class="k">${esc(k)}<small>${esc(s)}</small></div><div class="t"><i style="width:${p/mx*100}%;${k==='其他'?'background:#c9c3b8':''}"></i></div><div class="v">${p}%</div>${n?`<div class="note">${esc(n)}</div>`:''}</div>`).join('');
-function cols(id,data,hi){const m=Math.max(...data.map(x=>x[1]));document.getElementById(id).innerHTML=data.map(([k,v])=>`<div class="c${hi(k,v)?' hi':''}"><em>${id==='mon'?v:''}</em><i style="height:${v/m*100}%"></i>${esc(k)}</div>`).join('');}
-cols('mon',[['12月',227],['1月',257],['2月',359],['3月',201],['4月',263],['5月',312],['6月',460],['7月',443],['8月',494],['9月',547],['10月',650],['11月',502]],k=>['6月','7月','8月','9月','10月','11月'].includes(k));
-cols('size',[['23',2.7],['23.5',5.5],['24',9.3],['24.5',7.7],['25',8.6],['25.5',4.6],['26',6.3],['26.5',6.2],['27',14.4],['27.5',9.6],['28',14.7],['28.5',5.5],['29',4.6]],(k,v)=>v>=9);
+// 過往銷售：tools/batch/guide_sales.json（build_guide.py 帶入）
+const G=/*SALES*/;
+const pc0=v=>v==null?'–':v+'%';
+document.getElementById('tst').textContent=G.total.st+'%';
+const NOTE={'PERFORMER':'越新的款越能照原價賣：RIDE V3 正價售出 74%、SUPER V5 52%，較舊的 SUPER V2、V4 幾乎都是折扣賣出。','SNEAKERS':'EDGE COURT 381 雙最多，但多數靠折扣賣出，下量要保守。','SEASONAL':'拖鞋是最不用打折的品類，八成以上照原價賣。','CHRON':'CHRON RACER 一款就賣 555 雙。','CLASSIC RUNNING':'RITMO 70、URBAN MONSTER 賣得好；DMARATHON V2、URBAN T450 等舊款多靠折扣，賣出率偏低，要挑款。','UTILITY':'多數折扣賣出，挑 1–2 款就好。','EASY':'舊款少，前代 RUN STEP 已賣完；本季 4 款都是新的 ZEROMOTION 系列。','ELITE':'幾乎都是折扣賣出，做形象陳列、量放小。','TRAIL':'去年幾乎沒賣，有越野客群的店再下。','跑鞋（其他）':'對不到本季系列的跑鞋舊款。','休閒鞋（其他）':'對不到本季系列的休閒鞋舊款。'};
+const SR=Object.entries(G.series).sort((a,b)=>b[1].q-a[1].q);const mxq=Math.max(...SR.map(x=>x[1].share));
+document.getElementById('sertbl').innerHTML=`<div class="tr th"><span>系列</span><span>佔雙數</span><span>正價售出</span><span>賣出率</span></div>`+SR.map(([k,v])=>`<div class="tr"><span class="k">${esc(k)}<small>${nt(v.q)} 雙</small></span><span class="bw"><i style="width:${v.share/mxq*100}%;${k.includes('其他')?'background:#c9c3b8':''}"></i><b>${v.share}%</b></span><span class="nm">${pc0(v.fp)}</span><span class="nm">${pc0(v.st)}</span>${NOTE[k]?`<div class="nt">${esc(NOTE[k])}</div>`:''}</div>`).join('');
+const NEXT={'CHRON RACER':'CHRON RACER ★','ENERZITE RIDE V2':'ENERZITE SUPER V6 ★、AXIS','EDGE COURT':'EDGE COURT 系列','ICING NAS':'ICINGNAS+ ☆','TEMPER SLIDE':'TEMPERPRO SLIDE ☆','ENERZITE SUPER V5':'ENERZITE SUPER V6 ★','RITMO 70':'CLASSIC RUNNING','ENERZITE RIDE V3':'ENERZITE SUPER V6 ★、AXIS','EDGE COURT VINTAGE':'EDGE COURT VINTAGE','URBAN MONSTER':'CLASSIC RUNNING','RUN STEP':'RUN STEP V3 ☆','DUOREST':'DUOREST SLIDE ☆','FUTECT V2':'FUTECT V3 系列','DMARATHON V2':'DMARATHON V3 系列','CHRON TEMPO CLASSIC':'CHRON TEMPO SLIP-ON'};
+const FM=G.fams.filter(f=>NEXT[f.name]);
+document.getElementById('famtbl').innerHTML=`<div class="tr th f"><span>舊款</span><span>賣出</span><span>正價售出</span><span>賣出率</span><span>本季接班</span></div>`+FM.map(f=>`<div class="tr f"><span class="k">${esc(f.name)}<small>${esc(f.series)}</small></span><span class="nm">${nt(f.q)} 雙</span><span class="nm">${pc0(f.fp)}</span><span class="nm">${pc0(f.st)}</span><span class="nx">${esc(NEXT[f.name]).replace('★','<b style="color:var(--red)">★</b>').replace('☆','<b style="color:var(--blue)">☆</b>')}</span></div>`).join('');
+function cols(id,data,hi,lab){const m=Math.max(...data.map(x=>x[1]));document.getElementById(id).innerHTML=data.map(([k,v])=>`<div class="c${hi(k,v)?' hi':''}"><em>${lab?lab(v):''}</em><i style="height:${v/m*100}%"></i>${esc(k)}</div>`).join('');}
+cols('mon',G.month.map(([k,v])=>[(+k.slice(5))+'月',v]),k=>['6月','7月','8月','9月','10月','11月'].includes(k),v=>v);
+const SZT=G.size.U.reduce((a,x)=>a+x[1],0);
+cols('size',G.size.U.filter(x=>x[1]/SZT>=0.004).map(([k,v])=>[String(k),Math.round(v/SZT*1000)/10]),(k,v)=>v>=9);
+function bars(id,rows){const m=Math.max(...rows.map(x=>x[1]));document.getElementById(id).innerHTML=rows.map(([k,v,n])=>`<div class="r"><div class="k">${esc(k)}${n?`<small>${esc(n)}</small>`:''}</div><div class="t"><i style="width:${v/m*100}%"></i></div><div class="v">${v}%</div></div>`).join('');}
+bars('band',G.band.filter(x=>x[2]>0).map(([k,p,q])=>[k.startsWith('~')?'NT$'+k.slice(1)+' 以下':'NT$'+k,p,nt(q)+' 雙']));
+const CN={WHT0:'白',BLK0:'黑',BKWH:'黑白',BEG0:'米',GRY0:'灰',CRM0:'奶油白',GNWH:'綠白',BUOG:'藍橘',PLGY:'淺灰'};const CT=G.total.q;
+bars('color',G.color.filter(([k])=>CN[k]).slice(0,6).map(([k,v])=>[CN[k],Math.round(v/CT*100),k]));
 const all=L.flatMap(l=>l.series.flatMap(s=>s.sty.map(x=>({...x,ser:s.name}))));
-const WHY={SS313RRN73:'品牌端指定 AW27 主力款，建議每間專賣店都要有。延續 SS27 重點款，量輕、推進力強。',SS313RRN76:'品牌端指定 AW27 主力款。前代 ENERZITE 去年賣 1,161 雙，是我們鞋類第一的系列；Early Buy 已有 6 家下單，這次是新顏色。',SS313RRN71:'本季零售重點放在 Delta Pro。原廠建議少量下，適合專賣店做形象。',SS313RRN72:'本季零售重點放在 Delta Pro，長距離訓練用的競速鞋，給認真練跑的客人。',SS313LCR71:'休閒鞋本季主打。去年 CHRON RACER 賣 564 雙，是單一款第一。',SS323LSD73:'同類舊款賣出率 62%、九成是正價賣出，是鞋類唯一「去年熱賣」。',SS323LSD71:'同款延續，去年平均每家店每月賣 2.4 雙，大多照原價賣。',SS323LSD72:'Early Buy 7 家都有下、共 582 雙，下單量最多的一款。',SS313RRN85:'同類舊款八成以上正價賣出，好穿好脫、價格好入手，社區店首選。'};
+const WHY={SS313RRN73:'品牌端指定 AW27 主力款，建議每間專賣店都要有。延續 SS27 重點款，量輕、推進力強。',SS313RRN76:'品牌端指定 AW27 主力款。ENERZITE 系列去年賣 1,216 雙，是我們鞋類第一的系列；Early Buy 款，這次是新顏色。',SS313RRN71:'本季零售重點放在 Delta Pro。原廠建議少量下，適合專賣店做形象。',SS313RRN72:'本季零售重點放在 Delta Pro，長距離訓練用的競速鞋，給認真練跑的客人。',SS313LCR71:'休閒鞋本季主打。去年 CHRON RACER 賣 555 雙，是單一款第一，賣出率 63%。',SS323LSD73:'前代 TEMPER SLIDE 去年賣 207 雙，八成以上照原價賣，目前店裡已賣完。',SS323LSD71:'同款延續，去年近八成照原價賣，平均每家店每月賣 2.4 雙。',SS323LSD72:'前代 ICING NAS 去年賣 276 雙，近九成照原價賣，是賣最多的拖鞋。',SS313RRN85:'前代 RUN STEP 去年在店裡賣完，六成以上照原價賣。好穿、價格好入手，社區店首選。'};
 function pc(x){const k=x.star.k==='sales'?'sl':'br';return `<div class="pc ${k}">${x.img?`<img src="${x.img}" alt="" loading="lazy">`:'<div></div>'}<div>${SB(x.star)}<h4>${esc(x.zh)}</h4><div class="sm">${esc(x.ser)}・${x.c} 色・${esc(x.no)}</div><div class="why">${esc(WHY[x.no]||x.star.t||'')}</div></div></div>`;}
 const ORD_BR=['SS313RRN73','SS313RRN76','SS313LCR71','SS313RRN72','SS313RRN71'],ORD_SL=['SS323LSD73','SS323LSD72','SS323LSD71','SS313RRN85'];
 const by=Object.fromEntries(all.map(x=>[x.no,x]));

@@ -15,9 +15,9 @@ window.SDR_CONFIG = {
     SS313RRN72: { k: 'brand', t: '本季零售重點放在 Delta Pro 系列' },
     SS313LCR71: { k: 'brand', t: '休閒鞋本季主打款' },
     // 2026-12-20 Marc 確認上前 4 款銷售推薦（EDGE COURT VINTAGE 不掛：多為折扣賣出）
-    SS323LSD73: { k: 'sales', t: '同類舊款去年賣出六成以上，九成是正價賣出' },
-    SS323LSD71: { k: 'sales', t: '同款延續，去年平均每家店每月賣 2.4 雙' },
-    SS323LSD72: { k: 'sales', t: 'Early Buy 下單量最多的一款' },
-    SS313RRN85: { k: 'sales', t: '同類舊款八成以上是正價賣出' }
+    SS323LSD73: { k: 'sales', t: '前代 TEMPER SLIDE 去年賣 207 雙，八成以上照原價賣出' },
+    SS323LSD71: { k: 'sales', t: '同款延續，去年近八成照原價賣出' },
+    SS323LSD72: { k: 'sales', t: '前代 ICING NAS 去年賣 276 雙，近九成照原價賣出' },
+    SS313RRN85: { k: 'sales', t: '前代 RUN STEP 去年在店裡賣完，六成以上照原價賣出' }
   }
 };

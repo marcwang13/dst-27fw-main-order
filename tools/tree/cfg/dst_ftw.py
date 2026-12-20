@@ -16,10 +16,10 @@ STARS={
  'SS313RRN71':dict(k='brand',t='本季零售重點 Delta Pro 系列'),
  'SS313RRN72':dict(k='brand',t='本季零售重點 Delta Pro 系列'),
  'SS313LCR71':dict(k='brand',t='休閒鞋本季主打款'),
- 'SS323LSD73':dict(k='sales',t='同類舊款去年賣出六成以上，九成是正價賣出'),
- 'SS323LSD71':dict(k='sales',t='同款延續，去年平均每家店每月賣 2.4 雙'),
- 'SS323LSD72':dict(k='sales',t='Early Buy 下單量最多的一款'),
- 'SS313RRN85':dict(k='sales',t='同類舊款八成以上是正價賣出'),
+ 'SS323LSD73':dict(k='sales',t='前代 TEMPER SLIDE 去年賣 207 雙，八成以上照原價賣出'),
+ 'SS323LSD71':dict(k='sales',t='同款延續，去年近八成照原價賣出'),
+ 'SS323LSD72':dict(k='sales',t='前代 ICING NAS 去年賣 276 雙，近九成照原價賣出'),
+ 'SS313RRN85':dict(k='sales',t='前代 RUN STEP 去年在店裡賣完，六成以上照原價賣出'),
 }
-STAR_NOTE='★ 品牌主打：DESCENTE 品牌端建議的本季重點款；☆ 銷售推薦：依過往銷售與 Early Buy 下單數據挑出的好賣款。'
+STAR_NOTE='★ 品牌主打：DESCENTE 品牌端建議的本季重點款；☆ 銷售推薦：依直營與經銷專賣店過往銷售挑出的好賣款。'
 START=dict(t='先看完本季鞋款輪廓，再開始下單',btn='開始下單',href='../',key='dstcf-treeSeen')

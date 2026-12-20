@@ -76,6 +76,14 @@ h2{margin:8px 0 6px;font-size:24px;line-height:1.3}
 .bars .t i{display:block;height:100%;background:var(--brown);border-radius:6px}
 .bars .v{font:700 14px Arial,sans-serif;text-align:right}
 .bars .note{grid-column:2/4;font-size:12.5px;color:var(--ink2);margin-top:-2px}
+ .tbl .tr{display:grid;grid-template-columns:150px 1fr 74px 64px;gap:10px;align-items:center;padding:7px 0;border-top:1px solid #f0ece4}
+.tbl .tr.f{grid-template-columns:170px 76px 74px 64px 1fr}
+.tbl .th{font-size:12px;color:var(--ink3);border-top:0;padding-top:0}
+.tbl .k{font-weight:700;font-size:13.5px}.tbl .k small{display:block;font-weight:400;color:var(--ink3);font-size:12px}
+.tbl .bw{display:flex;align-items:center;gap:8px}.tbl .bw i{display:block;height:11px;background:var(--brown);border-radius:6px;min-width:3px}.tbl .bw b{font:700 13px Arial,sans-serif}
+.tbl .nm{font:700 13.5px Arial,sans-serif;text-align:right}
+.tbl .nx{font-size:13px;font-weight:600}
+.tbl .nt{grid-column:1/-1;font-size:12.5px;color:var(--ink2);margin-top:-4px}
 .cols{display:flex;align-items:flex-end;gap:6px;height:150px;padding-top:10px}
 .cols .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:11px;color:var(--ink3)}
 .cols .c i{display:block;width:100%;max-width:34px;background:#cdbfa9;border-radius:4px 4px 0 0}
@@ -107,6 +115,8 @@ footer ol{padding-left:1.3em}
  .grid,.two,.pcs,.stores{grid-template-columns:1fr}
  .stats{grid-template-columns:repeat(2,1fr)}
  .bars .r{grid-template-columns:118px 1fr 46px}
+ .tbl .tr{grid-template-columns:96px 1fr 56px 50px;gap:6px}
+ .tbl .tr.f{grid-template-columns:1fr 64px 52px 48px}.tbl .tr.f .nx{grid-column:1/-1;margin-top:-4px;color:var(--brown)}.tbl .th.f span:last-child{display:none}
  .cols{gap:3px}.cols .c{font-size:10px}
 }
 </style>
@@ -120,10 +130,10 @@ footer ol{padding-left:1.3em}
  <div class="sum">
   <h3>先講結論</h3>
   <ol>
-   <li>跑鞋主力下在 <b>PERFORMER（ENERZITE）</b>。去年我們鞋類賣最多的就是 ENERZITE，佔全部雙數 26%，本季接班的是 ENERZITE SUPER V6 和 AXIS。</li>
-   <li><b>CHRON RACER</b> 是去年單一款賣最好的鞋（564 雙），本季延續，也是休閒鞋裡品牌端唯一不減量的款。</li>
-   <li><b>拖鞋</b>賣得快、又幾乎照原價賣。ICINGNAS+、TEMPERPRO SLIDE、DUOREST SLIDE 建議至少挑兩款。</li>
-   <li>尺寸男 27、28 最多，女 24 最多；顏色先下白、黑、黑白。</li>
+   <li>跑鞋主力下在 <b>PERFORMER（ENERZITE）</b>。去年我們鞋類賣最多的就是 ENERZITE，1,216 雙、佔 26%，本季接班的是 ENERZITE SUPER V6 和 AXIS。</li>
+   <li><b>CHRON RACER</b> 是去年單一款賣最好的鞋（555 雙），本季延續，也是休閒鞋裡品牌端唯一不減量的款。</li>
+   <li><b>拖鞋</b>八成以上照原價賣，是最不用打折的品類。ICINGNAS+、TEMPERPRO SLIDE、DUOREST SLIDE 建議至少挑兩款。</li>
+   <li>尺寸 27、28 最多，女性尺寸 24 最多；顏色先下白、黑、黑白。復古跑鞋、球場鞋舊款多靠折扣賣，要挑款。</li>
   </ol>
  </div>
 </div></header>
@@ -136,7 +146,7 @@ footer ol{padding-left:1.3em}
  <div class="kicker">01 SERIES MAP</div>
  <h2>這季有什麼：2 條產品線、10 個系列、49 款</h2>
  <p class="lead">跟系列樹狀圖同一套分法。跑鞋看 FTW RUNNING，生活鞋看 FTW MOVEWEAR。紅色是品牌主打，藍色是我們依銷售數據推薦的款。</p>
- <div class="legend"><span><i class="sb br">★ 品牌主打</i> DESCENTE 品牌端指定的本季重點款</span><span><i class="sb sl">☆ 銷售推薦</i> 過往銷售與 Early Buy 數據挑出的好賣款</span></div>
+ <div class="legend"><span><i class="sb br">★ 品牌主打</i> DESCENTE 品牌端指定的本季重點款</span><span><i class="sb sl">☆ 銷售推薦</i> 依直營與經銷專賣店過往銷售挑出的好賣款</span></div>
  <div id="lines"></div>
 </section>
 
@@ -159,25 +169,30 @@ footer ol{padding-left:1.3em}
 <section id="ours">
  <div class="kicker">03 OUR SELL-THROUGH</div>
  <h2>我們賣得怎麼樣</h2>
- <p class="lead">EMERS WHL 系統 DESCENTE 鞋類銷售，2025/12–2026/11，直營加經銷共 27 家店。舊款依系列對到本季同一條線，方便直接比。</p>
+ <p class="lead">EMERS WHL 系統，DESCENTE 鞋類在直營 9 店＋經銷專賣店 18 店的 POS 銷售與庫存，2025/12–2026/11。舊款依系列對到本季同一條線，方便直接比。</p>
  <div class="stats">
   <div class="stat"><div class="n">4,715</div><div class="l">一年賣出雙數</div></div>
   <div class="stat"><div class="n">66%</div><div class="l">賣在 6–11 月，正好是這張單的上市季</div></div>
-  <div class="stat"><div class="n">63%</div><div class="l">營收落在原價 NT$4,500–5,999</div></div>
-  <div class="stat"><div class="n">45%</div><div class="l">賣出的鞋至少有這麼多是白、黑或黑白配色</div></div>
+  <div class="stat"><div class="n">63%</div><div class="l">營收來自原價 NT$4,500–5,999 的鞋</div></div>
+  <div class="stat"><div class="n" id="tst"></div><div class="l">整體賣出率：一年賣出 ÷（賣出＋目前庫存）</div></div>
  </div>
  <div class="panel">
-  <h3>各系列佔賣出雙數</h3>
-  <p class="hint">舊款依系列名對到本季系列。「其他」是對不到本季系列的舊款。</p>
-  <div class="bars" id="serbars"></div>
+  <h3>各系列賣況</h3>
+  <p class="hint">長條是佔賣出雙數；正價售出＝成交價不低於原價 9 折的雙數比例；賣出率＝一年賣出 ÷（賣出＋目前庫存）。</p>
+  <div class="tbl" id="sertbl"></div>
+ </div>
+ <div class="panel">
+  <h3>去年賣得好的舊款，本季由誰接班</h3>
+  <p class="hint">賣出 40 雙以上的舊款，對到本季同系列的款。</p>
+  <div class="tbl" id="famtbl"></div>
  </div>
  <div class="two">
   <div class="panel"><h3>每月賣出雙數</h3><p class="hint">10 月最高，6 月起明顯變多。</p><div class="cols" id="mon"></div></div>
-  <div class="panel"><h3>尺寸分布</h3><p class="hint">男 27、28 各約 14–15%，女 24 最多。26 號以上佔 62%。</p><div class="cols" id="size"></div></div>
+  <div class="panel"><h3>尺寸分布</h3><p class="hint">鞋款都是中性尺寸。27、28 各約 14–15%，24 最多的女性尺寸約 9%；26 號以上佔 62%。</p><div class="cols" id="size"></div></div>
  </div>
- <div class="panel">
-  <h3>本季價位剛好落在最好賣的區間</h3>
-  <p class="hint">去年 63% 的營收來自原價 NT$4,500–5,999 的鞋。本季 EASY（4,780–5,280）、CHRON（3,980–5,280）、SNEAKERS（4,280–4,980）大部分都在這一段，CLASSIC RUNNING（4,980–6,580）多數也在。ELITE、TRAIL、COLLABO 在 7,000 以上，量要放小。</p>
+ <div class="two">
+  <div class="panel"><h3>原價價位帶（佔營收）</h3><p class="hint">本季 EASY、CHRON、SNEAKERS 大部分都在 4,500–5,999 這段；ELITE、TRAIL、COLLABO 在 7,000 以上，量要放小。</p><div class="bars" id="band"></div></div>
+  <div class="panel"><h3>賣最多的顏色</h3><p class="hint">白、黑、黑白三種配色佔賣出雙數近一半。</p><div class="bars" id="color"></div></div>
  </div>
 </section>
 
@@ -228,29 +243,600 @@ footer ol{padding-left:1.3em}
 <footer>
  <b>資料說明</b>
  <ol>
-  <li>銷售數字：EMERS WHL 系統，DESCENTE 鞋類 2025/12/1–2026/11/30，直營 9 店＋經銷 18 店，以實際賣出雙數與成交金額計算；價位以原價分段。</li>
-  <li>系列對應：舊款依品名系列（如 ENERZITE、CHRON RACER、EDGE COURT、ICING NAS）對到本季系列，對不到的列為其他。</li>
-  <li>品牌主打：DESCENTE 品牌端對 AW27 鞋款的重點說明。銷售推薦：EMERS WHL 依過往銷售與 Early Buy 下單量挑選。</li>
+  <li>銷售數字：EMERS WHL 系統，DESCENTE 鞋類 2025/12/1–2026/11/30，直營 9 店＋經銷專賣店 18 店 POS，以實際賣出雙數與成交金額計算；價位以原價分段；庫存為各店目前庫存。</li>
+  <li>系列對應：舊款依品名系列（如 ENERZITE、CHRON RACER、EDGE COURT、ICING NAS）對到本季系列；品名對不到的再依貨號品類（跑鞋、復古跑鞋、球場鞋、拖鞋）分，仍對不到的列為其他。</li>
+  <li>品牌主打：DESCENTE 品牌端對 AW27 鞋款的重點說明。銷售推薦：EMERS WHL 依直營與經銷專賣店過往銷售挑選。</li>
   <li>市場數字以各來源原文為準，部分為研究機構預估值。</li>
  </ol>
 </footer>
 </main>
 <script>
-const L=[{"name": "FTW RUNNING", "t": "跑鞋：競速 DELTA、日常 ENERZITE、好穿脫 EASY、越野 TRAIL。", "series": [{"name": "ELITE（DELTA）", "role": "高單形象", "styles": 3, "colors": 10, "pmin": 7980, "pmax": 9800, "pos": "競速跑鞋，給追求成績的跑者，跑鞋線形象款。", "sty": [{"no": "SS313RRN71", "zh": "DELTAPRO DOKUSO 競速跑鞋（暫定名）", "c": 3, "img": "../tree/img/s_c1363278fd21.jpg", "star": {"k": "brand", "t": "本季零售重點 Delta Pro 系列"}}, {"no": "SS313RRN72", "zh": "DELTAPRO ADVANCE V3 超級訓練競速鞋", "c": 3, "img": "../tree/img/s_79ec2d7579df.jpg", "star": {"k": "brand", "t": "本季零售重點 Delta Pro 系列"}}, {"no": "SS313RRN73", "zh": "DELTAPRO RACER 輕量競速跑鞋", "c": 4, "img": "../tree/img/s_7058b610aaad.jpg", "star": {"k": "brand", "t": "AW27 主力款，建議每間專賣店都要有"}}]}, {"name": "PERFORMER（ENERZITE）", "role": "主力", "styles": 2, "colors": 6, "pmin": 5980, "pmax": 6980, "pos": "把競速中底帶進日常跑鞋，跑鞋線主力。", "sty": [{"no": "SS313RRN76", "zh": "ENERZITE SUPER V6 緩震跑鞋", "c": 2, "img": "../tree/img/s_30e5de73a095.jpg", "star": {"k": "brand", "t": "AW27 主力款，建議每間專賣店都要有"}}, {"no": "SS313RRN77", "zh": "ENERZITE AXIS 穩定支撐跑鞋", "c": 4, "img": "../tree/img/s_b252f1d0347e.jpg", "star": null}]}, {"name": "EASY", "role": "入門走量", "styles": 4, "colors": 14, "pmin": 4780, "pmax": 5280, "pos": "好穿脫、緩震舒適的日常跑鞋，選擇多。", "sty": [{"no": "SS313RRN82", "zh": "EZ-SUPER ZEROMOTION 免手穿跑鞋", "c": 3, "img": "../tree/img/s_5d22a3893c16.jpg", "star": null}, {"no": "SS323RRN81", "zh": "EZ-SUPER ENDURO 入門機能跑鞋", "c": 2, "img": "../tree/img/s_f1cd91fd8b51.jpg", "star": null}, {"no": "SS313RRN81", "zh": "GLIDE MOTION SLIP-ON 懶人機能鞋", "c": 4, "img": "../tree/img/s_26c3101b88f2.jpg", "star": null}, {"no": "SS313RRN85", "zh": "RUN STEP V3 日常慢跑鞋", "c": 5, "img": "../tree/img/s_067775c9bb0a.jpg", "star": {"k": "sales", "t": "同類舊款八成以上是正價賣出"}}]}, {"name": "TRAIL", "role": "專業機能", "styles": 4, "colors": 6, "pmin": 7280, "pmax": 9680, "pos": "越野跑鞋，從短距離到超馬。", "sty": [{"no": "SS313RRN91", "zh": "SOREVO V2 超馬越野競速鞋", "c": 2, "img": "../tree/img/s_1912a82d98e4.jpg", "star": null}, {"no": "SS313RRN92", "zh": "SOREVO V2 GTX 防水超馬越野鞋", "c": 1, "img": "../tree/img/s_28dc12bb3e68.jpg", "star": null}, {"no": "SS313RRN93", "zh": "ULTRARIDGE V2 BOA® 頂級越野跑鞋", "c": 1, "img": "../tree/img/s_4e0b65d9ab47.jpg", "star": null}, {"no": "SS313RRN94", "zh": "GEKSEN 輕量越野跑鞋（暫定名）", "c": 2, "img": "../tree/img/s_d9f27958767f.jpg", "star": null}]}]}, {"name": "FTW MOVEWEAR", "t": "生活鞋：CHRON 復刻、復古跑鞋、球場鞋、機能休閒鞋與聯名。", "series": [{"name": "CHRON", "role": "主力", "styles": 4, "colors": 16, "pmin": 3980, "pmax": 5280, "pos": "經典檔案復刻跑鞋，生活鞋主力，這季加寬楦與真皮版。", "sty": [{"no": "SS313LCR71", "zh": "CHRON RACER 復古跑鞋", "c": 4, "img": "../tree/img/s_1adc5d987bf2.jpg", "star": {"k": "brand", "t": "休閒鞋本季主打款"}}, {"no": "SS323LSN71", "zh": "CHRON TEMPO SLIP-ON 帆布懶人鞋", "c": 5, "img": "../tree/img/s_54f0badf4c62.jpg", "star": null}, {"no": "SS313LSN71", "zh": "CHRON WIDE 寬楦帆布鞋", "c": 4, "img": "../tree/img/s_78fb2d8e6151.jpg", "star": null}, {"no": "SS313LSN72", "zh": "CHRON WIDE LTR 寬楦皮革鞋", "c": 3, "img": "../tree/img/s_ba5126dea1fe.jpg", "star": null}]}, {"name": "CLASSIC RUNNING", "role": "主力", "styles": 10, "colors": 28, "pmin": 4980, "pmax": 6580, "pos": "復古跑鞋款色最多，生活鞋走量主力。", "sty": [{"no": "SS313LCR73", "zh": "URBANE TR SUEDE 麂皮越野風休閒鞋", "c": 4, "img": "../tree/img/s_7200eb91b413.jpg", "star": null}, {"no": "SS313LCR72", "zh": "URBANE TR 都會越野風休閒鞋", "c": 2, "img": "../tree/img/s_2fc29fc26bb2.jpg", "star": null}, {"no": "SS323LCR88", "zh": "MONOSTEP 都會免手穿休閒鞋", "c": 4, "img": "../tree/img/s_7fb945d5742e.jpg", "star": null}, {"no": "SS323LCR73", "zh": "DMARATHON V3 復古跑鞋", "c": 2, "img": "../tree/img/s_82c02772c214.jpg", "star": null}, {"no": "SS323LCR94", "zh": "DMARATHON V3 SPLT 麂皮復古跑鞋", "c": 3, "img": "../tree/img/s_2832444a47b5.jpg", "star": null}, {"no": "SS323LCR74", "zh": "DMARATHON V3 SHELL 防潑水復古跑鞋", "c": 3, "img": "../tree/img/s_31fcdc92f104.jpg", "star": null}, {"no": "SS323LCR75", "zh": "FLOWEL 厚底老爹鞋", "c": 3, "img": "../tree/img/s_d29861d73732.jpg", "star": null}, {"no": "SS323LCR76", "zh": "RETRO-RIDE 厚底緩震休閒鞋", "c": 3, "img": "../tree/img/s_f24be480917e.jpg", "star": null}, {"no": "SS323LCR93", "zh": "HYBRID CR MESH 網布緩震休閒鞋（暫定名）", "c": 2, "img": "../tree/img/s_515ab6aa5408.jpg", "star": null}, {"no": "SS313LCR94", "zh": "HYBRID CR LTR 皮革緩震休閒鞋（暫定名）", "c": 2, "img": "../tree/img/s_caba187f032f.jpg", "star": null}]}, {"name": "SNEAKERS", "role": "長銷基本", "styles": 5, "colors": 12, "pmin": 4280, "pmax": 4980, "pos": "日常球場鞋與寬楦免手穿款。", "sty": [{"no": "SS323LSN73", "zh": "EDGE COURT 復古球場鞋", "c": 3, "img": "../tree/img/s_45377e105622.jpg", "star": null}, {"no": "SS323LSN74", "zh": "EDGE COURT CLASSY 寬楦球場鞋", "c": 1, "img": "../tree/img/s_881bc2ded716.jpg", "star": null}, {"no": "SS323LSN75", "zh": "EDGE COURT VINTAGE 復古配色球場鞋", "c": 1, "img": "../tree/img/s_ff7fd4d28db8.jpg", "star": null}, {"no": "SS323LSN76", "zh": "D.WIDE ZEROMOTION 寬楦免手穿休閒鞋", "c": 3, "img": "../tree/img/s_eccaf60365f0.jpg", "star": null}, {"no": "SS323LSN77", "zh": "D.WIDE ZEROMOTION SLIP-ON 寬楦懶人鞋", "c": 4, "img": "../tree/img/s_5fbc37b8f0c2.jpg", "star": null}]}, {"name": "UTILITY", "role": "補充款", "styles": 7, "colors": 17, "pmin": 5280, "pmax": 7980, "pos": "免手穿、BOA 旋鈕的機能休閒鞋。", "sty": [{"no": "SS323LCR91", "zh": "CREPE 3.0 休閒健行鞋", "c": 5, "img": "../tree/img/s_1ea761b388a0.jpg", "star": null}, {"no": "SS323LCR78", "zh": "FUTECT V3 ZEROMOTION 免手穿機能鞋", "c": 2, "img": "../tree/img/s_c4ab8891e808.jpg", "star": null}, {"no": "SS323LCR79", "zh": "FUTECT V3 ZEROMOTION BOA® 機能鞋", "c": 3, "img": "../tree/img/s_57dfc4934412.jpg", "star": null}, {"no": "SS323LCR81", "zh": "FUTECT V3 ZEROMOTION BOA® GTX 防水機能鞋（暫定名）", "c": 1, "img": "../tree/img/s_6452bdd31b98.jpg", "star": null}, {"no": "SS323LCR82", "zh": "PRIME-TRACK 越野風休閒鞋", "c": 2, "img": "../tree/img/s_57514b539366.jpg", "star": null}, {"no": "SS323LCR83", "zh": "PRIME-TRACK BOA® 越野風休閒鞋", "c": 2, "img": "../tree/img/s_c7c536569168.jpg", "star": null}, {"no": "SS323LCR85", "zh": "TERRAIN-D BOA® 機能休閒鞋", "c": 2, "img": "../tree/img/s_f96eabd236b5.jpg", "star": null}]}, {"name": "SEASONAL", "role": "補充款", "styles": 8, "colors": 22, "pmin": 2580, "pmax": 8580, "pos": "瑪莉珍、拖鞋與冬季鋪棉靴，季節性商品。", "sty": [{"no": "SS322LND71", "zh": "DMARATHON MJ 瑪莉珍休閒鞋", "c": 2, "img": "../tree/img/s_3263efbba923.jpg", "star": null}, {"no": "SS323LSD71", "zh": "DUOREST SLIDE 緩震拖鞋", "c": 2, "img": "../tree/img/s_092f38b635ea.jpg", "star": {"k": "sales", "t": "同款延續，去年平均每家店每月賣 2.4 雙"}}, {"no": "SS323LSD72", "zh": "ICINGNAS+ 基本款拖鞋", "c": 3, "img": "../tree/img/s_5058ce81f2bf.jpg", "star": {"k": "sales", "t": "Early Buy 下單量最多的一款"}}, {"no": "SS323LSD73", "zh": "TEMPERPRO SLIDE 魔鬼氈緩震拖鞋", "c": 1, "img": "../../big/ff8ac6261d9d.jpg", "star": {"k": "sales", "t": "同類舊款去年賣出六成以上，九成是正價賣出"}}, {"no": "SS423LBTO1", "zh": "ARCTIC SHIELD BOOTS 中筒鋪棉保暖靴", "c": 3, "img": "../tree/img/s_c03eaf1f8176.jpg", "star": null}, {"no": "SS423LCRO1", "zh": "ARCTIC SHIELD 鋪棉保暖休閒鞋", "c": 3, "img": "../tree/img/s_6a6136a5e35c.jpg", "star": null}, {"no": "SS423LSDO1", "zh": "AERO-PUFF MULE 鋪棉穆勒鞋", "c": 4, "img": "../tree/img/s_e576a5c9ff30.jpg", "star": null}, {"no": "SS423LBTO2", "zh": "AERO-PUFF BOOTS 鋪棉雪靴", "c": 4, "img": "../tree/img/s_2735e0530966.jpg", "star": null}]}, {"name": "COLLABO", "role": "聯名", "styles": 2, "colors": 8, "pmin": 8280, "pmax": 10800, "pos": "HATCHINGROOM 聯名限量鞋，話題款。", "sty": [{"no": "SS323HCR71", "zh": "HATCHINGROOM × DMARATHON V3 聯名鞋（暫定名）", "c": 4, "img": "../tree/img/s_a3e89755f71f.jpg", "star": null}, {"no": "SS313HRN71", "zh": "HATCHINGROOM × Z02 MUD 聯名越野鞋（暫定名）", "c": 4, "img": "../tree/img/s_91dfd0d7622b.jpg", "star": null}]}]}];
+const L=[{"name": "FTW RUNNING", "t": "跑鞋：競速 DELTA、日常 ENERZITE、好穿脫 EASY、越野 TRAIL。", "series": [{"name": "ELITE（DELTA）", "role": "高單形象", "styles": 3, "colors": 10, "pmin": 7980, "pmax": 9800, "pos": "競速跑鞋，給追求成績的跑者，跑鞋線形象款。", "sty": [{"no": "SS313RRN71", "zh": "DELTAPRO DOKUSO 競速跑鞋（暫定名）", "c": 3, "img": "../tree/img/s_c1363278fd21.jpg", "star": {"k": "brand", "t": "本季零售重點 Delta Pro 系列"}}, {"no": "SS313RRN72", "zh": "DELTAPRO ADVANCE V3 超級訓練競速鞋", "c": 3, "img": "../tree/img/s_79ec2d7579df.jpg", "star": {"k": "brand", "t": "本季零售重點 Delta Pro 系列"}}, {"no": "SS313RRN73", "zh": "DELTAPRO RACER 輕量競速跑鞋", "c": 4, "img": "../tree/img/s_7058b610aaad.jpg", "star": {"k": "brand", "t": "AW27 主力款，建議每間專賣店都要有"}}]}, {"name": "PERFORMER（ENERZITE）", "role": "主力", "styles": 2, "colors": 6, "pmin": 5980, "pmax": 6980, "pos": "把競速中底帶進日常跑鞋，跑鞋線主力。", "sty": [{"no": "SS313RRN76", "zh": "ENERZITE SUPER V6 緩震跑鞋", "c": 2, "img": "../tree/img/s_30e5de73a095.jpg", "star": {"k": "brand", "t": "AW27 主力款，建議每間專賣店都要有"}}, {"no": "SS313RRN77", "zh": "ENERZITE AXIS 穩定支撐跑鞋", "c": 4, "img": "../tree/img/s_b252f1d0347e.jpg", "star": null}]}, {"name": "EASY", "role": "入門走量", "styles": 4, "colors": 14, "pmin": 4780, "pmax": 5280, "pos": "好穿脫、緩震舒適的日常跑鞋，選擇多。", "sty": [{"no": "SS313RRN82", "zh": "EZ-SUPER ZEROMOTION 免手穿跑鞋", "c": 3, "img": "../tree/img/s_5d22a3893c16.jpg", "star": null}, {"no": "SS323RRN81", "zh": "EZ-SUPER ENDURO 入門機能跑鞋", "c": 2, "img": "../tree/img/s_f1cd91fd8b51.jpg", "star": null}, {"no": "SS313RRN81", "zh": "GLIDE MOTION SLIP-ON 懶人機能鞋", "c": 4, "img": "../tree/img/s_26c3101b88f2.jpg", "star": null}, {"no": "SS313RRN85", "zh": "RUN STEP V3 日常慢跑鞋", "c": 5, "img": "../tree/img/s_067775c9bb0a.jpg", "star": {"k": "sales", "t": "前代 RUN STEP 去年在店裡賣完，六成以上照原價賣出"}}]}, {"name": "TRAIL", "role": "專業機能", "styles": 4, "colors": 6, "pmin": 7280, "pmax": 9680, "pos": "越野跑鞋，從短距離到超馬。", "sty": [{"no": "SS313RRN91", "zh": "SOREVO V2 超馬越野競速鞋", "c": 2, "img": "../tree/img/s_1912a82d98e4.jpg", "star": null}, {"no": "SS313RRN92", "zh": "SOREVO V2 GTX 防水超馬越野鞋", "c": 1, "img": "../tree/img/s_28dc12bb3e68.jpg", "star": null}, {"no": "SS313RRN93", "zh": "ULTRARIDGE V2 BOA® 頂級越野跑鞋", "c": 1, "img": "../tree/img/s_4e0b65d9ab47.jpg", "star": null}, {"no": "SS313RRN94", "zh": "GEKSEN 輕量越野跑鞋（暫定名）", "c": 2, "img": "../tree/img/s_d9f27958767f.jpg", "star": null}]}]}, {"name": "FTW MOVEWEAR", "t": "生活鞋：CHRON 復刻、復古跑鞋、球場鞋、機能休閒鞋與聯名。", "series": [{"name": "CHRON", "role": "主力", "styles": 4, "colors": 16, "pmin": 3980, "pmax": 5280, "pos": "經典檔案復刻跑鞋，生活鞋主力，這季加寬楦與真皮版。", "sty": [{"no": "SS313LCR71", "zh": "CHRON RACER 復古跑鞋", "c": 4, "img": "../tree/img/s_1adc5d987bf2.jpg", "star": {"k": "brand", "t": "休閒鞋本季主打款"}}, {"no": "SS323LSN71", "zh": "CHRON TEMPO SLIP-ON 帆布懶人鞋", "c": 5, "img": "../tree/img/s_54f0badf4c62.jpg", "star": null}, {"no": "SS313LSN71", "zh": "CHRON WIDE 寬楦帆布鞋", "c": 4, "img": "../tree/img/s_78fb2d8e6151.jpg", "star": null}, {"no": "SS313LSN72", "zh": "CHRON WIDE LTR 寬楦皮革鞋", "c": 3, "img": "../tree/img/s_ba5126dea1fe.jpg", "star": null}]}, {"name": "CLASSIC RUNNING", "role": "主力", "styles": 10, "colors": 28, "pmin": 4980, "pmax": 6580, "pos": "復古跑鞋款色最多，生活鞋走量主力。", "sty": [{"no": "SS313LCR73", "zh": "URBANE TR SUEDE 麂皮越野風休閒鞋", "c": 4, "img": "../tree/img/s_7200eb91b413.jpg", "star": null}, {"no": "SS313LCR72", "zh": "URBANE TR 都會越野風休閒鞋", "c": 2, "img": "../tree/img/s_2fc29fc26bb2.jpg", "star": null}, {"no": "SS323LCR88", "zh": "MONOSTEP 都會免手穿休閒鞋", "c": 4, "img": "../tree/img/s_7fb945d5742e.jpg", "star": null}, {"no": "SS323LCR73", "zh": "DMARATHON V3 復古跑鞋", "c": 2, "img": "../tree/img/s_82c02772c214.jpg", "star": null}, {"no": "SS323LCR94", "zh": "DMARATHON V3 SPLT 麂皮復古跑鞋", "c": 3, "img": "../tree/img/s_2832444a47b5.jpg", "star": null}, {"no": "SS323LCR74", "zh": "DMARATHON V3 SHELL 防潑水復古跑鞋", "c": 3, "img": "../tree/img/s_31fcdc92f104.jpg", "star": null}, {"no": "SS323LCR75", "zh": "FLOWEL 厚底老爹鞋", "c": 3, "img": "../tree/img/s_d29861d73732.jpg", "star": null}, {"no": "SS323LCR76", "zh": "RETRO-RIDE 厚底緩震休閒鞋", "c": 3, "img": "../tree/img/s_f24be480917e.jpg", "star": null}, {"no": "SS323LCR93", "zh": "HYBRID CR MESH 網布緩震休閒鞋（暫定名）", "c": 2, "img": "../tree/img/s_515ab6aa5408.jpg", "star": null}, {"no": "SS313LCR94", "zh": "HYBRID CR LTR 皮革緩震休閒鞋（暫定名）", "c": 2, "img": "../tree/img/s_caba187f032f.jpg", "star": null}]}, {"name": "SNEAKERS", "role": "長銷基本", "styles": 5, "colors": 12, "pmin": 4280, "pmax": 4980, "pos": "日常球場鞋與寬楦免手穿款。", "sty": [{"no": "SS323LSN73", "zh": "EDGE COURT 復古球場鞋", "c": 3, "img": "../tree/img/s_45377e105622.jpg", "star": null}, {"no": "SS323LSN74", "zh": "EDGE COURT CLASSY 寬楦球場鞋", "c": 1, "img": "../tree/img/s_881bc2ded716.jpg", "star": null}, {"no": "SS323LSN75", "zh": "EDGE COURT VINTAGE 復古配色球場鞋", "c": 1, "img": "../tree/img/s_ff7fd4d28db8.jpg", "star": null}, {"no": "SS323LSN76", "zh": "D.WIDE ZEROMOTION 寬楦免手穿休閒鞋", "c": 3, "img": "../tree/img/s_eccaf60365f0.jpg", "star": null}, {"no": "SS323LSN77", "zh": "D.WIDE ZEROMOTION SLIP-ON 寬楦懶人鞋", "c": 4, "img": "../tree/img/s_5fbc37b8f0c2.jpg", "star": null}]}, {"name": "UTILITY", "role": "補充款", "styles": 7, "colors": 17, "pmin": 5280, "pmax": 7980, "pos": "免手穿、BOA 旋鈕的機能休閒鞋。", "sty": [{"no": "SS323LCR91", "zh": "CREPE 3.0 休閒健行鞋", "c": 5, "img": "../tree/img/s_1ea761b388a0.jpg", "star": null}, {"no": "SS323LCR78", "zh": "FUTECT V3 ZEROMOTION 免手穿機能鞋", "c": 2, "img": "../tree/img/s_c4ab8891e808.jpg", "star": null}, {"no": "SS323LCR79", "zh": "FUTECT V3 ZEROMOTION BOA® 機能鞋", "c": 3, "img": "../tree/img/s_57dfc4934412.jpg", "star": null}, {"no": "SS323LCR81", "zh": "FUTECT V3 ZEROMOTION BOA® GTX 防水機能鞋（暫定名）", "c": 1, "img": "../tree/img/s_6452bdd31b98.jpg", "star": null}, {"no": "SS323LCR82", "zh": "PRIME-TRACK 越野風休閒鞋", "c": 2, "img": "../tree/img/s_57514b539366.jpg", "star": null}, {"no": "SS323LCR83", "zh": "PRIME-TRACK BOA® 越野風休閒鞋", "c": 2, "img": "../tree/img/s_c7c536569168.jpg", "star": null}, {"no": "SS323LCR85", "zh": "TERRAIN-D BOA® 機能休閒鞋", "c": 2, "img": "../tree/img/s_f96eabd236b5.jpg", "star": null}]}, {"name": "SEASONAL", "role": "補充款", "styles": 8, "colors": 22, "pmin": 2580, "pmax": 8580, "pos": "瑪莉珍、拖鞋與冬季鋪棉靴，季節性商品。", "sty": [{"no": "SS322LND71", "zh": "DMARATHON MJ 瑪莉珍休閒鞋", "c": 2, "img": "../tree/img/s_3263efbba923.jpg", "star": null}, {"no": "SS323LSD71", "zh": "DUOREST SLIDE 緩震拖鞋", "c": 2, "img": "../tree/img/s_092f38b635ea.jpg", "star": {"k": "sales", "t": "同款延續，去年近八成照原價賣出"}}, {"no": "SS323LSD72", "zh": "ICINGNAS+ 基本款拖鞋", "c": 3, "img": "../tree/img/s_5058ce81f2bf.jpg", "star": {"k": "sales", "t": "前代 ICING NAS 去年賣 276 雙，近九成照原價賣出"}}, {"no": "SS323LSD73", "zh": "TEMPERPRO SLIDE 魔鬼氈緩震拖鞋", "c": 1, "img": "../../big/ff8ac6261d9d.jpg", "star": {"k": "sales", "t": "前代 TEMPER SLIDE 去年賣 207 雙，八成以上照原價賣出"}}, {"no": "SS423LBTO1", "zh": "ARCTIC SHIELD BOOTS 中筒鋪棉保暖靴", "c": 3, "img": "../tree/img/s_c03eaf1f8176.jpg", "star": null}, {"no": "SS423LCRO1", "zh": "ARCTIC SHIELD 鋪棉保暖休閒鞋", "c": 3, "img": "../tree/img/s_6a6136a5e35c.jpg", "star": null}, {"no": "SS423LSDO1", "zh": "AERO-PUFF MULE 鋪棉穆勒鞋", "c": 4, "img": "../tree/img/s_e576a5c9ff30.jpg", "star": null}, {"no": "SS423LBTO2", "zh": "AERO-PUFF BOOTS 鋪棉雪靴", "c": 4, "img": "../tree/img/s_2735e0530966.jpg", "star": null}]}, {"name": "COLLABO", "role": "聯名", "styles": 2, "colors": 8, "pmin": 8280, "pmax": 10800, "pos": "HATCHINGROOM 聯名限量鞋，話題款。", "sty": [{"no": "SS323HCR71", "zh": "HATCHINGROOM × DMARATHON V3 聯名鞋（暫定名）", "c": 4, "img": "../tree/img/s_a3e89755f71f.jpg", "star": null}, {"no": "SS313HRN71", "zh": "HATCHINGROOM × Z02 MUD 聯名越野鞋（暫定名）", "c": 4, "img": "../tree/img/s_91dfd0d7622b.jpg", "star": null}]}]}];
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const nt=n=>Number(n).toLocaleString('en-US');
 const RC={'主力':'#a63a17','長銷基本':'#1d1d1b','入門走量':'#6b7f5a','補充款':'#8a877f','高單形象':'#3b5b7a','聯名':'#7a3b6a','專業機能':'#4f6f72'};
 const SB=s=>s?`<i class="sb ${s.k==='sales'?'sl':'br'}">${s.k==='sales'?'☆ 銷售推薦':'★ 品牌主打'}</i>`:'';
 document.getElementById('lines').innerHTML=L.map(l=>`<div class="line"><div class="lh"><b>${esc(l.name)}</b><span>${esc(l.t)}</span></div>${l.series.map(s=>`<div class="ser"><div><div class="sn">${esc(s.name)}</div><span class="role" style="background:${RC[s.role]||'#8a877f'}">${esc(s.role)}</span><div class="sm">${s.styles} 款・${s.colors} 色・NT$${nt(s.pmin)}${s.pmax!==s.pmin?'–'+nt(s.pmax):''}</div><div class="sp">${esc(s.pos)}</div></div><div class="stys">${s.sty.map(x=>`<div class="st ${x.star?(x.star.k==='sales'?'sl':'br'):''}">${SB(x.star)}${x.img?`<img src="${x.img}" loading="lazy" alt="">`:''}<b>${esc(x.zh)}</b><span>${x.c} 色</span></div>`).join('')}</div></div>`).join('')}</div>`).join('');
-// 過往銷售（2025/12–2026/11）：系列佔雙數、說明
-const SER=[['PERFORMER','ENERZITE',25.8,'ENERZITE RIDE、SUPER 合計 1,161 雙，鞋類第一。'],['SNEAKERS','EDGE COURT',15.2,'EDGE COURT 系列 581 雙，球場鞋需求穩。'],['SEASONAL','拖鞋',14.7,'ICING NAS 286 雙、TEMPER SLIDE 221 雙，成交平均九成以上原價。'],['CHRON','CHRON RACER',14.1,'CHRON RACER 564 雙，單一款賣最好。'],['CLASSIC RUNNING','復古跑鞋',10.8,'DMARATHON、RITMO、URBAN MONSTER 等。'],['UTILITY','機能休閒',3.5,''],['EASY','好穿脫跑鞋',3.1,'舊款少，本季 4 款都是新的 ZEROMOTION 系列。'],['ELITE','競速',1.6,'76 雙，量小，以形象陳列為主。'],['TRAIL','越野',0.1,'去年幾乎沒賣，有越野客群的店再下。'],['其他','對不到本季系列',11.2,'']];
-const mx=Math.max(...SER.map(x=>x[2]));
-document.getElementById('serbars').innerHTML=SER.map(([k,s,p,n])=>`<div class="r"><div class="k">${esc(k)}<small>${esc(s)}</small></div><div class="t"><i style="width:${p/mx*100}%;${k==='其他'?'background:#c9c3b8':''}"></i></div><div class="v">${p}%</div>${n?`<div class="note">${esc(n)}</div>`:''}</div>`).join('');
-function cols(id,data,hi){const m=Math.max(...data.map(x=>x[1]));document.getElementById(id).innerHTML=data.map(([k,v])=>`<div class="c${hi(k,v)?' hi':''}"><em>${id==='mon'?v:''}</em><i style="height:${v/m*100}%"></i>${esc(k)}</div>`).join('');}
-cols('mon',[['12月',227],['1月',257],['2月',359],['3月',201],['4月',263],['5月',312],['6月',460],['7月',443],['8月',494],['9月',547],['10月',650],['11月',502]],k=>['6月','7月','8月','9月','10月','11月'].includes(k));
-cols('size',[['23',2.7],['23.5',5.5],['24',9.3],['24.5',7.7],['25',8.6],['25.5',4.6],['26',6.3],['26.5',6.2],['27',14.4],['27.5',9.6],['28',14.7],['28.5',5.5],['29',4.6]],(k,v)=>v>=9);
+// 過往銷售：tools/batch/guide_sales.json（build_guide.py 帶入）
+const G={
+ "total": {
+  "q": 4715,
+  "share": 100.0,
+  "amt": 16336873,
+  "fp": 36,
+  "disc": 75,
+  "st": 42,
+  "stores": 27,
+  "stores_by": {
+   "直營": 9,
+   "雷根": 12,
+   "動力": 6
+  }
+ },
+ "series": {
+  "SNEAKERS": {
+   "q": 851,
+   "share": 18.0,
+   "amt": 2487332,
+   "fp": 20,
+   "disc": 68,
+   "st": 40
+  },
+  "CLASSIC RUNNING": {
+   "q": 652,
+   "share": 13.8,
+   "amt": 2114154,
+   "fp": 23,
+   "disc": 71,
+   "st": 25
+  },
+  "PERFORMER": {
+   "q": 1216,
+   "share": 25.8,
+   "amt": 5213782,
+   "fp": 32,
+   "disc": 74,
+   "st": 55
+  },
+  "CHRON": {
+   "q": 665,
+   "share": 14.1,
+   "amt": 2437306,
+   "fp": 28,
+   "disc": 75,
+   "st": 64
+  },
+  "UTILITY": {
+   "q": 163,
+   "share": 3.5,
+   "amt": 622523,
+   "fp": 12,
+   "disc": 65,
+   "st": 45
+  },
+  "SEASONAL": {
+   "q": 692,
+   "share": 14.7,
+   "amt": 1561065,
+   "fp": 84,
+   "disc": 91,
+   "st": 59
+  },
+  "跑鞋（其他）": {
+   "q": 212,
+   "share": 4.5,
+   "amt": 924038,
+   "fp": 40,
+   "disc": 84,
+   "st": 17
+  },
+  "EASY": {
+   "q": 148,
+   "share": 3.1,
+   "amt": 682725,
+   "fp": 72,
+   "disc": 91,
+   "st": 48
+  },
+  "ELITE": {
+   "q": 76,
+   "share": 1.6,
+   "amt": 202791,
+   "fp": 1,
+   "disc": 46,
+   "st": 49
+  },
+  "TRAIL": {
+   "q": 6,
+   "share": 0.1,
+   "amt": 33069,
+   "fp": 33,
+   "disc": 88,
+   "st": 18
+  },
+  "休閒鞋（其他）": {
+   "q": 34,
+   "share": 0.7,
+   "amt": 58088,
+   "fp": 0,
+   "disc": null,
+   "st": 40
+  }
+ },
+ "fams": [
+  {
+   "name": "CHRON RACER",
+   "series": "CHRON",
+   "q": 555,
+   "share": 11.8,
+   "amt": 2140698,
+   "fp": 31,
+   "disc": 77,
+   "st": 63
+  },
+  {
+   "name": "",
+   "series": "跑鞋（其他）",
+   "q": 445,
+   "share": 9.4,
+   "amt": 1526878,
+   "fp": 42,
+   "disc": 80,
+   "st": 13
+  },
+  {
+   "name": "ENERZITE RIDE V2",
+   "series": "PERFORMER",
+   "q": 402,
+   "share": 8.5,
+   "amt": 2038465,
+   "fp": 49,
+   "disc": 89,
+   "st": 100
+  },
+  {
+   "name": "EDGE COURT",
+   "series": "SNEAKERS",
+   "q": 381,
+   "share": 8.1,
+   "amt": 1120785,
+   "fp": 15,
+   "disc": 69,
+   "st": 82
+  },
+  {
+   "name": "ICING NAS",
+   "series": "SEASONAL",
+   "q": 276,
+   "share": 5.9,
+   "amt": 587953,
+   "fp": 89,
+   "disc": 93,
+   "st": 59
+  },
+  {
+   "name": "TEMPER SLIDE",
+   "series": "SEASONAL",
+   "q": 207,
+   "share": 4.4,
+   "amt": 493899,
+   "fp": 82,
+   "disc": 93,
+   "st": 100
+  },
+  {
+   "name": "ENERZITE SUPER V5",
+   "series": "PERFORMER",
+   "q": 203,
+   "share": 4.3,
+   "amt": 950415,
+   "fp": 52,
+   "disc": 89,
+   "st": 43
+  },
+  {
+   "name": "RITMO 70",
+   "series": "CLASSIC RUNNING",
+   "q": 125,
+   "share": 2.7,
+   "amt": 469779,
+   "fp": 40,
+   "disc": 88,
+   "st": 100
+  },
+  {
+   "name": "ENERZITE RIDE V3",
+   "series": "PERFORMER",
+   "q": 113,
+   "share": 2.4,
+   "amt": 583051,
+   "fp": 74,
+   "disc": 91,
+   "st": 20
+  },
+  {
+   "name": "EDGE COURT VINTAGE",
+   "series": "SNEAKERS",
+   "q": 108,
+   "share": 2.3,
+   "amt": 388885,
+   "fp": 42,
+   "disc": 84,
+   "st": 48
+  },
+  {
+   "name": "ENERZITE SUPER V4",
+   "series": "PERFORMER",
+   "q": 106,
+   "share": 2.2,
+   "amt": 400643,
+   "fp": 0,
+   "disc": 63,
+   "st": 57
+  },
+  {
+   "name": "ENERZITE RIDE KN",
+   "series": "PERFORMER",
+   "q": 102,
+   "share": 2.2,
+   "amt": 412876,
+   "fp": 1,
+   "disc": 64,
+   "st": 72
+  },
+  {
+   "name": "ENERZITE SUPER V2",
+   "series": "PERFORMER",
+   "q": 76,
+   "share": 1.6,
+   "amt": 215449,
+   "fp": 1,
+   "disc": 47,
+   "st": 60
+  },
+  {
+   "name": "URBAN MONSTER",
+   "series": "CLASSIC RUNNING",
+   "q": 74,
+   "share": 1.6,
+   "amt": 270631,
+   "fp": 77,
+   "disc": 92,
+   "st": 36
+  },
+  {
+   "name": "URBAN T450 ND V2",
+   "series": "CLASSIC RUNNING",
+   "q": 65,
+   "share": 1.4,
+   "amt": 185617,
+   "fp": 0,
+   "disc": 62,
+   "st": 46
+  },
+  {
+   "name": "CHRON TEMPO CLASSIC",
+   "series": "CHRON",
+   "q": 64,
+   "share": 1.4,
+   "amt": 175096,
+   "fp": 9,
+   "disc": 58,
+   "st": 67
+  },
+  {
+   "name": "ENERZITE SUPER",
+   "series": "PERFORMER",
+   "q": 60,
+   "share": 1.3,
+   "amt": 160148,
+   "fp": 0,
+   "disc": 43,
+   "st": 68
+  },
+  {
+   "name": "FUTECT V2",
+   "series": "UTILITY",
+   "q": 59,
+   "share": 1.3,
+   "amt": 224517,
+   "fp": 0,
+   "disc": 64,
+   "st": 86
+  },
+  {
+   "name": "DMARATHON V2",
+   "series": "CLASSIC RUNNING",
+   "q": 58,
+   "share": 1.2,
+   "amt": 192971,
+   "fp": 2,
+   "disc": 63,
+   "st": 39
+  },
+  {
+   "name": "URBAN COURT",
+   "series": "CLASSIC RUNNING",
+   "q": 58,
+   "share": 1.2,
+   "amt": 138567,
+   "fp": 0,
+   "disc": 65,
+   "st": 78
+  },
+  {
+   "name": "MOVESTEP V2",
+   "series": "跑鞋（其他）",
+   "q": 55,
+   "share": 1.2,
+   "amt": 228666,
+   "fp": 62,
+   "disc": 91,
+   "st": 25
+  },
+  {
+   "name": "ENERZITE RIDE",
+   "series": "PERFORMER",
+   "q": 52,
+   "share": 1.1,
+   "amt": 173405,
+   "fp": 0,
+   "disc": 53,
+   "st": 85
+  },
+  {
+   "name": "DRIBBLE V2",
+   "series": "SNEAKERS",
+   "q": 48,
+   "share": 1.0,
+   "amt": 113894,
+   "fp": 0,
+   "disc": 52,
+   "st": 84
+  },
+  {
+   "name": "RUN STEP",
+   "series": "EASY",
+   "q": 47,
+   "share": 1.0,
+   "amt": 206076,
+   "fp": 64,
+   "disc": 88,
+   "st": 100
+  },
+  {
+   "name": "DMARATHON",
+   "series": "CLASSIC RUNNING",
+   "q": 44,
+   "share": 0.9,
+   "amt": 124475,
+   "fp": 11,
+   "disc": 60,
+   "st": 71
+  },
+  {
+   "name": "EDGE COURT PRM",
+   "series": "SNEAKERS",
+   "q": 44,
+   "share": 0.9,
+   "amt": 104148,
+   "fp": 0,
+   "disc": 52,
+   "st": 80
+  }
+ ],
+ "month": [
+  [
+   "2025-12",
+   227
+  ],
+  [
+   "2026-01",
+   257
+  ],
+  [
+   "2026-02",
+   359
+  ],
+  [
+   "2026-03",
+   201
+  ],
+  [
+   "2026-04",
+   263
+  ],
+  [
+   "2026-05",
+   312
+  ],
+  [
+   "2026-06",
+   460
+  ],
+  [
+   "2026-07",
+   443
+  ],
+  [
+   "2026-08",
+   494
+  ],
+  [
+   "2026-09",
+   547
+  ],
+  [
+   "2026-10",
+   650
+  ],
+  [
+   "2026-11",
+   502
+  ]
+ ],
+ "size": {
+  "M": [],
+  "W": [],
+  "U": [
+   [
+    22.0,
+    2
+   ],
+   [
+    22.5,
+    4
+   ],
+   [
+    23.0,
+    128
+   ],
+   [
+    23.5,
+    258
+   ],
+   [
+    24.0,
+    437
+   ],
+   [
+    24.5,
+    361
+   ],
+   [
+    25.0,
+    404
+   ],
+   [
+    25.5,
+    218
+   ],
+   [
+    26.0,
+    298
+   ],
+   [
+    26.5,
+    293
+   ],
+   [
+    27.0,
+    680
+   ],
+   [
+    27.5,
+    452
+   ],
+   [
+    28.0,
+    694
+   ],
+   [
+    28.5,
+    257
+   ],
+   [
+    29.0,
+    217
+   ],
+   [
+    29.5,
+    4
+   ],
+   [
+    30.0,
+    8
+   ]
+  ]
+ },
+ "band": [
+  [
+   "~2,999",
+   9,
+   667
+  ],
+  [
+   "3,000–4,499",
+   22,
+   1169
+  ],
+  [
+   "4,500–5,999",
+   63,
+   2603
+  ],
+  [
+   "6,000–7,999",
+   6,
+   276
+  ],
+  [
+   "8,000+",
+   0,
+   0
+  ]
+ ],
+ "color": [
+  [
+   "WHT0",
+   885
+  ],
+  [
+   "BLK0",
+   783
+  ],
+  [
+   "",
+   614
+  ],
+  [
+   "BKWH",
+   423
+  ],
+  [
+   "BEG0",
+   189
+  ],
+  [
+   "GRY0",
+   184
+  ],
+  [
+   "CRM0",
+   126
+  ],
+  [
+   "GNWH",
+   108
+  ],
+  [
+   "BUOG",
+   96
+  ],
+  [
+   "PLGY",
+   81
+  ]
+ ]
+};
+const pc0=v=>v==null?'–':v+'%';
+document.getElementById('tst').textContent=G.total.st+'%';
+const NOTE={'PERFORMER':'越新的款越能照原價賣：RIDE V3 正價售出 74%、SUPER V5 52%，較舊的 SUPER V2、V4 幾乎都是折扣賣出。','SNEAKERS':'EDGE COURT 381 雙最多，但多數靠折扣賣出，下量要保守。','SEASONAL':'拖鞋是最不用打折的品類，八成以上照原價賣。','CHRON':'CHRON RACER 一款就賣 555 雙。','CLASSIC RUNNING':'RITMO 70、URBAN MONSTER 賣得好；DMARATHON V2、URBAN T450 等舊款多靠折扣，賣出率偏低，要挑款。','UTILITY':'多數折扣賣出，挑 1–2 款就好。','EASY':'舊款少，前代 RUN STEP 已賣完；本季 4 款都是新的 ZEROMOTION 系列。','ELITE':'幾乎都是折扣賣出，做形象陳列、量放小。','TRAIL':'去年幾乎沒賣，有越野客群的店再下。','跑鞋（其他）':'對不到本季系列的跑鞋舊款。','休閒鞋（其他）':'對不到本季系列的休閒鞋舊款。'};
+const SR=Object.entries(G.series).sort((a,b)=>b[1].q-a[1].q);const mxq=Math.max(...SR.map(x=>x[1].share));
+document.getElementById('sertbl').innerHTML=`<div class="tr th"><span>系列</span><span>佔雙數</span><span>正價售出</span><span>賣出率</span></div>`+SR.map(([k,v])=>`<div class="tr"><span class="k">${esc(k)}<small>${nt(v.q)} 雙</small></span><span class="bw"><i style="width:${v.share/mxq*100}%;${k.includes('其他')?'background:#c9c3b8':''}"></i><b>${v.share}%</b></span><span class="nm">${pc0(v.fp)}</span><span class="nm">${pc0(v.st)}</span>${NOTE[k]?`<div class="nt">${esc(NOTE[k])}</div>`:''}</div>`).join('');
+const NEXT={'CHRON RACER':'CHRON RACER ★','ENERZITE RIDE V2':'ENERZITE SUPER V6 ★、AXIS','EDGE COURT':'EDGE COURT 系列','ICING NAS':'ICINGNAS+ ☆','TEMPER SLIDE':'TEMPERPRO SLIDE ☆','ENERZITE SUPER V5':'ENERZITE SUPER V6 ★','RITMO 70':'CLASSIC RUNNING','ENERZITE RIDE V3':'ENERZITE SUPER V6 ★、AXIS','EDGE COURT VINTAGE':'EDGE COURT VINTAGE','URBAN MONSTER':'CLASSIC RUNNING','RUN STEP':'RUN STEP V3 ☆','DUOREST':'DUOREST SLIDE ☆','FUTECT V2':'FUTECT V3 系列','DMARATHON V2':'DMARATHON V3 系列','CHRON TEMPO CLASSIC':'CHRON TEMPO SLIP-ON'};
+const FM=G.fams.filter(f=>NEXT[f.name]);
+document.getElementById('famtbl').innerHTML=`<div class="tr th f"><span>舊款</span><span>賣出</span><span>正價售出</span><span>賣出率</span><span>本季接班</span></div>`+FM.map(f=>`<div class="tr f"><span class="k">${esc(f.name)}<small>${esc(f.series)}</small></span><span class="nm">${nt(f.q)} 雙</span><span class="nm">${pc0(f.fp)}</span><span class="nm">${pc0(f.st)}</span><span class="nx">${esc(NEXT[f.name]).replace('★','<b style="color:var(--red)">★</b>').replace('☆','<b style="color:var(--blue)">☆</b>')}</span></div>`).join('');
+function cols(id,data,hi,lab){const m=Math.max(...data.map(x=>x[1]));document.getElementById(id).innerHTML=data.map(([k,v])=>`<div class="c${hi(k,v)?' hi':''}"><em>${lab?lab(v):''}</em><i style="height:${v/m*100}%"></i>${esc(k)}</div>`).join('');}
+cols('mon',G.month.map(([k,v])=>[(+k.slice(5))+'月',v]),k=>['6月','7月','8月','9月','10月','11月'].includes(k),v=>v);
+const SZT=G.size.U.reduce((a,x)=>a+x[1],0);
+cols('size',G.size.U.filter(x=>x[1]/SZT>=0.004).map(([k,v])=>[String(k),Math.round(v/SZT*1000)/10]),(k,v)=>v>=9);
+function bars(id,rows){const m=Math.max(...rows.map(x=>x[1]));document.getElementById(id).innerHTML=rows.map(([k,v,n])=>`<div class="r"><div class="k">${esc(k)}${n?`<small>${esc(n)}</small>`:''}</div><div class="t"><i style="width:${v/m*100}%"></i></div><div class="v">${v}%</div></div>`).join('');}
+bars('band',G.band.filter(x=>x[2]>0).map(([k,p,q])=>[k.startsWith('~')?'NT$'+k.slice(1)+' 以下':'NT$'+k,p,nt(q)+' 雙']));
+const CN={WHT0:'白',BLK0:'黑',BKWH:'黑白',BEG0:'米',GRY0:'灰',CRM0:'奶油白',GNWH:'綠白',BUOG:'藍橘',PLGY:'淺灰'};const CT=G.total.q;
+bars('color',G.color.filter(([k])=>CN[k]).slice(0,6).map(([k,v])=>[CN[k],Math.round(v/CT*100),k]));
 const all=L.flatMap(l=>l.series.flatMap(s=>s.sty.map(x=>({...x,ser:s.name}))));
-const WHY={SS313RRN73:'品牌端指定 AW27 主力款，建議每間專賣店都要有。延續 SS27 重點款，量輕、推進力強。',SS313RRN76:'品牌端指定 AW27 主力款。前代 ENERZITE 去年賣 1,161 雙，是我們鞋類第一的系列；Early Buy 已有 6 家下單，這次是新顏色。',SS313RRN71:'本季零售重點放在 Delta Pro。原廠建議少量下，適合專賣店做形象。',SS313RRN72:'本季零售重點放在 Delta Pro，長距離訓練用的競速鞋，給認真練跑的客人。',SS313LCR71:'休閒鞋本季主打。去年 CHRON RACER 賣 564 雙，是單一款第一。',SS323LSD73:'同類舊款賣出率 62%、九成是正價賣出，是鞋類唯一「去年熱賣」。',SS323LSD71:'同款延續，去年平均每家店每月賣 2.4 雙，大多照原價賣。',SS323LSD72:'Early Buy 7 家都有下、共 582 雙，下單量最多的一款。',SS313RRN85:'同類舊款八成以上正價賣出，好穿好脫、價格好入手，社區店首選。'};
+const WHY={SS313RRN73:'品牌端指定 AW27 主力款，建議每間專賣店都要有。延續 SS27 重點款，量輕、推進力強。',SS313RRN76:'品牌端指定 AW27 主力款。ENERZITE 系列去年賣 1,216 雙，是我們鞋類第一的系列；Early Buy 款，這次是新顏色。',SS313RRN71:'本季零售重點放在 Delta Pro。原廠建議少量下，適合專賣店做形象。',SS313RRN72:'本季零售重點放在 Delta Pro，長距離訓練用的競速鞋，給認真練跑的客人。',SS313LCR71:'休閒鞋本季主打。去年 CHRON RACER 賣 555 雙，是單一款第一，賣出率 63%。',SS323LSD73:'前代 TEMPER SLIDE 去年賣 207 雙，八成以上照原價賣，目前店裡已賣完。',SS323LSD71:'同款延續，去年近八成照原價賣，平均每家店每月賣 2.4 雙。',SS323LSD72:'前代 ICING NAS 去年賣 276 雙，近九成照原價賣，是賣最多的拖鞋。',SS313RRN85:'前代 RUN STEP 去年在店裡賣完，六成以上照原價賣。好穿、價格好入手，社區店首選。'};
 function pc(x){const k=x.star.k==='sales'?'sl':'br';return `<div class="pc ${k}">${x.img?`<img src="${x.img}" alt="" loading="lazy">`:'<div></div>'}<div>${SB(x.star)}<h4>${esc(x.zh)}</h4><div class="sm">${esc(x.ser)}・${x.c} 色・${esc(x.no)}</div><div class="why">${esc(WHY[x.no]||x.star.t||'')}</div></div></div>`;}
 const ORD_BR=['SS313RRN73','SS313RRN76','SS313LCR71','SS313RRN72','SS313RRN71'],ORD_SL=['SS323LSD73','SS323LSD72','SS323LSD71','SS313RRN85'];
 const by=Object.fromEntries(all.map(x=>[x.no,x]));

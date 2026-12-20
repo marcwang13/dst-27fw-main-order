@@ -26,6 +26,6 @@ for b in B:
             sty=[dict(no=y['no'], zh=y['zh'], c=y['c'], img=('../tree/' + y['img']) if y['img'] else fallback(y['no']), star=y.get('star')) for y in ser[n]['sty']])
             for n in ORDER[l['name']] if n in ser]))
 D = json.dumps(lines, ensure_ascii=False)
-html = open(os.path.join(ROOT, 'tools/batch/guide_tpl.html'), encoding='utf-8').read().replace('/*LINES*/', D)
+html = open(os.path.join(ROOT, 'tools/batch/guide_tpl.html'), encoding='utf-8').read().replace('/*LINES*/', D).replace('/*SALES*/', open(os.path.join(ROOT, 'tools/batch/guide_sales.json'), encoding='utf-8').read())
 open(os.path.join(ROOT, 'ftw/guide/index.html'), 'w', encoding='utf-8').write(html)
 print('ftw/guide/index.html 已產生')

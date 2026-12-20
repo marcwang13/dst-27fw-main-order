@@ -1,0 +1,561 @@
+{
+ "total": {
+  "q": 4715,
+  "share": 100.0,
+  "amt": 16336873,
+  "fp": 36,
+  "disc": 75,
+  "st": 42,
+  "stores": 27,
+  "stores_by": {
+   "直營": 9,
+   "雷根": 12,
+   "動力": 6
+  }
+ },
+ "series": {
+  "SNEAKERS": {
+   "q": 851,
+   "share": 18.0,
+   "amt": 2487332,
+   "fp": 20,
+   "disc": 68,
+   "st": 40
+  },
+  "CLASSIC RUNNING": {
+   "q": 652,
+   "share": 13.8,
+   "amt": 2114154,
+   "fp": 23,
+   "disc": 71,
+   "st": 25
+  },
+  "PERFORMER": {
+   "q": 1216,
+   "share": 25.8,
+   "amt": 5213782,
+   "fp": 32,
+   "disc": 74,
+   "st": 55
+  },
+  "CHRON": {
+   "q": 665,
+   "share": 14.1,
+   "amt": 2437306,
+   "fp": 28,
+   "disc": 75,
+   "st": 64
+  },
+  "UTILITY": {
+   "q": 163,
+   "share": 3.5,
+   "amt": 622523,
+   "fp": 12,
+   "disc": 65,
+   "st": 45
+  },
+  "SEASONAL": {
+   "q": 692,
+   "share": 14.7,
+   "amt": 1561065,
+   "fp": 84,
+   "disc": 91,
+   "st": 59
+  },
+  "跑鞋（其他）": {
+   "q": 212,
+   "share": 4.5,
+   "amt": 924038,
+   "fp": 40,
+   "disc": 84,
+   "st": 17
+  },
+  "EASY": {
+   "q": 148,
+   "share": 3.1,
+   "amt": 682725,
+   "fp": 72,
+   "disc": 91,
+   "st": 48
+  },
+  "ELITE": {
+   "q": 76,
+   "share": 1.6,
+   "amt": 202791,
+   "fp": 1,
+   "disc": 46,
+   "st": 49
+  },
+  "TRAIL": {
+   "q": 6,
+   "share": 0.1,
+   "amt": 33069,
+   "fp": 33,
+   "disc": 88,
+   "st": 18
+  },
+  "休閒鞋（其他）": {
+   "q": 34,
+   "share": 0.7,
+   "amt": 58088,
+   "fp": 0,
+   "disc": null,
+   "st": 40
+  }
+ },
+ "fams": [
+  {
+   "name": "CHRON RACER",
+   "series": "CHRON",
+   "q": 555,
+   "share": 11.8,
+   "amt": 2140698,
+   "fp": 31,
+   "disc": 77,
+   "st": 63
+  },
+  {
+   "name": "",
+   "series": "跑鞋（其他）",
+   "q": 445,
+   "share": 9.4,
+   "amt": 1526878,
+   "fp": 42,
+   "disc": 80,
+   "st": 13
+  },
+  {
+   "name": "ENERZITE RIDE V2",
+   "series": "PERFORMER",
+   "q": 402,
+   "share": 8.5,
+   "amt": 2038465,
+   "fp": 49,
+   "disc": 89,
+   "st": 100
+  },
+  {
+   "name": "EDGE COURT",
+   "series": "SNEAKERS",
+   "q": 381,
+   "share": 8.1,
+   "amt": 1120785,
+   "fp": 15,
+   "disc": 69,
+   "st": 82
+  },
+  {
+   "name": "ICING NAS",
+   "series": "SEASONAL",
+   "q": 276,
+   "share": 5.9,
+   "amt": 587953,
+   "fp": 89,
+   "disc": 93,
+   "st": 59
+  },
+  {
+   "name": "TEMPER SLIDE",
+   "series": "SEASONAL",
+   "q": 207,
+   "share": 4.4,
+   "amt": 493899,
+   "fp": 82,
+   "disc": 93,
+   "st": 100
+  },
+  {
+   "name": "ENERZITE SUPER V5",
+   "series": "PERFORMER",
+   "q": 203,
+   "share": 4.3,
+   "amt": 950415,
+   "fp": 52,
+   "disc": 89,
+   "st": 43
+  },
+  {
+   "name": "RITMO 70",
+   "series": "CLASSIC RUNNING",
+   "q": 125,
+   "share": 2.7,
+   "amt": 469779,
+   "fp": 40,
+   "disc": 88,
+   "st": 100
+  },
+  {
+   "name": "ENERZITE RIDE V3",
+   "series": "PERFORMER",
+   "q": 113,
+   "share": 2.4,
+   "amt": 583051,
+   "fp": 74,
+   "disc": 91,
+   "st": 20
+  },
+  {
+   "name": "EDGE COURT VINTAGE",
+   "series": "SNEAKERS",
+   "q": 108,
+   "share": 2.3,
+   "amt": 388885,
+   "fp": 42,
+   "disc": 84,
+   "st": 48
+  },
+  {
+   "name": "ENERZITE SUPER V4",
+   "series": "PERFORMER",
+   "q": 106,
+   "share": 2.2,
+   "amt": 400643,
+   "fp": 0,
+   "disc": 63,
+   "st": 57
+  },
+  {
+   "name": "ENERZITE RIDE KN",
+   "series": "PERFORMER",
+   "q": 102,
+   "share": 2.2,
+   "amt": 412876,
+   "fp": 1,
+   "disc": 64,
+   "st": 72
+  },
+  {
+   "name": "ENERZITE SUPER V2",
+   "series": "PERFORMER",
+   "q": 76,
+   "share": 1.6,
+   "amt": 215449,
+   "fp": 1,
+   "disc": 47,
+   "st": 60
+  },
+  {
+   "name": "URBAN MONSTER",
+   "series": "CLASSIC RUNNING",
+   "q": 74,
+   "share": 1.6,
+   "amt": 270631,
+   "fp": 77,
+   "disc": 92,
+   "st": 36
+  },
+  {
+   "name": "URBAN T450 ND V2",
+   "series": "CLASSIC RUNNING",
+   "q": 65,
+   "share": 1.4,
+   "amt": 185617,
+   "fp": 0,
+   "disc": 62,
+   "st": 46
+  },
+  {
+   "name": "CHRON TEMPO CLASSIC",
+   "series": "CHRON",
+   "q": 64,
+   "share": 1.4,
+   "amt": 175096,
+   "fp": 9,
+   "disc": 58,
+   "st": 67
+  },
+  {
+   "name": "ENERZITE SUPER",
+   "series": "PERFORMER",
+   "q": 60,
+   "share": 1.3,
+   "amt": 160148,
+   "fp": 0,
+   "disc": 43,
+   "st": 68
+  },
+  {
+   "name": "FUTECT V2",
+   "series": "UTILITY",
+   "q": 59,
+   "share": 1.3,
+   "amt": 224517,
+   "fp": 0,
+   "disc": 64,
+   "st": 86
+  },
+  {
+   "name": "DMARATHON V2",
+   "series": "CLASSIC RUNNING",
+   "q": 58,
+   "share": 1.2,
+   "amt": 192971,
+   "fp": 2,
+   "disc": 63,
+   "st": 39
+  },
+  {
+   "name": "URBAN COURT",
+   "series": "CLASSIC RUNNING",
+   "q": 58,
+   "share": 1.2,
+   "amt": 138567,
+   "fp": 0,
+   "disc": 65,
+   "st": 78
+  },
+  {
+   "name": "MOVESTEP V2",
+   "series": "跑鞋（其他）",
+   "q": 55,
+   "share": 1.2,
+   "amt": 228666,
+   "fp": 62,
+   "disc": 91,
+   "st": 25
+  },
+  {
+   "name": "ENERZITE RIDE",
+   "series": "PERFORMER",
+   "q": 52,
+   "share": 1.1,
+   "amt": 173405,
+   "fp": 0,
+   "disc": 53,
+   "st": 85
+  },
+  {
+   "name": "DRIBBLE V2",
+   "series": "SNEAKERS",
+   "q": 48,
+   "share": 1.0,
+   "amt": 113894,
+   "fp": 0,
+   "disc": 52,
+   "st": 84
+  },
+  {
+   "name": "RUN STEP",
+   "series": "EASY",
+   "q": 47,
+   "share": 1.0,
+   "amt": 206076,
+   "fp": 64,
+   "disc": 88,
+   "st": 100
+  },
+  {
+   "name": "DMARATHON",
+   "series": "CLASSIC RUNNING",
+   "q": 44,
+   "share": 0.9,
+   "amt": 124475,
+   "fp": 11,
+   "disc": 60,
+   "st": 71
+  },
+  {
+   "name": "EDGE COURT PRM",
+   "series": "SNEAKERS",
+   "q": 44,
+   "share": 0.9,
+   "amt": 104148,
+   "fp": 0,
+   "disc": 52,
+   "st": 80
+  }
+ ],
+ "month": [
+  [
+   "2025-12",
+   227
+  ],
+  [
+   "2026-01",
+   257
+  ],
+  [
+   "2026-02",
+   359
+  ],
+  [
+   "2026-03",
+   201
+  ],
+  [
+   "2026-04",
+   263
+  ],
+  [
+   "2026-05",
+   312
+  ],
+  [
+   "2026-06",
+   460
+  ],
+  [
+   "2026-07",
+   443
+  ],
+  [
+   "2026-08",
+   494
+  ],
+  [
+   "2026-09",
+   547
+  ],
+  [
+   "2026-10",
+   650
+  ],
+  [
+   "2026-11",
+   502
+  ]
+ ],
+ "size": {
+  "M": [],
+  "W": [],
+  "U": [
+   [
+    22.0,
+    2
+   ],
+   [
+    22.5,
+    4
+   ],
+   [
+    23.0,
+    128
+   ],
+   [
+    23.5,
+    258
+   ],
+   [
+    24.0,
+    437
+   ],
+   [
+    24.5,
+    361
+   ],
+   [
+    25.0,
+    404
+   ],
+   [
+    25.5,
+    218
+   ],
+   [
+    26.0,
+    298
+   ],
+   [
+    26.5,
+    293
+   ],
+   [
+    27.0,
+    680
+   ],
+   [
+    27.5,
+    452
+   ],
+   [
+    28.0,
+    694
+   ],
+   [
+    28.5,
+    257
+   ],
+   [
+    29.0,
+    217
+   ],
+   [
+    29.5,
+    4
+   ],
+   [
+    30.0,
+    8
+   ]
+  ]
+ },
+ "band": [
+  [
+   "~2,999",
+   9,
+   667
+  ],
+  [
+   "3,000–4,499",
+   22,
+   1169
+  ],
+  [
+   "4,500–5,999",
+   63,
+   2603
+  ],
+  [
+   "6,000–7,999",
+   6,
+   276
+  ],
+  [
+   "8,000+",
+   0,
+   0
+  ]
+ ],
+ "color": [
+  [
+   "WHT0",
+   885
+  ],
+  [
+   "BLK0",
+   783
+  ],
+  [
+   "",
+   614
+  ],
+  [
+   "BKWH",
+   423
+  ],
+  [
+   "BEG0",
+   189
+  ],
+  [
+   "GRY0",
+   184
+  ],
+  [
+   "CRM0",
+   126
+  ],
+  [
+   "GNWH",
+   108
+  ],
+  [
+   "BUOG",
+   96
+  ],
+  [
+   "PLGY",
+   81
+  ]
+ ]
+}
