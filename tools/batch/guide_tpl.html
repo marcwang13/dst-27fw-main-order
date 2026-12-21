@@ -225,6 +225,7 @@ document.getElementById('map2').innerHTML=L.map(l=>`<div class="ml"><div class="
 document.getElementById('grades').innerHTML=L.map(l=>`<div class="lineh"><b>${esc(l.name)}</b><span>${esc(l.t)}</span></div>${l.series.map(s=>{const st=[...s.sty].sort((a,b)=>((gOf(a.no)||9)-(gOf(b.no)||9)));
  return `<div class="gs" id="g-${esc(s.name)}"><div class="gsi"><span class="sn">${esc(s.name)}</span><span class="role" style="background:${RC[s.role]||'#8a877f'}">${esc(s.role)}</span><div class="cnt">${s.styles} 款・${s.colors} 色・${price(s)}</div><div class="how">${esc(HOW[s.name]||'')}</div></div>
  <div class="strip">${st.map(x=>{const g=gOf(x.no);return `<div class="pc g${g}">${GB(g)}${x.img?`<img src="${x.img}" alt="" loading="lazy">`:''}<h4>${esc(x.zh)}</h4><div class="c">${x.c} 色・${esc(x.no)}</div>${g?`<div class="why">${esc(GR[x.no][1])}</div>`:''}</div>`;}).join('')}</div></div>`;}).join('')}`).join('');
+if(window.top!==window){document.querySelectorAll('a[href="../"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();parent.postMessage('guide-start',location.origin);}));document.querySelectorAll('a[href="../tree/"]').forEach(a=>a.target='_blank');}
 </script>
 </body>
 </html>

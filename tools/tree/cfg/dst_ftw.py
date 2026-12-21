@@ -20,6 +20,12 @@ STARS={
  'SS323LSD71':dict(k='sales',t='同款延續，拖鞋好入手、好加購'),
  'SS323LSD72':dict(k='sales',t='前代 ICING NAS 是去年賣最多的拖鞋'),
  'SS313RRN85':dict(k='sales',t='前代 RUN STEP 去年在店裡賣完'),
+ 'SS313RRN77':dict(k='sales',t='這系列唯一的穩定支撐款，緩震、穩定兩種客人都顧到'),
+ 'SS313RRN82':dict(k='sales',t='好穿好脫的免手穿設計，通勤、久站的客人最好推'),
+ 'SS323LSN71':dict(k='sales',t='CHRON 系列最好入手的一款，搭 CHRON RACER 陳列'),
+ 'SS323LCR75':dict(k='sales',t='厚底復古跑鞋是這系列去年最好賣的路線'),
+ 'SS323LSN73':dict(k='sales',t='同款延續，去年賣第 3 名的鞋款'),
+ 'SS323LCR78':dict(k='sales',t='同款延續，前代 FUTECT V2 店裡幾乎賣完'),
 }
 STAR_NOTE='★ 品牌主打：DESCENTE 品牌建議的本季重點款；☆ 銷售推薦：依專賣店過往銷售挑出的好賣款。'
 START=dict(t='先看完本季鞋款輪廓，再開始下單',btn='開始下單',href='../',key='dstcf-treeSeen')
