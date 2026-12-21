@@ -1,14 +1,13 @@
 // FTW 鞋類 Main Order 收單設定（2026-12-19 從 2nd 拆出：原廠 12/17「DST AW27 _ FTW Main Order (WHSL)」，鞋類獨立成一張單）。
 // SUBMIT_URL：FTW 專用 Google Apps Script（綁「DESCENTE 27FW 正式訂貨 FTW 線上訂單」試算表，系統帳號）部署後的網址；留空＝傳單模式。
 // GUIDE：下單指南，頁首入口＋每次進站先跳出來（2026-12-21）。
-// TREE_FIRST：第一次進站先導到系列樹狀圖（看本季下單輪廓），按「開始下單」回來後記在 localStorage，之後直接進下單頁。2026-12-20
+// TREE_FIRST（第一次進站先導到樹狀圖）12/21 Marc 改成進站一律先跳下單指南，已拿掉；樹狀圖從頁首或指南開。
 // STARS：主打星號，key＝款號。k:'brand' 品牌主打（來源：品牌部 Mark 11/9「Descente _ 27Q3Q4 FTW pre-order」、12/17「DST AW27 _ FTW Main Order (WHSL)」信）；
 //        k:'sales' 銷售推薦（依專賣店銷售數據）。樹狀圖 tools/tree/cfg/dst_ftw.py 的 STARS 要同步。
 window.SDR_CONFIG = {
   BATCH: 'FTW',
   DEADLINE: '2027/1/13（三）',
   SUBMIT_URL: 'https://script.google.com/macros/s/AKfycbw-p3ZDfWPsqH9B4SrQxzH7qO1fyD_aFMwbGrV0H9LFZw5aeHWdLOaZ8gYOWAEFRtDm_A/exec',
-  TREE_FIRST: 'ftw/tree/',
   GUIDE: 'ftw/guide/',
   STARS: {
     SS313RRN73: { k: 'brand', t: 'AW27 主力款，建議每間專賣店都要有' },
