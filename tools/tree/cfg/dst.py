@@ -57,7 +57,7 @@ P={
 'WELSH TRIATHLON':dict(role='新品',map=1,ctx=5.8,tier=2,pos='首度推出的威爾斯鐵人三項隊圖案，夏轉秋話題款。'),
 'SWISS SKI':dict(role='主力',map=1,ctx=9.2,tier=2.6,pos='瑞士滑雪隊靈感的冬季主力，款數最多，品牌形象核心。'),
 'DE:LIGHT':dict(role='高單形象',map=1,ctx=9.6,tier=3.6,pos='超輕量羽絨，冬季高單與形象陳列。'),
-'POLARTEC POWER DRY':dict(role='試單觀察',map=1,ctx=8.6,tier=2.6,pos='可單穿可當中層的網眼刷毛，韓國未列主力，建議少量試單。'),
+'POLARTEC POWER DRY':dict(role='試單觀察',map=1,ctx=8.6,tier=2.6,pos='可單穿可當中層的網眼刷毛，秋冬疊穿好搭。'),
 'SKI ESSENTIAL':dict(role='長銷基本',map=1,ctx=10,tier=2,pos='滑雪場景基本款長褲與外套。'),
 'POLARTEC MICRO FLEECE':dict(role='長銷基本',map=1,ctx=8.4,tier=1.6,pos='微刷毛中層，秋冬好搭的基本款。'),
 'NEW CONTOUR':dict(role='主力',map=1,ctx=2.4,tier=2.8,pos='女款冬季羽絨主力，重視造型的女性客群。'),
