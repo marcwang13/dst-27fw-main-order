@@ -9,6 +9,7 @@ window.SDR_CONFIG = {
   DEADLINE: '2027/1/13（三）',
   SUBMIT_URL: 'https://script.google.com/macros/s/AKfycbw-p3ZDfWPsqH9B4SrQxzH7qO1fyD_aFMwbGrV0H9LFZw5aeHWdLOaZ8gYOWAEFRtDm_A/exec',
   GUIDE: 'ftw/guide/',
+  GUIDE_TITLE: '鞋類下單指南',
   STARS: {
     SS313RRN73: { k: 'brand', t: 'AW27 主力款，建議每間專賣店都要有' },
     SS313RRN76: { k: 'brand', t: 'AW27 主力款，建議每間專賣店都要有（Early Buy 款，這次是新顏色）' },

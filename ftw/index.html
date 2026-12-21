@@ -834,7 +834,7 @@ tfoot td{font-weight:700;background:var(--sunk)}
 
 <div id="overlay"></div>
 
-<script src="ftw/config.js?v=20261210c-f20261221a"></script>
+<script src="ftw/config.js?v=20261221g-f20261221a"></script>
 <script>
 /* GitHub Pages 版：以本機模擬原本 Claude 頁面的能力；送單改送到 Google Apps Script */
 (function(){
@@ -1691,10 +1691,10 @@ if(location.hash==='#story') setTimeout(openStory,300);
 $('#v-tree').addEventListener('click',()=>window.open('ftw/tree/?v=20261220a','_blank'));
 $('#v-guide').addEventListener('click',()=>{ $('#overlay').innerHTML=`<div class="scrim"><div class="panel" role="dialog" aria-label="下單教學" style="max-width:1100px;width:96vw"><div class="phead"><h2>下單教學影片</h2><button class="btn sm x" data-close>關閉</button></div><video src="guide/order_tutorial.mp4?v=20261211" controls autoplay playsinline preload="metadata" style="width:100%;border-radius:10px;background:#000;display:block"></video><p style="margin:10px 0 0;font-size:13px;opacity:.75">約 3 分 46 秒，有旁白，建議開聲音。</p></div></div>`; });
 document.addEventListener('click',e=>{ if(e.target.closest('#overlay [data-close]')||e.target.classList.contains('scrim')){ const v=document.querySelector('#overlay video'); if(v) v.pause(); } },true);
-/* 2026-12-21 下單指南（config.js GUIDE，目前只有鞋類站）：頁首加入口；每次進站（同一分頁一次）先跳出指南，按關閉才開始下單。1st／2nd 沒設 GUIDE 不受影響 */
+/* 2026-12-21 下單指南（config.js GUIDE＋GUIDE_TITLE；1st、2nd、鞋類都有）：頁首加入口；每次進站（同一分頁一次）先跳出指南，按關閉才開始下單。1st／2nd 沒設 GUIDE 不受影響 */
 (function(){ const G=(window.SDR_CONFIG||{}).GUIDE; if(!G) return;
   const b=document.createElement('button'); b.type='button'; b.id='v-dguide'; b.textContent='本次下單-下單指南'; $('#v-tree').after(b);
-  const open=()=>{ $('#overlay').innerHTML=`<div class="scrim"><div class="panel gdp" role="dialog" aria-label="下單指南"><div class="phead"><h2><span class="gdl">下單前先看：</span>鞋類下單指南</h2><a class="btn sm" href="${G}" target="_blank" rel="noopener" style="margin-left:auto">新分頁開啟</a><button class="btn sm pri" data-close>關閉，開始下單</button></div><iframe src="${G}" title="下單指南"></iframe></div></div>`; };
+  const open=()=>{ $('#overlay').innerHTML=`<div class="scrim"><div class="panel gdp" role="dialog" aria-label="下單指南"><div class="phead"><h2><span class="gdl">下單前先看：</span>${(window.SDR_CONFIG||{}).GUIDE_TITLE||'下單指南'}</h2><a class="btn sm" href="${G}" target="_blank" rel="noopener" style="margin-left:auto">新分頁開啟</a><button class="btn sm pri" data-close>關閉，開始下單</button></div><iframe src="${G}" title="下單指南"></iframe></div></div>`; };
   b.addEventListener('click',open);
   window.addEventListener('message',e=>{ if(e.origin===location.origin&&e.data==='guide-start') closeOverlay(); });
   if(!location.hash && !$('#overlay').innerHTML.trim()){ let seen=0; try{ seen=sessionStorage.getItem('dstcf-guideSeen'); sessionStorage.setItem('dstcf-guideSeen','1'); }catch(e){} if(!seen) open(); }
