@@ -61,7 +61,7 @@ P={
 'SKI ESSENTIAL':dict(role='長銷基本',map=1,ctx=10,tier=2,pos='滑雪場景基本款長褲與外套。'),
 'POLARTEC MICRO FLEECE':dict(role='長銷基本',map=1,ctx=8.4,tier=1.6,pos='微刷毛中層，秋冬好搭的基本款。'),
 'NEW CONTOUR':dict(role='主力',map=1,ctx=2.4,tier=2.8,pos='女款冬季羽絨主力，重視造型的女性客群。'),
-'WOMENS SNOW CORE':dict(role='補充款',map=1,ctx=2,tier=1.4,pos='女款鋪棉保暖基本款，補足下身。',intro='鋪棉保暖的女款羽絨與靴型長褲，秋冬雪地與日常都能穿（原廠新款）。'),
+'WOMENS SNOW CORE':dict(role='補充款',map=1,ctx=2,tier=1.4,pos='女款鋪棉保暖基本款，補足下身。',intro='鋪棉保暖的女款羽絨與靴型長褲，秋冬雪地與日常都能穿（品牌新款）。'),
 'TOUGH':dict(role='長銷基本',map=1,ctx=1.6,tier=1,pos='招牌 TOUGH 布長銷款，這季升級圖案並新增 TOUGH SHIELD。'),
 'D-ESSENTIAL':dict(role='主力',map=1,ctx=1,tier=1.8,pos='日常套裝主力，Supima 棉毛圈與機能刷毛，男女都能賣。'),
 'D-TECH':dict(role='主力',map=1,ctx=2.9,tier=3,pos='都會機能套裝與通勤羽絨，款數最多的服裝系列。'),
