@@ -4,5 +4,8 @@
 window.SDR_CONFIG = {
   BATCH: '2nd',
   DEADLINE: '2027/1/21（四）',
+  // 下單指南（2026-12-21）：tools/guide/gen.py tools/guide/cfg/dst_2nd.py；頁首入口＋每次進站先跳出
+  GUIDE: '2nd/guide/',
+  GUIDE_TITLE: '服裝與配件下單指南',
   SUBMIT_URL: 'https://script.google.com/macros/s/AKfycbwYGIKH9gsM1zSuCkS5ZnoH9INUjZ8lXR6TyNSR7ARw8ibOxLTQu2flLcjQy_rNq1wj/exec'
 };
